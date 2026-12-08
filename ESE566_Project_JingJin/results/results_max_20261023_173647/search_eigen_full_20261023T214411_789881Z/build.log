@@ -1,0 +1,1 @@
+nvcc -O3 -std=c++11 -arch=sm_87 -DTILE=16 -DTHREADS=256 -DBLOCKS=0 -DREPEATS=1 -DWARMUPS=0  eigen.cu -o eigen_capacity

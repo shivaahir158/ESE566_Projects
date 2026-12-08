@@ -1,0 +1,149 @@
+Stage: sfu
+Architecture: sm_87
+2026-10-23T17:31:42-04:00
+./sfu 4096
+operation=sfu device=Orin SMs=8 iters=4096 grid=64 block=256
+RESULT exp=sfu_throughput func=sin variant=precise_f32 | run=1 ms=10.555360 gops=25.431
+RESULT exp=sfu_throughput func=sin variant=precise_f32 | run=2 ms=10.538112 gops=25.473
+RESULT exp=sfu_throughput func=sin variant=precise_f32 | run=3 ms=10.535648 gops=25.479
+RESULT exp=sfu_throughput func=sin variant=precise_f32 | run=4 ms=10.502720 gops=25.559
+RESULT exp=sfu_throughput func=sin variant=precise_f32 | run=5 ms=8.051008 gops=33.342
+RESULT exp=sfu_throughput func=sin variant=intrinsic_f32 | run=1 ms=2.110976 gops=127.162
+RESULT exp=sfu_throughput func=sin variant=intrinsic_f32 | run=2 ms=2.110400 gops=127.196
+RESULT exp=sfu_throughput func=sin variant=intrinsic_f32 | run=3 ms=2.109440 gops=127.254
+RESULT exp=sfu_throughput func=sin variant=intrinsic_f32 | run=4 ms=2.110336 gops=127.200
+RESULT exp=sfu_throughput func=sin variant=intrinsic_f32 | run=5 ms=2.109536 gops=127.249
+RESULT exp=sfu_throughput func=sin variant=f64 | run=1 ms=21.461439 gops=0.782
+RESULT exp=sfu_throughput func=sin variant=f64 | run=2 ms=21.456224 gops=0.782
+RESULT exp=sfu_throughput func=sin variant=f64 | run=3 ms=21.450720 gops=0.782
+RESULT exp=sfu_throughput func=sin variant=f64 | run=4 ms=21.459105 gops=0.782
+RESULT exp=sfu_throughput func=sin variant=f64 | run=5 ms=21.447296 gops=0.782
+RESULT exp=sfu_throughput func=cos variant=precise_f32 | run=1 ms=7.790944 gops=34.455
+RESULT exp=sfu_throughput func=cos variant=precise_f32 | run=2 ms=7.813088 gops=34.357
+RESULT exp=sfu_throughput func=cos variant=precise_f32 | run=3 ms=7.803712 gops=34.398
+RESULT exp=sfu_throughput func=cos variant=precise_f32 | run=4 ms=7.779584 gops=34.505
+RESULT exp=sfu_throughput func=cos variant=precise_f32 | run=5 ms=7.781216 gops=34.498
+RESULT exp=sfu_throughput func=cos variant=intrinsic_f32 | run=1 ms=2.114112 gops=126.973
+RESULT exp=sfu_throughput func=cos variant=intrinsic_f32 | run=2 ms=2.111328 gops=127.141
+RESULT exp=sfu_throughput func=cos variant=intrinsic_f32 | run=3 ms=2.108544 gops=127.308
+RESULT exp=sfu_throughput func=cos variant=intrinsic_f32 | run=4 ms=2.108544 gops=127.308
+RESULT exp=sfu_throughput func=cos variant=intrinsic_f32 | run=5 ms=2.111584 gops=127.125
+RESULT exp=sfu_throughput func=cos variant=f64 | run=1 ms=21.565023 gops=0.778
+RESULT exp=sfu_throughput func=cos variant=f64 | run=2 ms=21.557920 gops=0.778
+RESULT exp=sfu_throughput func=cos variant=f64 | run=3 ms=21.555967 gops=0.778
+RESULT exp=sfu_throughput func=cos variant=f64 | run=4 ms=21.566175 gops=0.778
+RESULT exp=sfu_throughput func=cos variant=f64 | run=5 ms=21.586720 gops=0.777
+RESULT exp=sfu_throughput func=exp variant=precise_f32 | run=1 ms=2.760864 gops=97.229
+RESULT exp=sfu_throughput func=exp variant=precise_f32 | run=2 ms=2.768928 gops=96.946
+RESULT exp=sfu_throughput func=exp variant=precise_f32 | run=3 ms=2.758528 gops=97.311
+RESULT exp=sfu_throughput func=exp variant=precise_f32 | run=4 ms=2.756704 gops=97.376
+RESULT exp=sfu_throughput func=exp variant=precise_f32 | run=5 ms=2.760864 gops=97.229
+RESULT exp=sfu_throughput func=exp variant=intrinsic_f32 | run=1 ms=2.146528 gops=125.056
+RESULT exp=sfu_throughput func=exp variant=intrinsic_f32 | run=2 ms=2.146112 gops=125.080
+RESULT exp=sfu_throughput func=exp variant=intrinsic_f32 | run=3 ms=2.147584 gops=124.994
+RESULT exp=sfu_throughput func=exp variant=intrinsic_f32 | run=4 ms=2.147616 gops=124.992
+RESULT exp=sfu_throughput func=exp variant=intrinsic_f32 | run=5 ms=2.150624 gops=124.817
+RESULT exp=sfu_throughput func=exp variant=f64 | run=1 ms=19.758017 gops=0.849
+RESULT exp=sfu_throughput func=exp variant=f64 | run=2 ms=19.753664 gops=0.849
+RESULT exp=sfu_throughput func=exp variant=f64 | run=3 ms=19.763264 gops=0.849
+RESULT exp=sfu_throughput func=exp variant=f64 | run=4 ms=19.747200 gops=0.850
+RESULT exp=sfu_throughput func=exp variant=f64 | run=5 ms=19.750080 gops=0.849
+RESULT exp=sfu_throughput func=log variant=precise_f32 | run=1 ms=7.853120 gops=34.182
+RESULT exp=sfu_throughput func=log variant=precise_f32 | run=2 ms=7.853856 gops=34.179
+RESULT exp=sfu_throughput func=log variant=precise_f32 | run=3 ms=7.852160 gops=34.186
+RESULT exp=sfu_throughput func=log variant=precise_f32 | run=4 ms=7.851456 gops=34.189
+RESULT exp=sfu_throughput func=log variant=precise_f32 | run=5 ms=9.265792 gops=28.971
+RESULT exp=sfu_throughput func=log variant=intrinsic_f32 | run=1 ms=4.260576 gops=63.005
+RESULT exp=sfu_throughput func=log variant=intrinsic_f32 | run=2 ms=3.516768 gops=76.330
+RESULT exp=sfu_throughput func=log variant=intrinsic_f32 | run=3 ms=4.826432 gops=55.618
+RESULT exp=sfu_throughput func=log variant=intrinsic_f32 | run=4 ms=2.120064 gops=126.617
+RESULT exp=sfu_throughput func=log variant=intrinsic_f32 | run=5 ms=3.308672 gops=81.131
+RESULT exp=sfu_throughput func=log variant=f64 | run=1 ms=37.461346 gops=0.448
+RESULT exp=sfu_throughput func=log variant=f64 | run=2 ms=37.459042 gops=0.448
+RESULT exp=sfu_throughput func=log variant=f64 | run=3 ms=37.461346 gops=0.448
+RESULT exp=sfu_throughput func=log variant=f64 | run=4 ms=37.450657 gops=0.448
+RESULT exp=sfu_throughput func=log variant=f64 | run=5 ms=37.439648 gops=0.448
+RESULT exp=sfu_throughput func=rsqrt variant=precise_f32 | run=1 ms=6.675936 gops=40.209
+RESULT exp=sfu_throughput func=rsqrt variant=precise_f32 | run=2 ms=6.662048 gops=40.293
+RESULT exp=sfu_throughput func=rsqrt variant=precise_f32 | run=3 ms=6.665792 gops=40.271
+RESULT exp=sfu_throughput func=rsqrt variant=precise_f32 | run=4 ms=6.658880 gops=40.312
+RESULT exp=sfu_throughput func=rsqrt variant=precise_f32 | run=5 ms=6.667776 gops=40.259
+RESULT exp=sfu_throughput func=rsqrt variant=intrinsic_f32 | run=1 ms=2.120448 gops=126.594
+RESULT exp=sfu_throughput func=rsqrt variant=intrinsic_f32 | run=2 ms=2.120416 gops=126.596
+RESULT exp=sfu_throughput func=rsqrt variant=intrinsic_f32 | run=3 ms=2.119168 gops=126.670
+RESULT exp=sfu_throughput func=rsqrt variant=intrinsic_f32 | run=4 ms=2.124736 gops=126.338
+RESULT exp=sfu_throughput func=rsqrt variant=intrinsic_f32 | run=5 ms=2.121056 gops=126.557
+RESULT exp=sfu_throughput func=rsqrt variant=f64 | run=1 ms=7.281472 gops=2.304
+RESULT exp=sfu_throughput func=rsqrt variant=f64 | run=2 ms=7.284192 gops=2.303
+RESULT exp=sfu_throughput func=rsqrt variant=f64 | run=3 ms=7.285280 gops=2.303
+RESULT exp=sfu_throughput func=rsqrt variant=f64 | run=4 ms=7.280128 gops=2.305
+RESULT exp=sfu_throughput func=rsqrt variant=f64 | run=5 ms=7.283360 gops=2.303
+RESULT exp=sfu_throughput func=div variant=precise_f32 | run=1 ms=3.448768 gops=77.835
+RESULT exp=sfu_throughput func=div variant=precise_f32 | run=2 ms=3.447712 gops=77.859
+RESULT exp=sfu_throughput func=div variant=precise_f32 | run=3 ms=3.446336 gops=77.890
+RESULT exp=sfu_throughput func=div variant=precise_f32 | run=4 ms=3.445248 gops=77.915
+RESULT exp=sfu_throughput func=div variant=precise_f32 | run=5 ms=3.448864 gops=77.833
+RESULT exp=sfu_throughput func=div variant=intrinsic_f32 | run=1 ms=2.155360 gops=124.543
+RESULT exp=sfu_throughput func=div variant=intrinsic_f32 | run=2 ms=2.155360 gops=124.543
+RESULT exp=sfu_throughput func=div variant=intrinsic_f32 | run=3 ms=2.159200 gops=124.322
+RESULT exp=sfu_throughput func=div variant=intrinsic_f32 | run=4 ms=2.155520 gops=124.534
+RESULT exp=sfu_throughput func=div variant=intrinsic_f32 | run=5 ms=2.155168 gops=124.554
+RESULT exp=sfu_throughput func=div variant=f64 | run=1 ms=7.003776 gops=2.395
+RESULT exp=sfu_throughput func=div variant=f64 | run=2 ms=7.001024 gops=2.396
+RESULT exp=sfu_throughput func=div variant=f64 | run=3 ms=6.998400 gops=2.397
+RESULT exp=sfu_throughput func=div variant=f64 | run=4 ms=6.997280 gops=2.398
+RESULT exp=sfu_throughput func=div variant=f64 | run=5 ms=6.999072 gops=2.397
+RESULT exp=sfu_throughput func=sqrt variant=precise_f32 | run=1 ms=3.300096 gops=81.342
+RESULT exp=sfu_throughput func=sqrt variant=precise_f32 | run=2 ms=3.297696 gops=81.401
+RESULT exp=sfu_throughput func=sqrt variant=precise_f32 | run=3 ms=3.301248 gops=81.313
+RESULT exp=sfu_throughput func=sqrt variant=precise_f32 | run=4 ms=3.302848 gops=81.274
+RESULT exp=sfu_throughput func=sqrt variant=precise_f32 | run=5 ms=3.298848 gops=81.372
+RESULT exp=sfu_throughput func=sqrt variant=intrinsic_f32 | run=1 ms=2.162048 gops=124.158
+RESULT exp=sfu_throughput func=sqrt variant=intrinsic_f32 | run=2 ms=2.159840 gops=124.285
+RESULT exp=sfu_throughput func=sqrt variant=intrinsic_f32 | run=3 ms=2.164512 gops=124.017
+RESULT exp=sfu_throughput func=sqrt variant=intrinsic_f32 | run=4 ms=2.160544 gops=124.244
+RESULT exp=sfu_throughput func=sqrt variant=intrinsic_f32 | run=5 ms=2.160672 gops=124.237
+RESULT exp=sfu_throughput func=sqrt variant=f64 | run=1 ms=18.194880 gops=0.922
+RESULT exp=sfu_throughput func=sqrt variant=f64 | run=2 ms=10.650432 gops=1.575
+RESULT exp=sfu_throughput func=sqrt variant=f64 | run=3 ms=10.644128 gops=1.576
+RESULT exp=sfu_throughput func=sqrt variant=f64 | run=4 ms=10.645984 gops=1.576
+RESULT exp=sfu_throughput func=sqrt variant=f64 | run=5 ms=10.647936 gops=1.576
+RESULT exp=sfu_accuracy func=sin variant=precise_f32 range=narrow lo=-3.14159 hi=3.14159 | max_abs_err=7.822e-08 max_rel_err=1.160e-07
+RESULT exp=sfu_accuracy func=sin variant=intrinsic_f32 range=narrow lo=-3.14159 hi=3.14159 | max_abs_err=3.400e-07 max_rel_err=6.246e-02
+RESULT exp=sfu_accuracy func=sin variant=precise_f32 range=wide lo=-1000 hi=1000 | max_abs_err=8.384e-08 max_rel_err=1.178e-07
+RESULT exp=sfu_accuracy func=sin variant=intrinsic_f32 range=wide lo=-1000 hi=1000 | max_abs_err=1.357e-04 max_rel_err=1.346e+01
+RESULT exp=sfu_accuracy func=cos variant=precise_f32 range=narrow lo=-3.14159 hi=3.14159 | max_abs_err=6.770e-08 max_rel_err=1.138e-07
+RESULT exp=sfu_accuracy func=cos variant=intrinsic_f32 range=narrow lo=-3.14159 hi=3.14159 | max_abs_err=3.851e-07 max_rel_err=7.111e-02
+RESULT exp=sfu_accuracy func=cos variant=precise_f32 range=wide lo=-1000 hi=1000 | max_abs_err=8.442e-08 max_rel_err=1.163e-07
+RESULT exp=sfu_accuracy func=cos variant=intrinsic_f32 range=wide lo=-1000 hi=1000 | max_abs_err=1.354e-04 max_rel_err=5.079e+00
+RESULT exp=sfu_accuracy func=exp variant=precise_f32 range=normal lo=-10 hi=10 | max_abs_err=2.406e-03 max_rel_err=1.427e-07
+RESULT exp=sfu_accuracy func=exp variant=intrinsic_f32 range=normal lo=-10 hi=10 | max_abs_err=1.040e-02 max_rel_err=4.983e-07
+RESULT exp=sfu_accuracy func=log variant=precise_f32 range=normal lo=0.001 hi=1000 | max_abs_err=2.754e-07 max_rel_err=7.442e-08
+RESULT exp=sfu_accuracy func=log variant=intrinsic_f32 range=normal lo=0.001 hi=1000 | max_abs_err=9.004e-07 max_rel_err=1.720e-03
+RESULT exp=sfu_accuracy func=rsqrt variant=precise_f32 range=normal lo=0.001 hi=1000 | max_abs_err=1.418e-06 max_rel_err=8.940e-08
+RESULT exp=sfu_accuracy func=rsqrt variant=intrinsic_f32 range=normal lo=0.001 hi=1000 | max_abs_err=1.141e-06 max_rel_err=1.235e-07
+RESULT exp=sfu_accuracy func=div variant=precise_f32 range=normal lo=0.001 hi=1000 | max_abs_err=1.638e-05 max_rel_err=5.960e-08
+RESULT exp=sfu_accuracy func=div variant=intrinsic_f32 range=normal lo=0.001 hi=1000 | max_abs_err=1.638e-05 max_rel_err=9.612e-08
+RESULT exp=sfu_accuracy func=sqrt variant=precise_f32 range=normal lo=0.001 hi=1000 | max_abs_err=9.537e-07 max_rel_err=5.960e-08
+RESULT exp=sfu_accuracy func=sqrt variant=intrinsic_f32 range=normal lo=0.001 hi=1000 | max_abs_err=4.334e-06 max_rel_err=1.543e-07
+RESULT exp=sfu_softmax n=4096 variant=precise_f32 | run=1 ms=6.082880 approx_gbps=33.097
+RESULT exp=sfu_softmax n=4096 variant=precise_f32 | run=2 ms=6.067136 approx_gbps=33.183
+RESULT exp=sfu_softmax n=4096 variant=precise_f32 | run=3 ms=6.066016 approx_gbps=33.189
+RESULT exp=sfu_softmax n=4096 variant=precise_f32 | run=4 ms=6.057216 approx_gbps=33.237
+RESULT exp=sfu_softmax n=4096 variant=precise_f32 | run=5 ms=4.389312 approx_gbps=45.867
+RESULT exp=sfu_softmax_error n=4096 variant=precise_f32 checked_rows=256 | max_abs_err=4.116e-10 max_rel_err=5.096e-07
+RESULT exp=sfu_softmax n=4096 variant=intrinsic_f32 | run=1 ms=2.877696 approx_gbps=69.961
+RESULT exp=sfu_softmax n=4096 variant=intrinsic_f32 | run=2 ms=2.870816 approx_gbps=70.129
+RESULT exp=sfu_softmax n=4096 variant=intrinsic_f32 | run=3 ms=2.882624 approx_gbps=69.841
+RESULT exp=sfu_softmax n=4096 variant=intrinsic_f32 | run=4 ms=2.874848 approx_gbps=70.030
+RESULT exp=sfu_softmax n=4096 variant=intrinsic_f32 | run=5 ms=2.869888 approx_gbps=70.151
+RESULT exp=sfu_softmax_error n=4096 variant=intrinsic_f32 checked_rows=256 | max_abs_err=4.413e-10 max_rel_err=8.071e-07
+RESULT exp=sfu_softmax n=4096 variant=f64 | run=1 ms=32.246784 approx_gbps=12.487
+RESULT exp=sfu_softmax n=4096 variant=f64 | run=2 ms=28.088736 approx_gbps=14.335
+RESULT exp=sfu_softmax n=4096 variant=f64 | run=3 ms=25.065409 approx_gbps=16.064
+RESULT exp=sfu_softmax n=4096 variant=f64 | run=4 ms=25.069311 approx_gbps=16.062
+RESULT exp=sfu_softmax n=4096 variant=f64 | run=5 ms=25.073824 approx_gbps=16.059
+RESULT exp=sfu_softmax_error n=4096 variant=f64 checked_rows=256 | max_abs_err=9.107e-18 max_rel_err=4.963e-15
+Summary: /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/sfu/sfu_4096.md
+2026-10-23T17:31:51-04:00
+Saved stage: /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/sfu

@@ -1,0 +1,10 @@
+fnn mode=train precision_build=float32
+normalize channel=0 mean=0.4915 std=0.2472
+normalize channel=1 mean=0.4821 std=0.2437
+normalize channel=2 mean=0.4464 std=0.2617
+data dataset=cifar10 train_pool=45000 val=5000 test=10000 dim=3072 classes=10 load_ms=1309 mode=gpu
+network params=4206602 device_bytes=55214208 dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=cpu
+pool base=45000 replay=0 range=0:45000 classes=all
+EPOCH epoch=1 lr=0.01000 steps=30 train_loss=2.2179 train_acc=0.2805 val_loss=1.9949 val_acc=0.3384 epoch_ms=4938.5 step_ms=164.615 images_per_s=778
+RESULT exp=cpu_baseline dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=cpu epochs=1 lr=0.01 | train_s=4.938 step_ms=164.6152 images_per_s=778 val_acc=0.3384 best_val_acc=0.3384 test_loss=1.9643 test_acc=0.3518 test_eval_ms=5798.3
+exit_code=0

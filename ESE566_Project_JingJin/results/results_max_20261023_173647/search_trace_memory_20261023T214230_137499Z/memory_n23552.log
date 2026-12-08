@@ -1,0 +1,9 @@
+operation=trace N=23552 buffer_bytes=4437574376 precision=float32
+stage=host_allocate buffer=0 bytes=2218786816
+stage=host_allocate buffer=1 bytes=4
+stage=device_allocate buffer=0 bytes=2218786816
+NvMapMemAllocInternalTagged: 1075072515 error 12
+NvMapMemHandleAlloc: error 0
+NvMapMemAllocInternalTagged: 1075072515 error 12
+NvMapMemHandleAlloc: error 0
+probe_status=CUDA_ALLOCATION_FAILED stage=allocate message=out of memory

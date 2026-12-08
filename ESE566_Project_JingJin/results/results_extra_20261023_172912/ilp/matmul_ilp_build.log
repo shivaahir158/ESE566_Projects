@@ -1,0 +1,14 @@
+nvcc -O3 -std=c++11 -arch=sm_87 -Xptxas=-v  matmul_ilp.cu -o matmul_ilp
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z9reg4x4_dbPKfS0_Pfi' for 'sm_87'
+ptxas info    : Function properties for _Z9reg4x4_dbPKfS0_Pfi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 79 registers, used 1 barriers, 16512 bytes smem, 380 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z6reg4x4PKfS0_Pfi' for 'sm_87'
+ptxas info    : Function properties for _Z6reg4x4PKfS0_Pfi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 8256 bytes smem, 380 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z7tiled16PKfS0_Pfi' for 'sm_87'
+ptxas info    : Function properties for _Z7tiled16PKfS0_Pfi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 37 registers, used 1 barriers, 2048 bytes smem, 380 bytes cmem[0]

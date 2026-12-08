@@ -1,0 +1,12 @@
+make: Warning: File 'Makefile' has modification time 3131 s in the future
+nvcc -O3 -std=c++11 -arch=sm_87 -DTILE=16 -DTHREADS=256 -DBLOCKS=0 -DREPEATS=3 -Xptxas=-v matmul.cu -o matmul
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z12matmul_naivePKfS0_Pfi' for 'sm_87'
+ptxas info    : Function properties for _Z12matmul_naivePKfS0_Pfi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 0 barriers, 380 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z11matmul_cudaPKfS0_Pfi' for 'sm_87'
+ptxas info    : Function properties for _Z11matmul_cudaPKfS0_Pfi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 24 registers, used 1 barriers, 2048 bytes smem, 380 bytes cmem[0]
+make: warning:  Clock skew detected.  Your build may be incomplete.

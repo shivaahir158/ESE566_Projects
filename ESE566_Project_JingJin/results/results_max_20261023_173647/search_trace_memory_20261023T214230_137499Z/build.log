@@ -1,0 +1,2 @@
+nvcc -O3 -std=c++11 -arch=sm_87 -DTILE=16 -DTHREADS=256 -DBLOCKS=0 -DREPEATS=1  memory_probe.cu -o memory_probe
+nvcc -O3 -std=c++11 -arch=sm_87 -DTILE=16 -DTHREADS=256 -DBLOCKS=0 -DREPEATS=1 -DWARMUPS=0  trace.cu -o trace_capacity

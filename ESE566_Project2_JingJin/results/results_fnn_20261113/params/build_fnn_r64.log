@@ -1,0 +1,160 @@
+nvcc -O3 -std=c++17 -arch=sm_87 -Xptxas=-v -Xcompiler -fopenmp -DTILE=16 -maxrregcount=64 fnn.cu -o fnn_r64 -lgomp
+ptxas info    : Overriding maximum register limit 256 for '_ZN3gpu11k_gemm_int8EiiiPKiS1_PKffS3_ifPfPai' with  64 of maxrregcount option
+ptxas info    : Overriding maximum register limit 256 for '_ZN3gpu10k_quantizeEPKfPaiiif' with  64 of maxrregcount option
+ptxas info    : Overriding maximum register limit 256 for '_ZN3gpu11k_gemm_wmmaILb1ELb1EEEviiiPK6__halfiS3_iPfi' with  64 of maxrregcount option
+ptxas info    : Overriding maximum register limit 256 for '_ZN3gpu11k_gemm_wmmaILb0ELb1EEEviiiPK6__halfiS3_iPfi' with  64 of maxrregcount option
+ptxas info    : Overriding maximum register limit 256 for '_ZN3gpu11k_gemm_wmmaILb1ELb0EEEviiiPK6__halfiS3_iPfi' with  64 of maxrregcount option
+ptxas info    : Overriding maximum register limit 256 for '_ZN3gpu11k_gemm_wmmaILb0ELb0EEEviiiPK6__halfiS3_iPfi' with  64 of maxrregcount option
+ptxas info    : Overriding maximum register limit 256 for '_ZN3gpu9k_to_halfEPKfP6__halfmf' with  64 of maxrregcount option
+ptxas info    : Overriding maximum register limit 256 for '_ZN3gpu15k_gather_labelsEPKiS1_Pii' with  64 of maxrregcount option
+ptxas info    : Overriding maximum register limit 256 for '_ZN3gpu8k_gatherEPKfPKiPfii' with  64 of maxrregcount option
+ptxas info    : Overriding maximum register limit 256 for '_ZN3gpu5k_sgdEPfPKfS0_mffff' with  64 of maxrregcount option
+ptxas info    : Overriding maximum register limit 256 for '_ZN3gpu8k_colsumEPKfPfii' with  64 of maxrregcount option
+ptxas info    : Overriding maximum register limit 256 for '_ZN3gpu16k_softmax_threadEPKfPKiPfiifS4_PiS5_i' with  64 of maxrregcount option
+ptxas info    : Overriding maximum register limit 256 for '_ZN3gpu14k_softmax_warpEPKfPKiPfiifS4_PiS5_i' with  64 of maxrregcount option
+ptxas info    : Overriding maximum register limit 256 for '_ZN3gpu14k_act_backwardEPKfS1_PfP6__halfmi' with  64 of maxrregcount option
+ptxas info    : Overriding maximum register limit 256 for '_ZN3gpu10k_bias_actEPKfS1_PfP6__halfmiii' with  64 of maxrregcount option
+ptxas info    : Overriding maximum register limit 256 for '_ZN3gpu12k_gemm_tiledILb1ELb1EEEviiiPKfiS2_iPfiiS2_S3_ii' with  64 of maxrregcount option
+ptxas info    : Overriding maximum register limit 256 for '_ZN3gpu12k_gemm_tiledILb0ELb1EEEviiiPKfiS2_iPfiiS2_S3_ii' with  64 of maxrregcount option
+ptxas info    : Overriding maximum register limit 256 for '_ZN3gpu12k_gemm_tiledILb1ELb0EEEviiiPKfiS2_iPfiiS2_S3_ii' with  64 of maxrregcount option
+ptxas info    : Overriding maximum register limit 256 for '_ZN3gpu12k_gemm_tiledILb0ELb0EEEviiiPKfiS2_iPfiiS2_S3_ii' with  64 of maxrregcount option
+ptxas info    : Overriding maximum register limit 256 for '_ZN3gpu12k_gemm_naiveILb1ELb1EEEviiiPKfiS2_iPfiiS2_S3_ii' with  64 of maxrregcount option
+ptxas info    : Overriding maximum register limit 256 for '_ZN3gpu12k_gemm_naiveILb0ELb1EEEviiiPKfiS2_iPfiiS2_S3_ii' with  64 of maxrregcount option
+ptxas info    : Overriding maximum register limit 256 for '_ZN3gpu12k_gemm_naiveILb1ELb0EEEviiiPKfiS2_iPfiiS2_S3_ii' with  64 of maxrregcount option
+ptxas info    : Overriding maximum register limit 256 for '_ZN3gpu12k_gemm_naiveILb0ELb0EEEviiiPKfiS2_iPfiiS2_S3_ii' with  64 of maxrregcount option
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN3gpu11k_gemm_int8EiiiPKiS1_PKffS3_ifPfPai' for 'sm_87'
+ptxas info    : Function properties for _ZN3gpu11k_gemm_int8EiiiPKiS1_PKffS3_ifPfPai
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 1 barriers, 2176 bytes smem, 436 bytes cmem[0]
+ptxas info    : Compile time = 13.926 ms
+ptxas info    : Compiling entry function '_ZN3gpu10k_quantizeEPKfPaiiif' for 'sm_87'
+ptxas info    : Function properties for _ZN3gpu10k_quantizeEPKfPaiiif
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 16 registers, used 0 barriers, 384 bytes cmem[0]
+ptxas info    : Compile time = 14.103 ms
+ptxas info    : Compiling entry function '_ZN3gpu11k_gemm_wmmaILb1ELb1EEEviiiPK6__halfiS3_iPfi' for 'sm_87'
+ptxas info    : Function properties for _ZN3gpu11k_gemm_wmmaILb1ELb1EEEviiiPK6__halfiS3_iPfi
+    48 bytes stack frame, 60 bytes spill stores, 72 bytes spill loads
+ptxas info    : Used 64 registers, used 0 barriers, 48 bytes cumulative stack size, 412 bytes cmem[0]
+ptxas info    : Compile time = 51.569 ms
+ptxas info    : Compiling entry function '_ZN3gpu11k_gemm_wmmaILb0ELb1EEEviiiPK6__halfiS3_iPfi' for 'sm_87'
+ptxas info    : Function properties for _ZN3gpu11k_gemm_wmmaILb0ELb1EEEviiiPK6__halfiS3_iPfi
+    48 bytes stack frame, 48 bytes spill stores, 40 bytes spill loads
+ptxas info    : Used 64 registers, used 0 barriers, 48 bytes cumulative stack size, 412 bytes cmem[0]
+ptxas info    : Compile time = 48.064 ms
+ptxas info    : Compiling entry function '_ZN3gpu11k_gemm_wmmaILb1ELb0EEEviiiPK6__halfiS3_iPfi' for 'sm_87'
+ptxas info    : Function properties for _ZN3gpu11k_gemm_wmmaILb1ELb0EEEviiiPK6__halfiS3_iPfi
+    24 bytes stack frame, 24 bytes spill stores, 24 bytes spill loads
+ptxas info    : Used 64 registers, used 0 barriers, 24 bytes cumulative stack size, 412 bytes cmem[0]
+ptxas info    : Compile time = 52.472 ms
+ptxas info    : Compiling entry function '_ZN3gpu11k_gemm_wmmaILb0ELb0EEEviiiPK6__halfiS3_iPfi' for 'sm_87'
+ptxas info    : Function properties for _ZN3gpu11k_gemm_wmmaILb0ELb0EEEviiiPK6__halfiS3_iPfi
+    24 bytes stack frame, 20 bytes spill stores, 20 bytes spill loads
+ptxas info    : Used 64 registers, used 0 barriers, 24 bytes cumulative stack size, 412 bytes cmem[0]
+ptxas info    : Compile time = 50.385 ms
+ptxas info    : Compiling entry function '_ZN3gpu9k_to_halfEPKfP6__halfmf' for 'sm_87'
+ptxas info    : Function properties for _ZN3gpu9k_to_halfEPKfP6__halfmf
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 10 registers, used 0 barriers, 380 bytes cmem[0]
+ptxas info    : Compile time = 3.767 ms
+ptxas info    : Compiling entry function '_ZN3gpu15k_gather_labelsEPKiS1_Pii' for 'sm_87'
+ptxas info    : Function properties for _ZN3gpu15k_gather_labelsEPKiS1_Pii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 10 registers, used 0 barriers, 380 bytes cmem[0]
+ptxas info    : Compile time = 2.228 ms
+ptxas info    : Compiling entry function '_ZN3gpu8k_gatherEPKfPKiPfii' for 'sm_87'
+ptxas info    : Function properties for _ZN3gpu8k_gatherEPKfPKiPfii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 16 registers, used 0 barriers, 384 bytes cmem[0]
+ptxas info    : Compile time = 13.029 ms
+ptxas info    : Compiling entry function '_ZN3gpu5k_sgdEPfPKfS0_mffff' for 'sm_87'
+ptxas info    : Function properties for _ZN3gpu5k_sgdEPfPKfS0_mffff
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 16 registers, used 0 barriers, 400 bytes cmem[0]
+ptxas info    : Compile time = 4.358 ms
+ptxas info    : Compiling entry function '_ZN3gpu8k_colsumEPKfPfii' for 'sm_87'
+ptxas info    : Function properties for _ZN3gpu8k_colsumEPKfPfii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 36 registers, used 0 barriers, 376 bytes cmem[0]
+ptxas info    : Compile time = 13.354 ms
+ptxas info    : Compiling entry function '_ZN3gpu16k_softmax_threadEPKfPKiPfiifS4_PiS5_i' for 'sm_87'
+ptxas info    : Function properties for _ZN3gpu16k_softmax_threadEPKfPKiPfiifS4_PiS5_i
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 0 barriers, 420 bytes cmem[0]
+ptxas info    : Compile time = 75.731 ms
+ptxas info    : Compiling entry function '_ZN3gpu14k_softmax_warpEPKfPKiPfiifS4_PiS5_i' for 'sm_87'
+ptxas info    : Function properties for _ZN3gpu14k_softmax_warpEPKfPKiPfiifS4_PiS5_i
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 0 barriers, 420 bytes cmem[0]
+ptxas info    : Compile time = 93.408 ms
+ptxas info    : Compiling entry function '_ZN3gpu14k_act_backwardEPKfS1_PfP6__halfmi' for 'sm_87'
+ptxas info    : Function properties for _ZN3gpu14k_act_backwardEPKfS1_PfP6__halfmi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 16 registers, used 0 barriers, 396 bytes cmem[0]
+ptxas info    : Compile time = 11.725 ms
+ptxas info    : Compiling entry function '_ZN3gpu10k_bias_actEPKfS1_PfP6__halfmiii' for 'sm_87'
+ptxas info    : Function properties for _ZN3gpu10k_bias_actEPKfS1_PfP6__halfmiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 22 registers, used 0 barriers, 404 bytes cmem[0]
+ptxas info    : Compile time = 29.627 ms
+ptxas info    : Compiling entry function '_ZN3gpu10k_gemm_regILb1ELb1EEEviiiPKfiS2_iPfiiS2_S3_ii' for 'sm_87'
+ptxas info    : Function properties for _ZN3gpu10k_gemm_regILb1ELb1EEEviiiPKfiS2_iPfiiS2_S3_ii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 8512 bytes smem, 440 bytes cmem[0], 48 bytes cmem[2]
+ptxas info    : Compile time = 414.115 ms
+ptxas info    : Compiling entry function '_ZN3gpu10k_gemm_regILb0ELb1EEEviiiPKfiS2_iPfiiS2_S3_ii' for 'sm_87'
+ptxas info    : Function properties for _ZN3gpu10k_gemm_regILb0ELb1EEEviiiPKfiS2_iPfiiS2_S3_ii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 48 registers, used 1 barriers, 8512 bytes smem, 440 bytes cmem[0], 48 bytes cmem[2]
+ptxas info    : Compile time = 427.214 ms
+ptxas info    : Compiling entry function '_ZN3gpu10k_gemm_regILb1ELb0EEEviiiPKfiS2_iPfiiS2_S3_ii' for 'sm_87'
+ptxas info    : Function properties for _ZN3gpu10k_gemm_regILb1ELb0EEEviiiPKfiS2_iPfiiS2_S3_ii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 8512 bytes smem, 440 bytes cmem[0], 48 bytes cmem[2]
+ptxas info    : Compile time = 418.214 ms
+ptxas info    : Compiling entry function '_ZN3gpu10k_gemm_regILb0ELb0EEEviiiPKfiS2_iPfiiS2_S3_ii' for 'sm_87'
+ptxas info    : Function properties for _ZN3gpu10k_gemm_regILb0ELb0EEEviiiPKfiS2_iPfiiS2_S3_ii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 8512 bytes smem, 440 bytes cmem[0], 48 bytes cmem[2]
+ptxas info    : Compile time = 425.567 ms
+ptxas info    : Compiling entry function '_ZN3gpu12k_gemm_tiledILb1ELb1EEEviiiPKfiS2_iPfiiS2_S3_ii' for 'sm_87'
+ptxas info    : Function properties for _ZN3gpu12k_gemm_tiledILb1ELb1EEEviiiPKfiS2_iPfiiS2_S3_ii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 24 registers, used 1 barriers, 2176 bytes smem, 440 bytes cmem[0]
+ptxas info    : Compile time = 21.442 ms
+ptxas info    : Compiling entry function '_ZN3gpu12k_gemm_tiledILb0ELb1EEEviiiPKfiS2_iPfiiS2_S3_ii' for 'sm_87'
+ptxas info    : Function properties for _ZN3gpu12k_gemm_tiledILb0ELb1EEEviiiPKfiS2_iPfiiS2_S3_ii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 22 registers, used 1 barriers, 2176 bytes smem, 440 bytes cmem[0]
+ptxas info    : Compile time = 19.621 ms
+ptxas info    : Compiling entry function '_ZN3gpu12k_gemm_tiledILb1ELb0EEEviiiPKfiS2_iPfiiS2_S3_ii' for 'sm_87'
+ptxas info    : Function properties for _ZN3gpu12k_gemm_tiledILb1ELb0EEEviiiPKfiS2_iPfiiS2_S3_ii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 26 registers, used 1 barriers, 2176 bytes smem, 440 bytes cmem[0]
+ptxas info    : Compile time = 20.355 ms
+ptxas info    : Compiling entry function '_ZN3gpu12k_gemm_tiledILb0ELb0EEEviiiPKfiS2_iPfiiS2_S3_ii' for 'sm_87'
+ptxas info    : Function properties for _ZN3gpu12k_gemm_tiledILb0ELb0EEEviiiPKfiS2_iPfiiS2_S3_ii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 23 registers, used 1 barriers, 2176 bytes smem, 440 bytes cmem[0]
+ptxas info    : Compile time = 19.807 ms
+ptxas info    : Compiling entry function '_ZN3gpu12k_gemm_naiveILb1ELb1EEEviiiPKfiS2_iPfiiS2_S3_ii' for 'sm_87'
+ptxas info    : Function properties for _ZN3gpu12k_gemm_naiveILb1ELb1EEEviiiPKfiS2_iPfiiS2_S3_ii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 48 registers, used 0 barriers, 440 bytes cmem[0]
+ptxas info    : Compile time = 34.190 ms
+ptxas info    : Compiling entry function '_ZN3gpu12k_gemm_naiveILb0ELb1EEEviiiPKfiS2_iPfiiS2_S3_ii' for 'sm_87'
+ptxas info    : Function properties for _ZN3gpu12k_gemm_naiveILb0ELb1EEEviiiPKfiS2_iPfiiS2_S3_ii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 47 registers, used 0 barriers, 440 bytes cmem[0]
+ptxas info    : Compile time = 30.076 ms
+ptxas info    : Compiling entry function '_ZN3gpu12k_gemm_naiveILb1ELb0EEEviiiPKfiS2_iPfiiS2_S3_ii' for 'sm_87'
+ptxas info    : Function properties for _ZN3gpu12k_gemm_naiveILb1ELb0EEEviiiPKfiS2_iPfiiS2_S3_ii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 48 registers, used 0 barriers, 440 bytes cmem[0]
+ptxas info    : Compile time = 36.727 ms
+ptxas info    : Compiling entry function '_ZN3gpu12k_gemm_naiveILb0ELb0EEEviiiPKfiS2_iPfiiS2_S3_ii' for 'sm_87'
+ptxas info    : Function properties for _ZN3gpu12k_gemm_naiveILb0ELb0EEEviiiPKfiS2_iPfiiS2_S3_ii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 48 registers, used 0 barriers, 440 bytes cmem[0]
+ptxas info    : Compile time = 33.767 ms

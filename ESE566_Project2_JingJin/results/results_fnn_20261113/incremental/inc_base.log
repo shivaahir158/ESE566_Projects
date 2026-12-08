@@ -1,0 +1,41 @@
+fnn mode=train precision_build=float32
+device name="Orin" cc=8.7 sms=8 mem_total_mib=7546 mem_free_mib=3516
+normalize channel=0 mean=0.4915 std=0.2472
+normalize channel=1 mean=0.4821 std=0.2437
+normalize channel=2 mean=0.4464 std=0.2617
+data dataset=cifar10 train_pool=45000 val=5000 test=10000 dim=3072 classes=10 load_ms=1459 mode=gpu
+network params=4206602 device_bytes=55214208 dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu
+pool base=35000 replay=0 range=0:35000 classes=all
+EPOCH epoch=1 lr=0.01000 steps=273 train_loss=1.7006 train_acc=0.4111 val_loss=1.5237 val_acc=0.4634 epoch_ms=1463.9 step_ms=5.362 images_per_s=23870
+EPOCH epoch=2 lr=0.01000 steps=273 train_loss=1.3528 train_acc=0.5278 val_loss=1.4456 val_acc=0.4992 epoch_ms=1418.5 step_ms=5.196 images_per_s=24634
+EPOCH epoch=3 lr=0.01000 steps=273 train_loss=1.1827 train_acc=0.5887 val_loss=1.4242 val_acc=0.5028 epoch_ms=1414.9 step_ms=5.183 images_per_s=24698
+EPOCH epoch=4 lr=0.01000 steps=273 train_loss=1.0418 train_acc=0.6419 val_loss=1.4647 val_acc=0.5020 epoch_ms=1417.3 step_ms=5.191 images_per_s=24656
+EPOCH epoch=5 lr=0.01000 steps=273 train_loss=0.9139 train_acc=0.6883 val_loss=1.4681 val_acc=0.5080 epoch_ms=1415.0 step_ms=5.183 images_per_s=24696
+EPOCH epoch=6 lr=0.01000 steps=273 train_loss=0.7895 train_acc=0.7333 val_loss=1.5238 val_acc=0.5114 epoch_ms=1418.2 step_ms=5.195 images_per_s=24640
+EPOCH epoch=7 lr=0.01000 steps=273 train_loss=0.6788 train_acc=0.7721 val_loss=1.5623 val_acc=0.5166 epoch_ms=1415.8 step_ms=5.186 images_per_s=24681
+EPOCH epoch=8 lr=0.01000 steps=273 train_loss=0.5732 train_acc=0.8102 val_loss=1.6538 val_acc=0.5126 epoch_ms=1416.0 step_ms=5.187 images_per_s=24678
+EPOCH epoch=9 lr=0.01000 steps=273 train_loss=0.4827 train_acc=0.8422 val_loss=1.6563 val_acc=0.5128 epoch_ms=1418.9 step_ms=5.198 images_per_s=24627
+EPOCH epoch=10 lr=0.01000 steps=273 train_loss=0.4064 train_acc=0.8700 val_loss=1.7063 val_acc=0.5298 epoch_ms=1416.2 step_ms=5.188 images_per_s=24674
+EPOCH epoch=11 lr=0.00500 steps=273 train_loss=0.2064 train_acc=0.9503 val_loss=1.6959 val_acc=0.5478 epoch_ms=1419.2 step_ms=5.198 images_per_s=24623
+EPOCH epoch=12 lr=0.00500 steps=273 train_loss=0.1361 train_acc=0.9746 val_loss=1.7178 val_acc=0.5424 epoch_ms=1415.2 step_ms=5.184 images_per_s=24691
+EPOCH epoch=13 lr=0.00500 steps=273 train_loss=0.1029 train_acc=0.9843 val_loss=1.7670 val_acc=0.5432 epoch_ms=1419.5 step_ms=5.200 images_per_s=24617
+EPOCH epoch=14 lr=0.00500 steps=273 train_loss=0.0832 train_acc=0.9898 val_loss=1.7988 val_acc=0.5466 epoch_ms=1412.8 step_ms=5.175 images_per_s=24734
+EPOCH epoch=15 lr=0.00500 steps=273 train_loss=0.0690 train_acc=0.9932 val_loss=1.8258 val_acc=0.5428 epoch_ms=1415.8 step_ms=5.186 images_per_s=24681
+EPOCH epoch=16 lr=0.00500 steps=273 train_loss=0.0570 train_acc=0.9956 val_loss=1.8446 val_acc=0.5488 epoch_ms=1415.9 step_ms=5.187 images_per_s=24679
+EPOCH epoch=17 lr=0.00500 steps=273 train_loss=0.0479 train_acc=0.9974 val_loss=1.8625 val_acc=0.5498 epoch_ms=1418.5 step_ms=5.196 images_per_s=24635
+EPOCH epoch=18 lr=0.00500 steps=273 train_loss=0.0423 train_acc=0.9981 val_loss=1.8813 val_acc=0.5442 epoch_ms=1415.8 step_ms=5.186 images_per_s=24682
+EPOCH epoch=19 lr=0.00500 steps=273 train_loss=0.0373 train_acc=0.9987 val_loss=1.8891 val_acc=0.5494 epoch_ms=1418.6 step_ms=5.196 images_per_s=24633
+EPOCH epoch=20 lr=0.00500 steps=273 train_loss=0.0341 train_acc=0.9990 val_loss=1.9036 val_acc=0.5468 epoch_ms=1416.9 step_ms=5.190 images_per_s=24663
+saved checkpoint /home/CAD04/ese566/fnn_project_v1/fnn_project/result-FNN_Fri Nov 13 02:46:02 PM EST 2026/checkpoints/inc_base.ckpt
+RESULT exp=inc_base dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu epochs=20 lr=0.01 | train_s=28.383 step_ms=5.1983 images_per_s=24623 val_acc=0.5468 best_val_acc=0.5498 test_loss=1.9163 test_acc=0.5452 test_eval_ms=169.0
+CONFUSION class=airplane 601 33 69 22 25 18 27 23 130 52 | class_acc=0.6010
+CONFUSION class=automobile 40 633 18 26 16 14 17 25 71 140 | class_acc=0.6330
+CONFUSION class=bird 79 12 454 96 115 71 65 68 19 21 | class_acc=0.4540
+CONFUSION class=cat 21 22 117 401 59 158 96 55 28 43 | class_acc=0.4010
+CONFUSION class=deer 42 9 146 72 455 55 82 98 26 15 | class_acc=0.4550
+CONFUSION class=dog 14 9 102 206 68 434 55 69 18 25 | class_acc=0.4340
+CONFUSION class=frog 7 22 91 99 81 63 578 19 18 22 | class_acc=0.5780
+CONFUSION class=horse 33 13 55 75 76 76 16 601 13 42 | class_acc=0.6010
+CONFUSION class=ship 68 59 28 31 24 13 8 8 718 43 | class_acc=0.7180
+CONFUSION class=truck 43 146 26 35 12 24 25 44 68 577 | class_acc=0.5770
+exit_code=0

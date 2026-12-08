@@ -1,0 +1,371 @@
+stage=params arch=sm_87 started=2026-11-13T15:35:23-05:00
++ ./fnn --dataset cifar10 --data-dir data/cifar10 --hidden 1024,1024 --batch 128 --epochs 1 --max-steps 300 --confusion 0 --gemm naive --exp gemm
+fnn mode=train precision_build=float32
+device name="Orin" cc=8.7 sms=8 mem_total_mib=7546 mem_free_mib=5107
+normalize channel=0 mean=0.4915 std=0.2472
+normalize channel=1 mean=0.4821 std=0.2437
+normalize channel=2 mean=0.4464 std=0.2617
+data dataset=cifar10 train_pool=45000 val=5000 test=10000 dim=3072 classes=10 load_ms=1400 mode=gpu
+network params=4206602 device_bytes=55214208 dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=naive tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu
+pool base=45000 replay=0 range=0:45000 classes=all
+EPOCH epoch=1 lr=0.01000 steps=300 train_loss=1.7012 train_acc=0.4111 val_loss=1.5013 val_acc=0.4720 epoch_ms=7716.6 step_ms=25.722 images_per_s=4976
+RESULT exp=gemm dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=naive tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu epochs=1 lr=0.01 | train_s=7.717 step_ms=25.7218 images_per_s=4976 val_acc=0.4720 best_val_acc=0.4720 test_loss=1.4946 test_acc=0.4755 test_eval_ms=605.9
++ ./fnn_t8 --dataset cifar10 --data-dir data/cifar10 --hidden 1024,1024 --batch 128 --epochs 1 --max-steps 300 --confusion 0 --gemm tiled --exp gemm
+fnn mode=train precision_build=float32
+device name="Orin" cc=8.7 sms=8 mem_total_mib=7546 mem_free_mib=5139
+normalize channel=0 mean=0.4915 std=0.2472
+normalize channel=1 mean=0.4821 std=0.2437
+normalize channel=2 mean=0.4464 std=0.2617
+data dataset=cifar10 train_pool=45000 val=5000 test=10000 dim=3072 classes=10 load_ms=1337 mode=gpu
+network params=4206602 device_bytes=55214208 dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=tiled tile=8 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu
+pool base=45000 replay=0 range=0:45000 classes=all
+EPOCH epoch=1 lr=0.01000 steps=300 train_loss=1.7012 train_acc=0.4111 val_loss=1.5013 val_acc=0.4720 epoch_ms=9887.2 step_ms=32.957 images_per_s=3884
+RESULT exp=gemm dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=tiled tile=8 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu epochs=1 lr=0.01 | train_s=9.887 step_ms=32.9574 images_per_s=3884 val_acc=0.4720 best_val_acc=0.4720 test_loss=1.4946 test_acc=0.4755 test_eval_ms=985.1
++ ./fnn_t16 --dataset cifar10 --data-dir data/cifar10 --hidden 1024,1024 --batch 128 --epochs 1 --max-steps 300 --confusion 0 --gemm tiled --exp gemm
+fnn mode=train precision_build=float32
+device name="Orin" cc=8.7 sms=8 mem_total_mib=7546 mem_free_mib=5148
+normalize channel=0 mean=0.4915 std=0.2472
+normalize channel=1 mean=0.4821 std=0.2437
+normalize channel=2 mean=0.4464 std=0.2617
+data dataset=cifar10 train_pool=45000 val=5000 test=10000 dim=3072 classes=10 load_ms=1309 mode=gpu
+network params=4206602 device_bytes=55214208 dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=tiled tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu
+pool base=45000 replay=0 range=0:45000 classes=all
+EPOCH epoch=1 lr=0.01000 steps=300 train_loss=1.7012 train_acc=0.4111 val_loss=1.5013 val_acc=0.4720 epoch_ms=5487.7 step_ms=18.292 images_per_s=6998
+RESULT exp=gemm dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=tiled tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu epochs=1 lr=0.01 | train_s=5.488 step_ms=18.2922 images_per_s=6998 val_acc=0.4720 best_val_acc=0.4720 test_loss=1.4946 test_acc=0.4755 test_eval_ms=605.0
++ ./fnn_t32 --dataset cifar10 --data-dir data/cifar10 --hidden 1024,1024 --batch 128 --epochs 1 --max-steps 300 --confusion 0 --gemm tiled --exp gemm
+fnn mode=train precision_build=float32
+device name="Orin" cc=8.7 sms=8 mem_total_mib=7546 mem_free_mib=5144
+normalize channel=0 mean=0.4915 std=0.2472
+normalize channel=1 mean=0.4821 std=0.2437
+normalize channel=2 mean=0.4464 std=0.2617
+data dataset=cifar10 train_pool=45000 val=5000 test=10000 dim=3072 classes=10 load_ms=1305 mode=gpu
+network params=4206602 device_bytes=55214208 dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=tiled tile=32 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu
+pool base=45000 replay=0 range=0:45000 classes=all
+EPOCH epoch=1 lr=0.01000 steps=300 train_loss=1.7012 train_acc=0.4111 val_loss=1.5013 val_acc=0.4720 epoch_ms=5999.0 step_ms=19.997 images_per_s=6401
+RESULT exp=gemm dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=tiled tile=32 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu epochs=1 lr=0.01 | train_s=5.999 step_ms=19.9966 images_per_s=6401 val_acc=0.4720 best_val_acc=0.4720 test_loss=1.4946 test_acc=0.4755 test_eval_ms=690.8
++ ./fnn_u16 --dataset cifar10 --data-dir data/cifar10 --hidden 1024,1024 --batch 128 --epochs 1 --max-steps 300 --confusion 0 --gemm tiled --exp gemm_unroll
+fnn mode=train precision_build=float32
+device name="Orin" cc=8.7 sms=8 mem_total_mib=7546 mem_free_mib=5154
+normalize channel=0 mean=0.4915 std=0.2472
+normalize channel=1 mean=0.4821 std=0.2437
+normalize channel=2 mean=0.4464 std=0.2617
+data dataset=cifar10 train_pool=45000 val=5000 test=10000 dim=3072 classes=10 load_ms=1310 mode=gpu
+network params=4206602 device_bytes=55214208 dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=tiled tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu
+pool base=45000 replay=0 range=0:45000 classes=all
+EPOCH epoch=1 lr=0.01000 steps=300 train_loss=1.7012 train_acc=0.4111 val_loss=1.5013 val_acc=0.4720 epoch_ms=4787.3 step_ms=15.958 images_per_s=8021
+RESULT exp=gemm_unroll dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=tiled tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu epochs=1 lr=0.01 | train_s=4.787 step_ms=15.9577 images_per_s=8021 val_acc=0.4720 best_val_acc=0.4720 test_loss=1.4946 test_acc=0.4755 test_eval_ms=509.6
++ ./fnn --dataset cifar10 --data-dir data/cifar10 --hidden 1024,1024 --batch 128 --epochs 1 --max-steps 300 --confusion 0 --gemm reg --exp gemm
+fnn mode=train precision_build=float32
+device name="Orin" cc=8.7 sms=8 mem_total_mib=7546 mem_free_mib=5155
+normalize channel=0 mean=0.4915 std=0.2472
+normalize channel=1 mean=0.4821 std=0.2437
+normalize channel=2 mean=0.4464 std=0.2617
+data dataset=cifar10 train_pool=45000 val=5000 test=10000 dim=3072 classes=10 load_ms=1304 mode=gpu
+network params=4206602 device_bytes=55214208 dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu
+pool base=45000 replay=0 range=0:45000 classes=all
+EPOCH epoch=1 lr=0.01000 steps=300 train_loss=1.7012 train_acc=0.4111 val_loss=1.5013 val_acc=0.4720 epoch_ms=1585.9 step_ms=5.286 images_per_s=24213
+RESULT exp=gemm dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu epochs=1 lr=0.01 | train_s=1.586 step_ms=5.2864 images_per_s=24213 val_acc=0.4720 best_val_acc=0.4720 test_loss=1.4946 test_acc=0.4755 test_eval_ms=163.0
++ ./fnn_r32 --dataset cifar10 --data-dir data/cifar10 --hidden 1024,1024 --batch 128 --epochs 1 --max-steps 300 --confusion 0 --exp registers
+fnn mode=train precision_build=float32
+device name="Orin" cc=8.7 sms=8 mem_total_mib=7546 mem_free_mib=5096
+normalize channel=0 mean=0.4915 std=0.2472
+normalize channel=1 mean=0.4821 std=0.2437
+normalize channel=2 mean=0.4464 std=0.2617
+data dataset=cifar10 train_pool=45000 val=5000 test=10000 dim=3072 classes=10 load_ms=1304 mode=gpu
+network params=4206602 device_bytes=55214208 dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu
+pool base=45000 replay=0 range=0:45000 classes=all
+EPOCH epoch=1 lr=0.01000 steps=300 train_loss=1.7012 train_acc=0.4111 val_loss=1.5013 val_acc=0.4720 epoch_ms=1578.2 step_ms=5.261 images_per_s=24332
+RESULT exp=registers dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu epochs=1 lr=0.01 | train_s=1.578 step_ms=5.2606 images_per_s=24332 val_acc=0.4720 best_val_acc=0.4720 test_loss=1.4946 test_acc=0.4755 test_eval_ms=168.1
++ ./fnn_r64 --dataset cifar10 --data-dir data/cifar10 --hidden 1024,1024 --batch 128 --epochs 1 --max-steps 300 --confusion 0 --exp registers
+fnn mode=train precision_build=float32
+device name="Orin" cc=8.7 sms=8 mem_total_mib=7546 mem_free_mib=5158
+normalize channel=0 mean=0.4915 std=0.2472
+normalize channel=1 mean=0.4821 std=0.2437
+normalize channel=2 mean=0.4464 std=0.2617
+data dataset=cifar10 train_pool=45000 val=5000 test=10000 dim=3072 classes=10 load_ms=1307 mode=gpu
+network params=4206602 device_bytes=55214208 dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu
+pool base=45000 replay=0 range=0:45000 classes=all
+EPOCH epoch=1 lr=0.01000 steps=300 train_loss=1.7012 train_acc=0.4111 val_loss=1.5013 val_acc=0.4720 epoch_ms=1533.1 step_ms=5.110 images_per_s=25047
+RESULT exp=registers dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu epochs=1 lr=0.01 | train_s=1.533 step_ms=5.1105 images_per_s=25047 val_acc=0.4720 best_val_acc=0.4720 test_loss=1.4946 test_acc=0.4755 test_eval_ms=155.2
++ ./fnn_r96 --dataset cifar10 --data-dir data/cifar10 --hidden 1024,1024 --batch 128 --epochs 1 --max-steps 300 --confusion 0 --exp registers
+fnn mode=train precision_build=float32
+device name="Orin" cc=8.7 sms=8 mem_total_mib=7546 mem_free_mib=5126
+normalize channel=0 mean=0.4915 std=0.2472
+normalize channel=1 mean=0.4821 std=0.2437
+normalize channel=2 mean=0.4464 std=0.2617
+data dataset=cifar10 train_pool=45000 val=5000 test=10000 dim=3072 classes=10 load_ms=1306 mode=gpu
+network params=4206602 device_bytes=55214208 dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu
+pool base=45000 replay=0 range=0:45000 classes=all
+EPOCH epoch=1 lr=0.01000 steps=300 train_loss=1.7012 train_acc=0.4111 val_loss=1.5013 val_acc=0.4720 epoch_ms=1540.4 step_ms=5.135 images_per_s=24928
+RESULT exp=registers dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu epochs=1 lr=0.01 | train_s=1.540 step_ms=5.1347 images_per_s=24928 val_acc=0.4720 best_val_acc=0.4720 test_loss=1.4946 test_acc=0.4755 test_eval_ms=154.6
++ ./fnn --dataset cifar10 --data-dir data/cifar10 --hidden 1024,1024 --batch 128 --epochs 1 --max-steps 300 --confusion 0 --threads 32 --exp threads
+fnn mode=train precision_build=float32
+device name="Orin" cc=8.7 sms=8 mem_total_mib=7546 mem_free_mib=5143
+normalize channel=0 mean=0.4915 std=0.2472
+normalize channel=1 mean=0.4821 std=0.2437
+normalize channel=2 mean=0.4464 std=0.2617
+data dataset=cifar10 train_pool=45000 val=5000 test=10000 dim=3072 classes=10 load_ms=1307 mode=gpu
+network params=4206602 device_bytes=55214208 dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=32 blocks=0 build=gpu
+pool base=45000 replay=0 range=0:45000 classes=all
+EPOCH epoch=1 lr=0.01000 steps=300 train_loss=1.7012 train_acc=0.4111 val_loss=1.5013 val_acc=0.4720 epoch_ms=1868.1 step_ms=6.227 images_per_s=20556
+RESULT exp=threads dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=32 blocks=0 build=gpu epochs=1 lr=0.01 | train_s=1.868 step_ms=6.2270 images_per_s=20556 val_acc=0.4720 best_val_acc=0.4720 test_loss=1.4946 test_acc=0.4755 test_eval_ms=178.7
++ ./fnn --dataset cifar10 --data-dir data/cifar10 --hidden 1024,1024 --batch 128 --epochs 1 --max-steps 300 --confusion 0 --threads 64 --exp threads
+fnn mode=train precision_build=float32
+device name="Orin" cc=8.7 sms=8 mem_total_mib=7546 mem_free_mib=5111
+normalize channel=0 mean=0.4915 std=0.2472
+normalize channel=1 mean=0.4821 std=0.2437
+normalize channel=2 mean=0.4464 std=0.2617
+data dataset=cifar10 train_pool=45000 val=5000 test=10000 dim=3072 classes=10 load_ms=1319 mode=gpu
+network params=4206602 device_bytes=55214208 dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=64 blocks=0 build=gpu
+pool base=45000 replay=0 range=0:45000 classes=all
+EPOCH epoch=1 lr=0.01000 steps=300 train_loss=1.7012 train_acc=0.4111 val_loss=1.5013 val_acc=0.4720 epoch_ms=1693.9 step_ms=5.646 images_per_s=22670
+RESULT exp=threads dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=64 blocks=0 build=gpu epochs=1 lr=0.01 | train_s=1.694 step_ms=5.6463 images_per_s=22670 val_acc=0.4720 best_val_acc=0.4720 test_loss=1.4946 test_acc=0.4755 test_eval_ms=167.2
++ ./fnn --dataset cifar10 --data-dir data/cifar10 --hidden 1024,1024 --batch 128 --epochs 1 --max-steps 300 --confusion 0 --threads 128 --exp threads
+fnn mode=train precision_build=float32
+device name="Orin" cc=8.7 sms=8 mem_total_mib=7546 mem_free_mib=5147
+normalize channel=0 mean=0.4915 std=0.2472
+normalize channel=1 mean=0.4821 std=0.2437
+normalize channel=2 mean=0.4464 std=0.2617
+data dataset=cifar10 train_pool=45000 val=5000 test=10000 dim=3072 classes=10 load_ms=1307 mode=gpu
+network params=4206602 device_bytes=55214208 dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=128 blocks=0 build=gpu
+pool base=45000 replay=0 range=0:45000 classes=all
+EPOCH epoch=1 lr=0.01000 steps=300 train_loss=1.7012 train_acc=0.4111 val_loss=1.5013 val_acc=0.4720 epoch_ms=1605.5 step_ms=5.352 images_per_s=23917
+RESULT exp=threads dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=128 blocks=0 build=gpu epochs=1 lr=0.01 | train_s=1.606 step_ms=5.3517 images_per_s=23917 val_acc=0.4720 best_val_acc=0.4720 test_loss=1.4946 test_acc=0.4755 test_eval_ms=167.9
++ ./fnn --dataset cifar10 --data-dir data/cifar10 --hidden 1024,1024 --batch 128 --epochs 1 --max-steps 300 --confusion 0 --threads 256 --exp threads
+fnn mode=train precision_build=float32
+device name="Orin" cc=8.7 sms=8 mem_total_mib=7546 mem_free_mib=5089
+normalize channel=0 mean=0.4915 std=0.2472
+normalize channel=1 mean=0.4821 std=0.2437
+normalize channel=2 mean=0.4464 std=0.2617
+data dataset=cifar10 train_pool=45000 val=5000 test=10000 dim=3072 classes=10 load_ms=1306 mode=gpu
+network params=4206602 device_bytes=55214208 dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu
+pool base=45000 replay=0 range=0:45000 classes=all
+EPOCH epoch=1 lr=0.01000 steps=300 train_loss=1.7012 train_acc=0.4111 val_loss=1.5013 val_acc=0.4720 epoch_ms=1607.5 step_ms=5.358 images_per_s=23888
+RESULT exp=threads dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu epochs=1 lr=0.01 | train_s=1.607 step_ms=5.3583 images_per_s=23888 val_acc=0.4720 best_val_acc=0.4720 test_loss=1.4946 test_acc=0.4755 test_eval_ms=173.6
++ ./fnn --dataset cifar10 --data-dir data/cifar10 --hidden 1024,1024 --batch 128 --epochs 1 --max-steps 300 --confusion 0 --threads 512 --exp threads
+fnn mode=train precision_build=float32
+device name="Orin" cc=8.7 sms=8 mem_total_mib=7546 mem_free_mib=5009
+normalize channel=0 mean=0.4915 std=0.2472
+normalize channel=1 mean=0.4821 std=0.2437
+normalize channel=2 mean=0.4464 std=0.2617
+data dataset=cifar10 train_pool=45000 val=5000 test=10000 dim=3072 classes=10 load_ms=1352 mode=gpu
+network params=4206602 device_bytes=55214208 dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=512 blocks=0 build=gpu
+pool base=45000 replay=0 range=0:45000 classes=all
+EPOCH epoch=1 lr=0.01000 steps=300 train_loss=1.7012 train_acc=0.4111 val_loss=1.5013 val_acc=0.4720 epoch_ms=1602.6 step_ms=5.342 images_per_s=23961
+RESULT exp=threads dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=512 blocks=0 build=gpu epochs=1 lr=0.01 | train_s=1.603 step_ms=5.3420 images_per_s=23961 val_acc=0.4720 best_val_acc=0.4720 test_loss=1.4946 test_acc=0.4755 test_eval_ms=167.7
++ ./fnn --dataset cifar10 --data-dir data/cifar10 --hidden 1024,1024 --batch 128 --epochs 1 --max-steps 300 --confusion 0 --threads 1024 --exp threads
+fnn mode=train precision_build=float32
+device name="Orin" cc=8.7 sms=8 mem_total_mib=7546 mem_free_mib=4980
+normalize channel=0 mean=0.4915 std=0.2472
+normalize channel=1 mean=0.4821 std=0.2437
+normalize channel=2 mean=0.4464 std=0.2617
+data dataset=cifar10 train_pool=45000 val=5000 test=10000 dim=3072 classes=10 load_ms=1321 mode=gpu
+network params=4206602 device_bytes=55214208 dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=1024 blocks=0 build=gpu
+pool base=45000 replay=0 range=0:45000 classes=all
+EPOCH epoch=1 lr=0.01000 steps=300 train_loss=1.7012 train_acc=0.4111 val_loss=1.5013 val_acc=0.4720 epoch_ms=1744.9 step_ms=5.816 images_per_s=22007
+RESULT exp=threads dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=1024 blocks=0 build=gpu epochs=1 lr=0.01 | train_s=1.745 step_ms=5.8163 images_per_s=22007 val_acc=0.4720 best_val_acc=0.4720 test_loss=1.4946 test_acc=0.4755 test_eval_ms=166.2
++ ./fnn --dataset cifar10 --data-dir data/cifar10 --hidden 1024,1024 --batch 128 --epochs 1 --max-steps 300 --confusion 0 --blocks 8 --exp blocks
+fnn mode=train precision_build=float32
+device name="Orin" cc=8.7 sms=8 mem_total_mib=7546 mem_free_mib=4928
+normalize channel=0 mean=0.4915 std=0.2472
+normalize channel=1 mean=0.4821 std=0.2437
+normalize channel=2 mean=0.4464 std=0.2617
+data dataset=cifar10 train_pool=45000 val=5000 test=10000 dim=3072 classes=10 load_ms=1312 mode=gpu
+network params=4206602 device_bytes=55214208 dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=8 build=gpu
+pool base=45000 replay=0 range=0:45000 classes=all
+EPOCH epoch=1 lr=0.01000 steps=300 train_loss=1.7012 train_acc=0.4111 val_loss=1.5013 val_acc=0.4720 epoch_ms=1975.2 step_ms=6.584 images_per_s=19441
+RESULT exp=blocks dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=8 build=gpu epochs=1 lr=0.01 | train_s=1.975 step_ms=6.5841 images_per_s=19441 val_acc=0.4720 best_val_acc=0.4720 test_loss=1.4946 test_acc=0.4755 test_eval_ms=183.7
++ ./fnn --dataset cifar10 --data-dir data/cifar10 --hidden 1024,1024 --batch 128 --epochs 1 --max-steps 300 --confusion 0 --blocks 16 --exp blocks
+fnn mode=train precision_build=float32
+device name="Orin" cc=8.7 sms=8 mem_total_mib=7546 mem_free_mib=5005
+normalize channel=0 mean=0.4915 std=0.2472
+normalize channel=1 mean=0.4821 std=0.2437
+normalize channel=2 mean=0.4464 std=0.2617
+data dataset=cifar10 train_pool=45000 val=5000 test=10000 dim=3072 classes=10 load_ms=1312 mode=gpu
+network params=4206602 device_bytes=55214208 dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=16 build=gpu
+pool base=45000 replay=0 range=0:45000 classes=all
+EPOCH epoch=1 lr=0.01000 steps=300 train_loss=1.7012 train_acc=0.4111 val_loss=1.5013 val_acc=0.4720 epoch_ms=1702.7 step_ms=5.676 images_per_s=22552
+RESULT exp=blocks dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=16 build=gpu epochs=1 lr=0.01 | train_s=1.703 step_ms=5.6758 images_per_s=22552 val_acc=0.4720 best_val_acc=0.4720 test_loss=1.4946 test_acc=0.4755 test_eval_ms=174.4
++ ./fnn --dataset cifar10 --data-dir data/cifar10 --hidden 1024,1024 --batch 128 --epochs 1 --max-steps 300 --confusion 0 --blocks 32 --exp blocks
+fnn mode=train precision_build=float32
+device name="Orin" cc=8.7 sms=8 mem_total_mib=7546 mem_free_mib=5022
+normalize channel=0 mean=0.4915 std=0.2472
+normalize channel=1 mean=0.4821 std=0.2437
+normalize channel=2 mean=0.4464 std=0.2617
+data dataset=cifar10 train_pool=45000 val=5000 test=10000 dim=3072 classes=10 load_ms=1308 mode=gpu
+network params=4206602 device_bytes=55214208 dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=32 build=gpu
+pool base=45000 replay=0 range=0:45000 classes=all
+EPOCH epoch=1 lr=0.01000 steps=300 train_loss=1.7012 train_acc=0.4111 val_loss=1.5013 val_acc=0.4720 epoch_ms=1589.8 step_ms=5.299 images_per_s=24154
+RESULT exp=blocks dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=32 build=gpu epochs=1 lr=0.01 | train_s=1.590 step_ms=5.2994 images_per_s=24154 val_acc=0.4720 best_val_acc=0.4720 test_loss=1.4946 test_acc=0.4755 test_eval_ms=164.8
++ ./fnn --dataset cifar10 --data-dir data/cifar10 --hidden 1024,1024 --batch 128 --epochs 1 --max-steps 300 --confusion 0 --blocks 64 --exp blocks
+fnn mode=train precision_build=float32
+device name="Orin" cc=8.7 sms=8 mem_total_mib=7546 mem_free_mib=4973
+normalize channel=0 mean=0.4915 std=0.2472
+normalize channel=1 mean=0.4821 std=0.2437
+normalize channel=2 mean=0.4464 std=0.2617
+data dataset=cifar10 train_pool=45000 val=5000 test=10000 dim=3072 classes=10 load_ms=1316 mode=gpu
+network params=4206602 device_bytes=55214208 dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=64 build=gpu
+pool base=45000 replay=0 range=0:45000 classes=all
+EPOCH epoch=1 lr=0.01000 steps=300 train_loss=1.7012 train_acc=0.4111 val_loss=1.5013 val_acc=0.4720 epoch_ms=1610.2 step_ms=5.367 images_per_s=23848
+RESULT exp=blocks dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=64 build=gpu epochs=1 lr=0.01 | train_s=1.610 step_ms=5.3674 images_per_s=23848 val_acc=0.4720 best_val_acc=0.4720 test_loss=1.4946 test_acc=0.4755 test_eval_ms=162.8
++ ./fnn --dataset cifar10 --data-dir data/cifar10 --hidden 1024,1024 --batch 128 --epochs 1 --max-steps 300 --confusion 0 --blocks 128 --exp blocks
+fnn mode=train precision_build=float32
+device name="Orin" cc=8.7 sms=8 mem_total_mib=7546 mem_free_mib=4980
+normalize channel=0 mean=0.4915 std=0.2472
+normalize channel=1 mean=0.4821 std=0.2437
+normalize channel=2 mean=0.4464 std=0.2617
+data dataset=cifar10 train_pool=45000 val=5000 test=10000 dim=3072 classes=10 load_ms=1310 mode=gpu
+network params=4206602 device_bytes=55214208 dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=128 build=gpu
+pool base=45000 replay=0 range=0:45000 classes=all
+EPOCH epoch=1 lr=0.01000 steps=300 train_loss=1.7012 train_acc=0.4111 val_loss=1.5013 val_acc=0.4720 epoch_ms=1582.7 step_ms=5.276 images_per_s=24263
+RESULT exp=blocks dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=128 build=gpu epochs=1 lr=0.01 | train_s=1.583 step_ms=5.2755 images_per_s=24263 val_acc=0.4720 best_val_acc=0.4720 test_loss=1.4946 test_acc=0.4755 test_eval_ms=161.8
++ ./fnn --dataset cifar10 --data-dir data/cifar10 --hidden 1024,1024 --batch 128 --epochs 1 --max-steps 300 --confusion 0 --blocks 256 --exp blocks
+fnn mode=train precision_build=float32
+device name="Orin" cc=8.7 sms=8 mem_total_mib=7546 mem_free_mib=5016
+normalize channel=0 mean=0.4915 std=0.2472
+normalize channel=1 mean=0.4821 std=0.2437
+normalize channel=2 mean=0.4464 std=0.2617
+data dataset=cifar10 train_pool=45000 val=5000 test=10000 dim=3072 classes=10 load_ms=1310 mode=gpu
+network params=4206602 device_bytes=55214208 dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=256 build=gpu
+pool base=45000 replay=0 range=0:45000 classes=all
+EPOCH epoch=1 lr=0.01000 steps=300 train_loss=1.7012 train_acc=0.4111 val_loss=1.5013 val_acc=0.4720 epoch_ms=1583.2 step_ms=5.277 images_per_s=24254
+RESULT exp=blocks dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=256 build=gpu epochs=1 lr=0.01 | train_s=1.583 step_ms=5.2774 images_per_s=24254 val_acc=0.4720 best_val_acc=0.4720 test_loss=1.4946 test_acc=0.4755 test_eval_ms=162.0
++ ./fnn --dataset cifar10 --data-dir data/cifar10 --hidden 1024,1024 --batch 128 --epochs 1 --max-steps 300 --confusion 0 --blocks 0 --exp blocks
+fnn mode=train precision_build=float32
+device name="Orin" cc=8.7 sms=8 mem_total_mib=7546 mem_free_mib=5020
+normalize channel=0 mean=0.4915 std=0.2472
+normalize channel=1 mean=0.4821 std=0.2437
+normalize channel=2 mean=0.4464 std=0.2617
+data dataset=cifar10 train_pool=45000 val=5000 test=10000 dim=3072 classes=10 load_ms=1306 mode=gpu
+network params=4206602 device_bytes=55214208 dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu
+pool base=45000 replay=0 range=0:45000 classes=all
+EPOCH epoch=1 lr=0.01000 steps=300 train_loss=1.7012 train_acc=0.4111 val_loss=1.5013 val_acc=0.4720 epoch_ms=1581.0 step_ms=5.270 images_per_s=24288
+RESULT exp=blocks dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu epochs=1 lr=0.01 | train_s=1.581 step_ms=5.2701 images_per_s=24288 val_acc=0.4720 best_val_acc=0.4720 test_loss=1.4946 test_acc=0.4755 test_eval_ms=162.7
++ ./fnn --dataset cifar10 --data-dir data/cifar10 --hidden 1024,1024 --batch 128 --epochs 1 --max-steps 300 --confusion 0 --fused 1 --profile 1 --exp fusion
+fnn mode=train precision_build=float32
+device name="Orin" cc=8.7 sms=8 mem_total_mib=7546 mem_free_mib=5030
+normalize channel=0 mean=0.4915 std=0.2472
+normalize channel=1 mean=0.4821 std=0.2437
+normalize channel=2 mean=0.4464 std=0.2617
+data dataset=cifar10 train_pool=45000 val=5000 test=10000 dim=3072 classes=10 load_ms=1307 mode=gpu
+network params=4206602 device_bytes=55214208 dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu
+pool base=45000 replay=0 range=0:45000 classes=all
+EPOCH epoch=1 lr=0.01000 steps=300 train_loss=1.7012 train_acc=0.4111 val_loss=1.5013 val_acc=0.4720 epoch_ms=1765.1 step_ms=5.884 images_per_s=21755
+RESULT exp=fusion dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu epochs=1 lr=0.01 | train_s=1.765 step_ms=5.8836 images_per_s=21755 val_acc=0.4720 best_val_acc=0.4720 test_loss=1.4946 test_acc=0.4755 test_eval_ms=178.5
+RESULT exp=profile dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu phase=data | ms_per_step=0.1265 share=0.019
+RESULT exp=profile dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu phase=fwd_gemm | ms_per_step=2.9685 share=0.444
+RESULT exp=profile dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu phase=fwd_elementwise | ms_per_step=0.0000 share=0.000
+RESULT exp=profile dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu phase=softmax_loss | ms_per_step=0.0422 share=0.006
+RESULT exp=profile dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu phase=bwd_gemm | ms_per_step=2.3297 share=0.349
+RESULT exp=profile dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu phase=bwd_elementwise | ms_per_step=0.2195 share=0.033
+RESULT exp=profile dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu phase=update | ms_per_step=0.9944 share=0.149
++ ./fnn --dataset cifar10 --data-dir data/cifar10 --hidden 1024,1024 --batch 128 --epochs 1 --max-steps 300 --confusion 0 --fused 0 --profile 1 --exp fusion
+fnn mode=train precision_build=float32
+device name="Orin" cc=8.7 sms=8 mem_total_mib=7546 mem_free_mib=5049
+normalize channel=0 mean=0.4915 std=0.2472
+normalize channel=1 mean=0.4821 std=0.2437
+normalize channel=2 mean=0.4464 std=0.2617
+data dataset=cifar10 train_pool=45000 val=5000 test=10000 dim=3072 classes=10 load_ms=1308 mode=gpu
+network params=4206602 device_bytes=55214208 dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=0 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu
+pool base=45000 replay=0 range=0:45000 classes=all
+EPOCH epoch=1 lr=0.01000 steps=300 train_loss=1.7012 train_acc=0.4111 val_loss=1.5013 val_acc=0.4720 epoch_ms=1922.7 step_ms=6.409 images_per_s=19972
+RESULT exp=fusion dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=0 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu epochs=1 lr=0.01 | train_s=1.923 step_ms=6.4091 images_per_s=19972 val_acc=0.4720 best_val_acc=0.4720 test_loss=1.4946 test_acc=0.4755 test_eval_ms=192.1
+RESULT exp=profile dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=0 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu phase=data | ms_per_step=0.1477 share=0.020
+RESULT exp=profile dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=0 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu phase=fwd_gemm | ms_per_step=3.0989 share=0.419
+RESULT exp=profile dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=0 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu phase=fwd_elementwise | ms_per_step=0.2664 share=0.036
+RESULT exp=profile dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=0 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu phase=softmax_loss | ms_per_step=0.0634 share=0.009
+RESULT exp=profile dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=0 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu phase=bwd_gemm | ms_per_step=2.4324 share=0.329
+RESULT exp=profile dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=0 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu phase=bwd_elementwise | ms_per_step=0.3367 share=0.046
+RESULT exp=profile dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=0 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu phase=update | ms_per_step=1.0510 share=0.142
++ ./fnn --dataset cifar10 --data-dir data/cifar10 --hidden 1024,1024 --batch 128 --epochs 1 --max-steps 300 --confusion 0 --softmax warp --profile 1 --exp softmax
+fnn mode=train precision_build=float32
+device name="Orin" cc=8.7 sms=8 mem_total_mib=7546 mem_free_mib=5057
+normalize channel=0 mean=0.4915 std=0.2472
+normalize channel=1 mean=0.4821 std=0.2437
+normalize channel=2 mean=0.4464 std=0.2617
+data dataset=cifar10 train_pool=45000 val=5000 test=10000 dim=3072 classes=10 load_ms=1307 mode=gpu
+network params=4206602 device_bytes=55214208 dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu
+pool base=45000 replay=0 range=0:45000 classes=all
+EPOCH epoch=1 lr=0.01000 steps=300 train_loss=1.7012 train_acc=0.4111 val_loss=1.5013 val_acc=0.4720 epoch_ms=1803.5 step_ms=6.012 images_per_s=21292
+RESULT exp=softmax dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu epochs=1 lr=0.01 | train_s=1.804 step_ms=6.0117 images_per_s=21292 val_acc=0.4720 best_val_acc=0.4720 test_loss=1.4946 test_acc=0.4755 test_eval_ms=177.5
+RESULT exp=profile dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu phase=data | ms_per_step=0.1324 share=0.019
+RESULT exp=profile dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu phase=fwd_gemm | ms_per_step=2.9851 share=0.439
+RESULT exp=profile dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu phase=fwd_elementwise | ms_per_step=0.0000 share=0.000
+RESULT exp=profile dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu phase=softmax_loss | ms_per_step=0.0503 share=0.007
+RESULT exp=profile dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu phase=bwd_gemm | ms_per_step=2.3639 share=0.347
+RESULT exp=profile dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu phase=bwd_elementwise | ms_per_step=0.2548 share=0.037
+RESULT exp=profile dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu phase=update | ms_per_step=1.0199 share=0.150
++ ./fnn --dataset cifar10 --data-dir data/cifar10 --hidden 1024,1024 --batch 128 --epochs 1 --max-steps 300 --confusion 0 --softmax thread --profile 1 --exp softmax
+fnn mode=train precision_build=float32
+device name="Orin" cc=8.7 sms=8 mem_total_mib=7546 mem_free_mib=5047
+normalize channel=0 mean=0.4915 std=0.2472
+normalize channel=1 mean=0.4821 std=0.2437
+normalize channel=2 mean=0.4464 std=0.2617
+data dataset=cifar10 train_pool=45000 val=5000 test=10000 dim=3072 classes=10 load_ms=1309 mode=gpu
+network params=4206602 device_bytes=55214208 dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=thread data=gpu threads=256 blocks=0 build=gpu
+pool base=45000 replay=0 range=0:45000 classes=all
+EPOCH epoch=1 lr=0.01000 steps=300 train_loss=1.7009 train_acc=0.4115 val_loss=1.5080 val_acc=0.4734 epoch_ms=2085.9 step_ms=6.953 images_per_s=18410
+RESULT exp=softmax dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=thread data=gpu threads=256 blocks=0 build=gpu epochs=1 lr=0.01 | train_s=2.086 step_ms=6.9529 images_per_s=18410 val_acc=0.4734 best_val_acc=0.4734 test_loss=1.4944 test_acc=0.4744 test_eval_ms=204.1
+RESULT exp=profile dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=thread data=gpu threads=256 blocks=0 build=gpu phase=data | ms_per_step=0.1783 share=0.023
+RESULT exp=profile dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=thread data=gpu threads=256 blocks=0 build=gpu phase=fwd_gemm | ms_per_step=3.2212 share=0.412
+RESULT exp=profile dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=thread data=gpu threads=256 blocks=0 build=gpu phase=fwd_elementwise | ms_per_step=0.0000 share=0.000
+RESULT exp=profile dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=thread data=gpu threads=256 blocks=0 build=gpu phase=softmax_loss | ms_per_step=0.1068 share=0.014
+RESULT exp=profile dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=thread data=gpu threads=256 blocks=0 build=gpu phase=bwd_gemm | ms_per_step=2.6461 share=0.339
+RESULT exp=profile dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=thread data=gpu threads=256 blocks=0 build=gpu phase=bwd_elementwise | ms_per_step=0.5089 share=0.065
+RESULT exp=profile dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=thread data=gpu threads=256 blocks=0 build=gpu phase=update | ms_per_step=1.1540 share=0.148
++ ./fnn --dataset cifar10 --data-dir data/cifar10 --hidden 1024,1024 --batch 128 --epochs 1 --max-steps 300 --confusion 0 --sync-every-step 0 --exp sync
+fnn mode=train precision_build=float32
+device name="Orin" cc=8.7 sms=8 mem_total_mib=7546 mem_free_mib=5057
+normalize channel=0 mean=0.4915 std=0.2472
+normalize channel=1 mean=0.4821 std=0.2437
+normalize channel=2 mean=0.4464 std=0.2617
+data dataset=cifar10 train_pool=45000 val=5000 test=10000 dim=3072 classes=10 load_ms=1308 mode=gpu
+network params=4206602 device_bytes=55214208 dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu
+pool base=45000 replay=0 range=0:45000 classes=all
+EPOCH epoch=1 lr=0.01000 steps=300 train_loss=1.7012 train_acc=0.4111 val_loss=1.5013 val_acc=0.4720 epoch_ms=1591.2 step_ms=5.304 images_per_s=24132
+RESULT exp=sync dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu epochs=1 lr=0.01 | train_s=1.591 step_ms=5.3041 images_per_s=24132 val_acc=0.4720 best_val_acc=0.4720 test_loss=1.4946 test_acc=0.4755 test_eval_ms=162.4
++ ./fnn --dataset cifar10 --data-dir data/cifar10 --hidden 1024,1024 --batch 128 --epochs 1 --max-steps 300 --confusion 0 --sync-every-step 1 --exp sync
+fnn mode=train precision_build=float32
+device name="Orin" cc=8.7 sms=8 mem_total_mib=7546 mem_free_mib=5046
+normalize channel=0 mean=0.4915 std=0.2472
+normalize channel=1 mean=0.4821 std=0.2437
+normalize channel=2 mean=0.4464 std=0.2617
+data dataset=cifar10 train_pool=45000 val=5000 test=10000 dim=3072 classes=10 load_ms=1307 mode=gpu
+network params=4206602 device_bytes=55214208 dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu
+pool base=45000 replay=0 range=0:45000 classes=all
+EPOCH epoch=1 lr=0.01000 steps=300 train_loss=1.7012 train_acc=0.4111 val_loss=1.5013 val_acc=0.4720 epoch_ms=1613.9 step_ms=5.380 images_per_s=23794
+RESULT exp=sync dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu epochs=1 lr=0.01 | train_s=1.614 step_ms=5.3795 images_per_s=23794 val_acc=0.4720 best_val_acc=0.4720 test_loss=1.4946 test_acc=0.4755 test_eval_ms=162.4
++ ./fnn --dataset cifar10 --data-dir data/cifar10 --hidden 1024,1024 --batch 128 --epochs 1 --max-steps 300 --confusion 0 --hidden 1000,1000 --exp alignment
+fnn mode=train precision_build=float32
+device name="Orin" cc=8.7 sms=8 mem_total_mib=7546 mem_free_mib=5047
+normalize channel=0 mean=0.4915 std=0.2472
+normalize channel=1 mean=0.4821 std=0.2437
+normalize channel=2 mean=0.4464 std=0.2617
+data dataset=cifar10 train_pool=45000 val=5000 test=10000 dim=3072 classes=10 load_ms=1316 mode=gpu
+network params=4084010 device_bytes=53669376 dataset=cifar10 hidden=1000x1000 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu
+pool base=45000 replay=0 range=0:45000 classes=all
+EPOCH epoch=1 lr=0.01000 steps=300 train_loss=1.7102 train_acc=0.4104 val_loss=1.5086 val_acc=0.4674 epoch_ms=1572.3 step_ms=5.241 images_per_s=24422
+RESULT exp=alignment dataset=cifar10 hidden=1000x1000 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu epochs=1 lr=0.01 | train_s=1.572 step_ms=5.2411 images_per_s=24422 val_acc=0.4674 best_val_acc=0.4674 test_loss=1.4900 test_acc=0.4706 test_eval_ms=163.5
++ ./fnn --dataset cifar10 --data-dir data/cifar10 --hidden 1024,1024 --batch 128 --epochs 1 --max-steps 300 --confusion 0 --hidden 1024,1024 --exp alignment
+fnn mode=train precision_build=float32
+device name="Orin" cc=8.7 sms=8 mem_total_mib=7546 mem_free_mib=5037
+normalize channel=0 mean=0.4915 std=0.2472
+normalize channel=1 mean=0.4821 std=0.2437
+normalize channel=2 mean=0.4464 std=0.2617
+data dataset=cifar10 train_pool=45000 val=5000 test=10000 dim=3072 classes=10 load_ms=1310 mode=gpu
+network params=4206602 device_bytes=55214208 dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu
+pool base=45000 replay=0 range=0:45000 classes=all
+EPOCH epoch=1 lr=0.01000 steps=300 train_loss=1.7012 train_acc=0.4111 val_loss=1.5013 val_acc=0.4720 epoch_ms=1589.3 step_ms=5.298 images_per_s=24162
+RESULT exp=alignment dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu epochs=1 lr=0.01 | train_s=1.589 step_ms=5.2975 images_per_s=24162 val_acc=0.4720 best_val_acc=0.4720 test_loss=1.4946 test_acc=0.4755 test_eval_ms=162.8
++ ./fnn --dataset cifar10 --data-dir data/cifar10 --hidden 1024,1024 --batch 128 --epochs 1 --max-steps 300 --confusion 0 --hidden 1040,1040 --exp alignment
+fnn mode=train precision_build=float32
+device name="Orin" cc=8.7 sms=8 mem_total_mib=7546 mem_free_mib=5015
+normalize channel=0 mean=0.4915 std=0.2472
+normalize channel=1 mean=0.4821 std=0.2437
+normalize channel=2 mean=0.4464 std=0.2617
+data dataset=cifar10 train_pool=45000 val=5000 test=10000 dim=3072 classes=10 load_ms=1308 mode=gpu
+network params=4288970 device_bytes=56251776 dataset=cifar10 hidden=1040x1040 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu
+pool base=45000 replay=0 range=0:45000 classes=all
+EPOCH epoch=1 lr=0.01000 steps=300 train_loss=1.7083 train_acc=0.4090 val_loss=1.4985 val_acc=0.4756 epoch_ms=1753.0 step_ms=5.843 images_per_s=21905
+RESULT exp=alignment dataset=cifar10 hidden=1040x1040 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu epochs=1 lr=0.01 | train_s=1.753 step_ms=5.8434 images_per_s=21905 val_acc=0.4756 best_val_acc=0.4756 test_loss=1.4858 test_acc=0.4818 test_eval_ms=199.4
+stage=params finished=2026-11-13T15:41:16-05:00  summary: /home/CAD04/ese566/fnn_project_v1/fnn_project/result-FNN_Fri Nov 13 02:46:02 PM EST 2026/params/summary.md

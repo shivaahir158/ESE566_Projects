@@ -1,0 +1,34 @@
+fnn mode=train precision_build=float32
+device name="Orin" cc=8.7 sms=8 mem_total_mib=7546 mem_free_mib=3516
+normalize channel=0 mean=0.2858 std=0.3529
+data dataset=fashion train_pool=55000 val=5000 test=10000 dim=784 classes=10 load_ms=391 mode=gpu
+network params=1863690 device_bytes=25927808 dataset=fashion hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu
+pool base=55000 replay=0 range=0:55000 classes=all
+EPOCH epoch=1 lr=0.01000 steps=429 train_loss=0.4705 train_acc=0.8333 val_loss=0.3603 val_acc=0.8656 epoch_ms=1229.2 step_ms=2.865 images_per_s=44671
+EPOCH epoch=2 lr=0.01000 steps=429 train_loss=0.3233 train_acc=0.8816 val_loss=0.3288 val_acc=0.8768 epoch_ms=1185.5 step_ms=2.763 images_per_s=46320
+EPOCH epoch=3 lr=0.01000 steps=429 train_loss=0.2812 train_acc=0.8976 val_loss=0.3232 val_acc=0.8822 epoch_ms=1185.2 step_ms=2.763 images_per_s=46332
+EPOCH epoch=4 lr=0.01000 steps=429 train_loss=0.2535 train_acc=0.9081 val_loss=0.3387 val_acc=0.8796 epoch_ms=1185.6 step_ms=2.764 images_per_s=46318
+EPOCH epoch=5 lr=0.01000 steps=429 train_loss=0.2289 train_acc=0.9178 val_loss=0.3043 val_acc=0.8876 epoch_ms=1185.2 step_ms=2.763 images_per_s=46332
+EPOCH epoch=6 lr=0.00500 steps=429 train_loss=0.1889 train_acc=0.9335 val_loss=0.2896 val_acc=0.8924 epoch_ms=1185.4 step_ms=2.763 images_per_s=46324
+EPOCH epoch=7 lr=0.00500 steps=429 train_loss=0.1760 train_acc=0.9394 val_loss=0.2961 val_acc=0.8892 epoch_ms=1185.4 step_ms=2.763 images_per_s=46324
+EPOCH epoch=8 lr=0.00500 steps=429 train_loss=0.1677 train_acc=0.9418 val_loss=0.2915 val_acc=0.8944 epoch_ms=1185.4 step_ms=2.763 images_per_s=46324
+EPOCH epoch=9 lr=0.00500 steps=429 train_loss=0.1567 train_acc=0.9468 val_loss=0.2903 val_acc=0.8914 epoch_ms=1185.2 step_ms=2.763 images_per_s=46330
+EPOCH epoch=10 lr=0.00500 steps=429 train_loss=0.1473 train_acc=0.9513 val_loss=0.2903 val_acc=0.8950 epoch_ms=1184.8 step_ms=2.762 images_per_s=46347
+EPOCH epoch=11 lr=0.00250 steps=429 train_loss=0.1281 train_acc=0.9598 val_loss=0.2908 val_acc=0.8926 epoch_ms=1185.3 step_ms=2.763 images_per_s=46329
+EPOCH epoch=12 lr=0.00250 steps=429 train_loss=0.1232 train_acc=0.9615 val_loss=0.2850 val_acc=0.8944 epoch_ms=1185.4 step_ms=2.763 images_per_s=46324
+EPOCH epoch=13 lr=0.00250 steps=429 train_loss=0.1188 train_acc=0.9636 val_loss=0.2884 val_acc=0.8908 epoch_ms=1191.8 step_ms=2.778 images_per_s=46075
+EPOCH epoch=14 lr=0.00250 steps=429 train_loss=0.1148 train_acc=0.9658 val_loss=0.2914 val_acc=0.8936 epoch_ms=1200.5 step_ms=2.798 images_per_s=45740
+EPOCH epoch=15 lr=0.00250 steps=429 train_loss=0.1105 train_acc=0.9668 val_loss=0.2862 val_acc=0.8936 epoch_ms=1198.5 step_ms=2.794 images_per_s=45819
+saved checkpoint /home/CAD04/ese566/fnn_project_v1/fnn_project/result-FNN_Fri Nov 13 02:46:02 PM EST 2026/checkpoints/fashion_main.ckpt
+RESULT exp=main_fashion dataset=fashion hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu epochs=15 lr=0.01 | train_s=17.858 step_ms=2.7752 images_per_s=46123 val_acc=0.8936 best_val_acc=0.8950 test_loss=0.3148 test_acc=0.8900 test_eval_ms=88.3
+CONFUSION class=tshirt 877 0 18 13 6 1 78 0 7 0 | class_acc=0.8770
+CONFUSION class=trouser 2 970 2 20 3 0 3 0 0 0 | class_acc=0.9700
+CONFUSION class=pullover 21 0 850 11 64 1 49 0 4 0 | class_acc=0.8500
+CONFUSION class=dress 28 7 23 880 42 0 15 0 5 0 | class_acc=0.8800
+CONFUSION class=coat 0 1 101 21 822 0 51 0 4 0 | class_acc=0.8220
+CONFUSION class=sandal 1 0 0 0 0 969 0 13 2 15 | class_acc=0.9690
+CONFUSION class=shirt 169 1 86 18 64 0 651 0 11 0 | class_acc=0.6510
+CONFUSION class=sneaker 0 0 0 0 0 23 0 939 0 38 | class_acc=0.9390
+CONFUSION class=bag 9 0 4 4 2 5 3 5 968 0 | class_acc=0.9680
+CONFUSION class=boot 0 0 0 0 0 6 1 19 0 974 | class_acc=0.9740
+exit_code=0

@@ -1,0 +1,10 @@
+{
+  "state": "CEILING_REACHED_LOWER_BOUND_ONLY",
+  "largest_successful_n": 4096,
+  "next_nonpassing_n": null,
+  "next_nonpassing_status": null,
+  "resolution": 128,
+  "mode": "full",
+  "verification": "NOT_PERFORMED",
+  "interpretation": "Observed bracket under these conditions; memory mode is not a full-solve maximum."
+}

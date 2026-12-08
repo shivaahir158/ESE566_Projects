@@ -1,0 +1,6 @@
+fnn mode=gradcheck precision_build=float32
+device name="Orin" cc=8.7 sms=8 mem_total_mib=7546 mem_free_mib=4362
+RESULT exp=gradcheck act=tanh precision=float32 params=107 | max_rel_err=2.080e-03 max_abs_err=1.170e-05 rel_tol=2e-02 abs_tol=1e-04 pass=1
+RESULT exp=gradcheck act=sigmoid precision=float32 params=107 | max_rel_err=6.961e-03 max_abs_err=8.787e-06 rel_tol=2e-02 abs_tol=1e-04 pass=1
+RESULT exp=gradcheck act=relu precision=float32 params=107 | max_rel_err=4.752e-03 max_abs_err=9.492e-06 rel_tol=2e-02 abs_tol=1e-04 pass=1
+exit_code=0

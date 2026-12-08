@@ -1,0 +1,16 @@
+operation,n,tile,threads,blocks_setting,variant,run,solve_wall_ms,device_timeline_ms,solve_with_output_ms,status,log
+trace,4096,,256,16,default,1,0.065474,0.054016,0.089283,OK,trace_tile16_threads256_blocks16_n4096.log
+trace,4096,,256,16,default,2,0.063522,0.052416,0.085347,OK,trace_tile16_threads256_blocks16_n4096.log
+trace,4096,,256,16,default,3,0.062754,0.051872,0.084034,OK,trace_tile16_threads256_blocks16_n4096.log
+trace,4096,,256,32,default,1,0.065666,0.054720,0.089603,OK,trace_tile16_threads256_blocks32_n4096.log
+trace,4096,,256,32,default,2,0.063970,0.053056,0.085635,OK,trace_tile16_threads256_blocks32_n4096.log
+trace,4096,,256,32,default,3,0.061794,0.051648,0.083106,OK,trace_tile16_threads256_blocks32_n4096.log
+trace,4096,,256,64,default,1,0.068833,0.057888,0.092290,OK,trace_tile16_threads256_blocks64_n4096.log
+trace,4096,,256,64,default,2,0.068290,0.056800,0.091395,OK,trace_tile16_threads256_blocks64_n4096.log
+trace,4096,,256,64,default,3,0.065762,0.055072,0.087298,OK,trace_tile16_threads256_blocks64_n4096.log
+trace,4096,,256,128,default,1,0.075618,0.064096,0.098979,OK,trace_tile16_threads256_blocks128_n4096.log
+trace,4096,,256,128,default,2,0.073602,0.062880,0.095459,OK,trace_tile16_threads256_blocks128_n4096.log
+trace,4096,,256,128,default,3,0.072354,0.061376,0.093155,OK,trace_tile16_threads256_blocks128_n4096.log
+trace,4096,,256,0,default,1,0.065058,0.054176,0.089122,OK,trace_tile16_threads256_blocks0_n4096.log
+trace,4096,,256,0,default,2,0.078882,0.052672,0.102851,OK,trace_tile16_threads256_blocks0_n4096.log
+trace,4096,,256,0,default,3,0.061954,0.051584,0.083234,OK,trace_tile16_threads256_blocks0_n4096.log

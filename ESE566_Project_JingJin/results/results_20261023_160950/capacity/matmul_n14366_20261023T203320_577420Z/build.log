@@ -1,0 +1,3 @@
+make: Warning: File 'Makefile' has modification time 1769 s in the future
+nvcc -O3 -std=c++11 -arch=sm_87 -DTILE=16 -DTHREADS=256 -DBLOCKS=0 -DREPEATS=1  matmul.cu -o matmul
+make: warning:  Clock skew detected.  Your build may be incomplete.

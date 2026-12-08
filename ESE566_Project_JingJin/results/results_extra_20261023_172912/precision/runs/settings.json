@@ -1,0 +1,36 @@
+{
+ "output": "/home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs",
+ "arch": "sm_87",
+ "repeats": 3,
+ "timeout": 900,
+ "ops": [
+  "add",
+  "trace",
+  "matmul",
+  "inverse",
+  "eigen"
+ ],
+ "add_sizes": [
+  4096
+ ],
+ "trace_sizes": [
+  4096
+ ],
+ "matmul_sizes": [
+  1024,
+  2048
+ ],
+ "inverse_sizes": [
+  128,
+  256
+ ],
+ "eigen_sizes": [
+  64,
+  128
+ ],
+ "kappas": [
+  "1e2",
+  "1e4",
+  "1e6"
+ ]
+}

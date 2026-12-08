@@ -1,0 +1,158 @@
+nvcc -O3 -std=c++11 -arch=sm_87 -Xptxas=-v  sfu.cu -o sfu
+ptxas info    : 296 bytes gmem, 24 bytes cmem[4]
+ptxas info    : Compiling entry function '_Z12accuracy_f32ILi6ELb0EEvPKfPfi' for 'sm_87'
+ptxas info    : Function properties for _Z12accuracy_f32ILi6ELb0EEvPKfPfi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 11 registers, used 0 barriers, 372 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z12accuracy_f32ILi6ELb1EEvPKfPfi' for 'sm_87'
+ptxas info    : Function properties for _Z12accuracy_f32ILi6ELb1EEvPKfPfi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 12 registers, used 0 barriers, 372 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z12accuracy_f32ILi5ELb0EEvPKfPfi' for 'sm_87'
+ptxas info    : Function properties for _Z12accuracy_f32ILi5ELb0EEvPKfPfi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 14 registers, used 0 barriers, 372 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z12accuracy_f32ILi5ELb1EEvPKfPfi' for 'sm_87'
+ptxas info    : Function properties for _Z12accuracy_f32ILi5ELb1EEvPKfPfi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 10 registers, used 0 barriers, 372 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z12accuracy_f32ILi4ELb0EEvPKfPfi' for 'sm_87'
+ptxas info    : Function properties for _Z12accuracy_f32ILi4ELb0EEvPKfPfi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 13 registers, used 0 barriers, 372 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z12accuracy_f32ILi4ELb1EEvPKfPfi' for 'sm_87'
+ptxas info    : Function properties for _Z12accuracy_f32ILi4ELb1EEvPKfPfi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 10 registers, used 0 barriers, 372 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z12accuracy_f32ILi3ELb0EEvPKfPfi' for 'sm_87'
+ptxas info    : Function properties for _Z12accuracy_f32ILi3ELb0EEvPKfPfi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 12 registers, used 0 barriers, 372 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z12accuracy_f32ILi3ELb1EEvPKfPfi' for 'sm_87'
+ptxas info    : Function properties for _Z12accuracy_f32ILi3ELb1EEvPKfPfi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 10 registers, used 0 barriers, 372 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z12accuracy_f32ILi2ELb0EEvPKfPfi' for 'sm_87'
+ptxas info    : Function properties for _Z12accuracy_f32ILi2ELb0EEvPKfPfi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 12 registers, used 0 barriers, 372 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z12accuracy_f32ILi2ELb1EEvPKfPfi' for 'sm_87'
+ptxas info    : Function properties for _Z12accuracy_f32ILi2ELb1EEvPKfPfi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 10 registers, used 0 barriers, 372 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z12accuracy_f32ILi1ELb0EEvPKfPfi' for 'sm_87'
+ptxas info    : Function properties for _Z12accuracy_f32ILi1ELb0EEvPKfPfi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 22 registers, used 0 barriers, 372 bytes cmem[0], 8 bytes cmem[2]
+ptxas info    : Compiling entry function '_Z12accuracy_f32ILi1ELb1EEvPKfPfi' for 'sm_87'
+ptxas info    : Function properties for _Z12accuracy_f32ILi1ELb1EEvPKfPfi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 10 registers, used 0 barriers, 372 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z12accuracy_f32ILi0ELb0EEvPKfPfi' for 'sm_87'
+ptxas info    : Function properties for _Z12accuracy_f32ILi0ELb0EEvPKfPfi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 22 registers, used 0 barriers, 372 bytes cmem[0], 8 bytes cmem[2]
+ptxas info    : Compiling entry function '_Z12accuracy_f32ILi0ELb1EEvPKfPfi' for 'sm_87'
+ptxas info    : Function properties for _Z12accuracy_f32ILi0ELb1EEvPKfPfi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 10 registers, used 0 barriers, 372 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z14throughput_f64ILi6EEvPdd' for 'sm_87'
+ptxas info    : Function properties for _Z14throughput_f64ILi6EEvPdd
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 26 registers, used 0 barriers, 368 bytes cmem[0], 24 bytes cmem[2]
+ptxas info    : Compiling entry function '_Z14throughput_f32ILi6ELb1EEvPff' for 'sm_87'
+ptxas info    : Function properties for _Z14throughput_f32ILi6ELb1EEvPff
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 16 registers, used 0 barriers, 364 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z14throughput_f32ILi6ELb0EEvPff' for 'sm_87'
+ptxas info    : Function properties for _Z14throughput_f32ILi6ELb0EEvPff
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 21 registers, used 0 barriers, 364 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z14throughput_f64ILi5EEvPdd' for 'sm_87'
+ptxas info    : Function properties for _Z14throughput_f64ILi5EEvPdd
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 22 registers, used 0 barriers, 368 bytes cmem[0], 24 bytes cmem[2]
+ptxas info    : Compiling entry function '_Z14throughput_f32ILi5ELb1EEvPff' for 'sm_87'
+ptxas info    : Function properties for _Z14throughput_f32ILi5ELb1EEvPff
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 14 registers, used 0 barriers, 364 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z14throughput_f32ILi5ELb0EEvPff' for 'sm_87'
+ptxas info    : Function properties for _Z14throughput_f32ILi5ELb0EEvPff
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 19 registers, used 0 barriers, 364 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z14throughput_f64ILi4EEvPdd' for 'sm_87'
+ptxas info    : Function properties for _Z14throughput_f64ILi4EEvPdd
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 22 registers, used 0 barriers, 368 bytes cmem[0], 24 bytes cmem[2]
+ptxas info    : Compiling entry function '_Z14throughput_f32ILi4ELb1EEvPff' for 'sm_87'
+ptxas info    : Function properties for _Z14throughput_f32ILi4ELb1EEvPff
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 13 registers, used 0 barriers, 364 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z14throughput_f32ILi4ELb0EEvPff' for 'sm_87'
+ptxas info    : Function properties for _Z14throughput_f32ILi4ELb0EEvPff
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 19 registers, used 0 barriers, 364 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z14throughput_f64ILi3EEvPdd' for 'sm_87'
+ptxas info    : Function properties for _Z14throughput_f64ILi3EEvPdd
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 38 registers, used 0 barriers, 368 bytes cmem[0], 104 bytes cmem[2]
+ptxas info    : Compiling entry function '_Z14throughput_f32ILi3ELb1EEvPff' for 'sm_87'
+ptxas info    : Function properties for _Z14throughput_f32ILi3ELb1EEvPff
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 21 registers, used 0 barriers, 364 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z14throughput_f32ILi3ELb0EEvPff' for 'sm_87'
+ptxas info    : Function properties for _Z14throughput_f32ILi3ELb0EEvPff
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 24 registers, used 0 barriers, 364 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z14throughput_f64ILi2EEvPdd' for 'sm_87'
+ptxas info    : Function properties for _Z14throughput_f64ILi2EEvPdd
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 36 registers, used 0 barriers, 368 bytes cmem[0], 112 bytes cmem[2]
+ptxas info    : Compiling entry function '_Z14throughput_f32ILi2ELb1EEvPff' for 'sm_87'
+ptxas info    : Function properties for _Z14throughput_f32ILi2ELb1EEvPff
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 13 registers, used 0 barriers, 364 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z14throughput_f32ILi2ELb0EEvPff' for 'sm_87'
+ptxas info    : Function properties for _Z14throughput_f32ILi2ELb0EEvPff
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 22 registers, used 0 barriers, 364 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z14throughput_f64ILi1EEvPdd' for 'sm_87'
+ptxas info    : Function properties for _Z14throughput_f64ILi1EEvPdd
+    48 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 38 registers, used 0 barriers, 48 bytes cumulative stack size, 368 bytes cmem[0], 56 bytes cmem[2]
+ptxas info    : Function properties for __internal_trig_reduction_slowpathd
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compiling entry function '_Z14throughput_f32ILi1ELb1EEvPff' for 'sm_87'
+ptxas info    : Function properties for _Z14throughput_f32ILi1ELb1EEvPff
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 14 registers, used 0 barriers, 364 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z14throughput_f32ILi1ELb0EEvPff' for 'sm_87'
+ptxas info    : Function properties for _Z14throughput_f32ILi1ELb0EEvPff
+    32 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 23 registers, used 0 barriers, 32 bytes cumulative stack size, 364 bytes cmem[0], 8 bytes cmem[2]
+ptxas info    : Compiling entry function '_Z14throughput_f64ILi0EEvPdd' for 'sm_87'
+ptxas info    : Function properties for _Z14throughput_f64ILi0EEvPdd
+    48 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 38 registers, used 0 barriers, 48 bytes cumulative stack size, 368 bytes cmem[0], 56 bytes cmem[2]
+ptxas info    : Function properties for __internal_trig_reduction_slowpathd
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Compiling entry function '_Z14throughput_f32ILi0ELb1EEvPff' for 'sm_87'
+ptxas info    : Function properties for _Z14throughput_f32ILi0ELb1EEvPff
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 14 registers, used 0 barriers, 364 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z14throughput_f32ILi0ELb0EEvPff' for 'sm_87'
+ptxas info    : Function properties for _Z14throughput_f32ILi0ELb0EEvPff
+    32 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 23 registers, used 0 barriers, 32 bytes cumulative stack size, 364 bytes cmem[0], 8 bytes cmem[2]
+ptxas info    : Compiling entry function '_Z16softmax_rows_f32ILb1EEvPKfPfi' for 'sm_87'
+ptxas info    : Function properties for _Z16softmax_rows_f32ILb1EEvPKfPfi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 16 registers, used 1 barriers, 1024 bytes smem, 372 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z16softmax_rows_f32ILb0EEvPKfPfi' for 'sm_87'
+ptxas info    : Function properties for _Z16softmax_rows_f32ILb0EEvPKfPfi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 17 registers, used 1 barriers, 1024 bytes smem, 372 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z16softmax_rows_f64PKdPdi' for 'sm_87'
+ptxas info    : Function properties for _Z16softmax_rows_f64PKdPdi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 24 registers, used 1 barriers, 2048 bytes smem, 372 bytes cmem[0], 88 bytes cmem[2]

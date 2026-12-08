@@ -1,0 +1,9 @@
+{
+  "state": "INCONCLUSIVE",
+  "largest_successful_n": null,
+  "stopped_at_n": 8192,
+  "stopped_status": "INTERRUPTED",
+  "mode": "full",
+  "verification": "NOT_PERFORMED",
+  "interpretation": "Observed bracket under these conditions; memory mode is not a full-solve maximum."
+}

@@ -1,0 +1,6 @@
+nvcc -O3 -std=c++11 -arch=sm_87 -Xcompiler -fopenmp -Xptxas=-v  hybrid.cu -o hybrid -lgomp
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z16matmul_rows_cudaPKfS0_Pfii' for 'sm_87'
+ptxas info    : Function properties for _Z16matmul_rows_cudaPKfS0_Pfii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 37 registers, used 1 barriers, 2048 bytes smem, 384 bytes cmem[0]

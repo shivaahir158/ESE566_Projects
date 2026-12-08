@@ -1,0 +1,7 @@
+operation=add N=4096 precision=float32 device=Orin
+threads=256 blocks=65535
+run=1 solve_wall_ms=6.774888 device_timeline_ms=6.748832 solve_with_output_ms=18.160252
+run=2 solve_wall_ms=6.756073 device_timeline_ms=6.729600 solve_with_output_ms=18.259898
+run=3 solve_wall_ms=6.755817 device_timeline_ms=6.727936 solve_with_output_ms=18.275417
+best_solve_wall_ms=6.755817
+output_first=0.30716598033905029 output_last=0.39570170640945435

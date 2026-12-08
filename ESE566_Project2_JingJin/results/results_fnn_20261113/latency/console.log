@@ -1,0 +1,63 @@
+stage=latency arch=sm_87 started=2026-11-13T15:18:58-05:00
++ ./fnn --dataset cifar10 --data-dir data/cifar10 --mode latency --load /home/CAD04/ese566/fnn_project_v1/fnn_project/result-FNN_Fri Nov 13 02:46:02 PM EST 2026/checkpoints/cifar_main.ckpt --infer fp32,fp16,int8 --graph 0 --batches 1,8,32,128,512 --iters 500 --exp latency
+fnn mode=latency precision_build=float32
+device name="Orin" cc=8.7 sms=8 mem_total_mib=7546 mem_free_mib=3477
+normalize channel=0 mean=0.4915 std=0.2472
+normalize channel=1 mean=0.4821 std=0.2437
+normalize channel=2 mean=0.4464 std=0.2617
+data dataset=cifar10 train_pool=45000 val=5000 test=10000 dim=3072 classes=10 load_ms=1448 mode=gpu
+RESULT exp=latency dataset=cifar10 hidden=1024x1024 batch=0 precision=latency gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu infer=fp32 graph=0 batch=1 | p50_ms=1.3019 p99_ms=1.5139 mean_ms=1.3118 min_ms=1.2914 images_per_s=762
+RESULT exp=latency dataset=cifar10 hidden=1024x1024 batch=0 precision=latency gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu infer=fp32 graph=0 batch=8 | p50_ms=1.3035 p99_ms=1.6609 mean_ms=1.3145 min_ms=1.2932 images_per_s=6086
+RESULT exp=latency dataset=cifar10 hidden=1024x1024 batch=0 precision=latency gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu infer=fp32 graph=0 batch=32 | p50_ms=1.3232 p99_ms=1.5319 mean_ms=1.3329 min_ms=1.3097 images_per_s=24008
+RESULT exp=latency dataset=cifar10 hidden=1024x1024 batch=0 precision=latency gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu infer=fp32 graph=0 batch=128 | p50_ms=2.1980 p99_ms=2.4815 mean_ms=2.2142 min_ms=2.1849 images_per_s=57808
+RESULT exp=latency dataset=cifar10 hidden=1024x1024 batch=0 precision=latency gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu infer=fp32 graph=0 batch=512 | p50_ms=6.9570 p99_ms=9.4557 mean_ms=7.0292 min_ms=6.9373 images_per_s=72839
+RESULT exp=latency dataset=cifar10 hidden=1024x1024 batch=0 precision=latency gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu infer=fp16 graph=0 batch=1 | p50_ms=0.8492 p99_ms=0.9207 mean_ms=0.8081 min_ms=0.7306 images_per_s=1237
+RESULT exp=latency dataset=cifar10 hidden=1024x1024 batch=0 precision=latency gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu infer=fp16 graph=0 batch=8 | p50_ms=0.8570 p99_ms=1.5623 mean_ms=0.8744 min_ms=0.8450 images_per_s=9149
+RESULT exp=latency dataset=cifar10 hidden=1024x1024 batch=0 precision=latency gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu infer=fp16 graph=0 batch=32 | p50_ms=0.8896 p99_ms=0.9500 mean_ms=0.8968 min_ms=0.8827 images_per_s=35680
+RESULT exp=latency dataset=cifar10 hidden=1024x1024 batch=0 precision=latency gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu infer=fp16 graph=0 batch=128 | p50_ms=1.1333 p99_ms=1.3662 mean_ms=1.1409 min_ms=1.1161 images_per_s=112190
+RESULT exp=latency dataset=cifar10 hidden=1024x1024 batch=0 precision=latency gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu infer=fp16 graph=0 batch=512 | p50_ms=3.7886 p99_ms=4.2840 mean_ms=3.8083 min_ms=3.6828 images_per_s=134444
+RESULT exp=latency dataset=cifar10 hidden=1024x1024 batch=0 precision=latency gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu infer=int8 graph=0 batch=1 | p50_ms=0.3345 p99_ms=0.5337 mean_ms=0.3497 min_ms=0.3242 images_per_s=2859
+RESULT exp=latency dataset=cifar10 hidden=1024x1024 batch=0 precision=latency gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu infer=int8 graph=0 batch=8 | p50_ms=0.3334 p99_ms=0.6885 mean_ms=0.3413 min_ms=0.3274 images_per_s=23439
+RESULT exp=latency dataset=cifar10 hidden=1024x1024 batch=0 precision=latency gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu infer=int8 graph=0 batch=32 | p50_ms=0.5474 p99_ms=0.5654 mean_ms=0.5479 min_ms=0.5348 images_per_s=58403
+RESULT exp=latency dataset=cifar10 hidden=1024x1024 batch=0 precision=latency gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu infer=int8 graph=0 batch=128 | p50_ms=1.7926 p99_ms=2.0870 mean_ms=1.8034 min_ms=1.7796 images_per_s=70979
+RESULT exp=latency dataset=cifar10 hidden=1024x1024 batch=0 precision=latency gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu infer=int8 graph=0 batch=512 | p50_ms=6.7940 p99_ms=9.5770 mean_ms=6.8389 min_ms=6.7751 images_per_s=74865
++ ./fnn --dataset cifar10 --data-dir data/cifar10 --mode latency --load /home/CAD04/ese566/fnn_project_v1/fnn_project/result-FNN_Fri Nov 13 02:46:02 PM EST 2026/checkpoints/cifar_main.ckpt --infer fp32,fp16,int8 --graph 1 --batches 1,8,32,128,512 --iters 500 --exp latency
+fnn mode=latency precision_build=float32
+device name="Orin" cc=8.7 sms=8 mem_total_mib=7546 mem_free_mib=3490
+normalize channel=0 mean=0.4915 std=0.2472
+normalize channel=1 mean=0.4821 std=0.2437
+normalize channel=2 mean=0.4464 std=0.2617
+data dataset=cifar10 train_pool=45000 val=5000 test=10000 dim=3072 classes=10 load_ms=1451 mode=gpu
+RESULT exp=latency dataset=cifar10 hidden=1024x1024 batch=0 precision=latency gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu infer=fp32 graph=1 batch=1 | p50_ms=1.2827 p99_ms=1.3050 mean_ms=1.2879 min_ms=1.2713 images_per_s=776
+RESULT exp=latency dataset=cifar10 hidden=1024x1024 batch=0 precision=latency gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu infer=fp32 graph=1 batch=8 | p50_ms=1.2812 p99_ms=1.3229 mean_ms=1.2891 min_ms=1.2736 images_per_s=6206
+RESULT exp=latency dataset=cifar10 hidden=1024x1024 batch=0 precision=latency gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu infer=fp32 graph=1 batch=32 | p50_ms=1.3173 p99_ms=1.5540 mean_ms=1.3270 min_ms=1.3064 images_per_s=24114
+RESULT exp=latency dataset=cifar10 hidden=1024x1024 batch=0 precision=latency gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu infer=fp32 graph=1 batch=128 | p50_ms=2.1860 p99_ms=2.2254 mean_ms=2.1934 min_ms=2.1690 images_per_s=58357
+RESULT exp=latency dataset=cifar10 hidden=1024x1024 batch=0 precision=latency gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu infer=fp32 graph=1 batch=512 | p50_ms=6.9491 p99_ms=9.1977 mean_ms=7.0104 min_ms=6.9297 images_per_s=73034
+RESULT exp=latency dataset=cifar10 hidden=1024x1024 batch=0 precision=latency gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu infer=fp16 graph=1 batch=1 | p50_ms=0.8211 p99_ms=1.1283 mean_ms=0.7922 min_ms=0.7117 images_per_s=1262
+RESULT exp=latency dataset=cifar10 hidden=1024x1024 batch=0 precision=latency gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu infer=fp16 graph=1 batch=8 | p50_ms=0.8264 p99_ms=1.0398 mean_ms=0.8349 min_ms=0.8218 images_per_s=9582
+RESULT exp=latency dataset=cifar10 hidden=1024x1024 batch=0 precision=latency gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu infer=fp16 graph=1 batch=32 | p50_ms=0.8745 p99_ms=1.1477 mean_ms=0.9181 min_ms=0.8606 images_per_s=34856
+RESULT exp=latency dataset=cifar10 hidden=1024x1024 batch=0 precision=latency gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu infer=fp16 graph=1 batch=128 | p50_ms=1.1080 p99_ms=1.3193 mean_ms=1.1163 min_ms=1.0923 images_per_s=114664
+RESULT exp=latency dataset=cifar10 hidden=1024x1024 batch=0 precision=latency gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu infer=fp16 graph=1 batch=512 | p50_ms=3.7617 p99_ms=4.2326 mean_ms=3.7802 min_ms=3.6696 images_per_s=135441
+RESULT exp=latency dataset=cifar10 hidden=1024x1024 batch=0 precision=latency gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu infer=int8 graph=1 batch=1 | p50_ms=0.3025 p99_ms=0.5199 mean_ms=0.3446 min_ms=0.2974 images_per_s=2902
+RESULT exp=latency dataset=cifar10 hidden=1024x1024 batch=0 precision=latency gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu infer=int8 graph=1 batch=8 | p50_ms=0.3074 p99_ms=0.3210 mean_ms=0.3098 min_ms=0.3042 images_per_s=25827
+RESULT exp=latency dataset=cifar10 hidden=1024x1024 batch=0 precision=latency gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu infer=int8 graph=1 batch=32 | p50_ms=0.5245 p99_ms=0.5534 mean_ms=0.5267 min_ms=0.5187 images_per_s=60760
+RESULT exp=latency dataset=cifar10 hidden=1024x1024 batch=0 precision=latency gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu infer=int8 graph=1 batch=128 | p50_ms=1.7800 p99_ms=2.0517 mean_ms=1.8034 min_ms=1.7648 images_per_s=70976
+RESULT exp=latency dataset=cifar10 hidden=1024x1024 batch=0 precision=latency gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu infer=int8 graph=1 batch=512 | p50_ms=6.7749 p99_ms=7.1282 mean_ms=6.8164 min_ms=6.7543 images_per_s=75113
++ ./fnn --dataset cifar10 --data-dir data/cifar10 --mode latency --load /home/CAD04/ese566/fnn_project_v1/fnn_project/result-FNN_Fri Nov 13 02:46:02 PM EST 2026/checkpoints/cifar_main.ckpt --infer fp32 --fused 0 --graph 0 --batches 1,32 --iters 500 --exp latency_unfused
+fnn mode=latency precision_build=float32
+device name="Orin" cc=8.7 sms=8 mem_total_mib=7546 mem_free_mib=3484
+normalize channel=0 mean=0.4915 std=0.2472
+normalize channel=1 mean=0.4821 std=0.2437
+normalize channel=2 mean=0.4464 std=0.2617
+data dataset=cifar10 train_pool=45000 val=5000 test=10000 dim=3072 classes=10 load_ms=1451 mode=gpu
+RESULT exp=latency_unfused dataset=cifar10 hidden=1024x1024 batch=0 precision=latency gemm=reg tile=16 fused=0 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu infer=fp32 graph=0 batch=1 | p50_ms=1.3128 p99_ms=1.6414 mean_ms=1.3827 min_ms=1.2962 images_per_s=723
+RESULT exp=latency_unfused dataset=cifar10 hidden=1024x1024 batch=0 precision=latency gemm=reg tile=16 fused=0 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu infer=fp32 graph=0 batch=32 | p50_ms=1.3351 p99_ms=1.6075 mean_ms=1.3822 min_ms=1.3194 images_per_s=23152
++ ./fnn_cpu --dataset cifar10 --data-dir data/cifar10 --mode latency --load /home/CAD04/ese566/fnn_project_v1/fnn_project/result-FNN_Fri Nov 13 02:46:02 PM EST 2026/checkpoints/cifar_main.ckpt --infer fp32 --batches 1,32 --iters 100 --exp latency_cpu
+fnn mode=latency precision_build=float32
+normalize channel=0 mean=0.4915 std=0.2472
+normalize channel=1 mean=0.4821 std=0.2437
+normalize channel=2 mean=0.4464 std=0.2617
+data dataset=cifar10 train_pool=45000 val=5000 test=10000 dim=3072 classes=10 load_ms=1455 mode=gpu
+RESULT exp=latency_cpu dataset=cifar10 hidden=1024x1024 batch=0 precision=latency gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=cpu infer=fp32 graph=0 batch=1 | p50_ms=2.2502 p99_ms=4.1046 mean_ms=2.6261 min_ms=2.2272 images_per_s=381
+RESULT exp=latency_cpu dataset=cifar10 hidden=1024x1024 batch=0 precision=latency gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=cpu infer=fp32 graph=0 batch=32 | p50_ms=20.4897 p99_ms=24.7497 mean_ms=20.4911 min_ms=17.6701 images_per_s=1562
+stage=latency finished=2026-11-13T15:20:17-05:00  summary: /home/CAD04/ese566/fnn_project_v1/fnn_project/result-FNN_Fri Nov 13 02:46:02 PM EST 2026/latency/summary.md

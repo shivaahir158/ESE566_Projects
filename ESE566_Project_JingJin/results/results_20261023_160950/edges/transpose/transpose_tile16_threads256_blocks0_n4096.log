@@ -1,0 +1,7 @@
+operation=transpose N=4096 precision=float32 device=Orin
+tile=16 grid=256,256
+run=1 solve_wall_ms=8.077970 device_timeline_ms=8.049376 solve_with_output_ms=19.498825
+run=2 solve_wall_ms=7.533794 device_timeline_ms=7.506432 solve_with_output_ms=19.119965
+run=3 solve_wall_ms=5.730348 device_timeline_ms=5.698592 solve_with_output_ms=17.244005
+best_solve_wall_ms=5.730348
+output_first=0.34018772840499878 output_last=-0.070470988750457764

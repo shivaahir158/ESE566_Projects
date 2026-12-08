@@ -1,0 +1,10 @@
+operation=transpose N=17920 buffer_bytes=5138022400 precision=float32
+stage=host_allocate buffer=0 bytes=1284505600
+stage=host_allocate buffer=1 bytes=1284505600
+stage=device_allocate buffer=0 bytes=1284505600
+stage=device_allocate buffer=1 bytes=1284505600
+NvMapMemAllocInternalTagged: 1075072515 error 12
+NvMapMemHandleAlloc: error 0
+NvMapMemAllocInternalTagged: 1075072515 error 12
+NvMapMemHandleAlloc: error 0
+probe_status=CUDA_ALLOCATION_FAILED stage=allocate message=out of memory

@@ -1,0 +1,123 @@
+stage=baseline arch=sm_87 started=2026-11-13T15:15:08-05:00
++ ./fnn --dataset cifar10 --data-dir data/cifar10 --hidden 1024,1024 --batch 128 --epochs 30 --lr 0.01 --decay-every 10 --save /home/CAD04/ese566/fnn_project_v1/fnn_project/result-FNN_Fri Nov 13 02:46:02 PM EST 2026/checkpoints/cifar_main.ckpt --exp main
+fnn mode=train precision_build=float32
+device name="Orin" cc=8.7 sms=8 mem_total_mib=7546 mem_free_mib=4323
+normalize channel=0 mean=0.4915 std=0.2472
+normalize channel=1 mean=0.4821 std=0.2437
+normalize channel=2 mean=0.4464 std=0.2617
+data dataset=cifar10 train_pool=45000 val=5000 test=10000 dim=3072 classes=10 load_ms=1485 mode=gpu
+network params=4206602 device_bytes=55214208 dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu
+pool base=45000 replay=0 range=0:45000 classes=all
+EPOCH epoch=1 lr=0.01000 steps=351 train_loss=1.6750 train_acc=0.4192 val_loss=1.5054 val_acc=0.4684 epoch_ms=1853.7 step_ms=5.281 images_per_s=24237
+EPOCH epoch=2 lr=0.01000 steps=351 train_loss=1.3441 train_acc=0.5309 val_loss=1.4736 val_acc=0.4846 epoch_ms=1808.1 step_ms=5.151 images_per_s=24848
+EPOCH epoch=3 lr=0.01000 steps=351 train_loss=1.1871 train_acc=0.5874 val_loss=1.3900 val_acc=0.5176 epoch_ms=1807.7 step_ms=5.150 images_per_s=24854
+EPOCH epoch=4 lr=0.01000 steps=351 train_loss=1.0569 train_acc=0.6357 val_loss=1.4220 val_acc=0.5174 epoch_ms=1806.3 step_ms=5.146 images_per_s=24872
+EPOCH epoch=5 lr=0.01000 steps=351 train_loss=0.9380 train_acc=0.6751 val_loss=1.4130 val_acc=0.5334 epoch_ms=1806.2 step_ms=5.146 images_per_s=24875
+EPOCH epoch=6 lr=0.01000 steps=351 train_loss=0.8320 train_acc=0.7164 val_loss=1.4336 val_acc=0.5326 epoch_ms=1806.6 step_ms=5.147 images_per_s=24869
+EPOCH epoch=7 lr=0.01000 steps=351 train_loss=0.7295 train_acc=0.7529 val_loss=1.5034 val_acc=0.5258 epoch_ms=1806.7 step_ms=5.147 images_per_s=24868
+EPOCH epoch=8 lr=0.01000 steps=351 train_loss=0.6234 train_acc=0.7868 val_loss=1.5606 val_acc=0.5248 epoch_ms=1806.2 step_ms=5.146 images_per_s=24874
+EPOCH epoch=9 lr=0.01000 steps=351 train_loss=0.5410 train_acc=0.8208 val_loss=1.5886 val_acc=0.5270 epoch_ms=1806.6 step_ms=5.147 images_per_s=24869
+EPOCH epoch=10 lr=0.01000 steps=351 train_loss=0.4713 train_acc=0.8453 val_loss=1.6377 val_acc=0.5380 epoch_ms=1807.1 step_ms=5.149 images_per_s=24862
+EPOCH epoch=11 lr=0.00500 steps=351 train_loss=0.2418 train_acc=0.9382 val_loss=1.6117 val_acc=0.5542 epoch_ms=1807.4 step_ms=5.149 images_per_s=24858
+EPOCH epoch=12 lr=0.00500 steps=351 train_loss=0.1682 train_acc=0.9632 val_loss=1.6405 val_acc=0.5592 epoch_ms=1807.1 step_ms=5.148 images_per_s=24862
+EPOCH epoch=13 lr=0.00500 steps=351 train_loss=0.1319 train_acc=0.9755 val_loss=1.6713 val_acc=0.5622 epoch_ms=1808.3 step_ms=5.152 images_per_s=24846
+EPOCH epoch=14 lr=0.00500 steps=351 train_loss=0.1077 train_acc=0.9829 val_loss=1.7006 val_acc=0.5588 epoch_ms=1806.8 step_ms=5.148 images_per_s=24866
+EPOCH epoch=15 lr=0.00500 steps=351 train_loss=0.0889 train_acc=0.9882 val_loss=1.7378 val_acc=0.5660 epoch_ms=1807.4 step_ms=5.149 images_per_s=24858
+EPOCH epoch=16 lr=0.00500 steps=351 train_loss=0.0723 train_acc=0.9928 val_loss=1.7516 val_acc=0.5622 epoch_ms=1807.1 step_ms=5.148 images_per_s=24862
+EPOCH epoch=17 lr=0.00500 steps=351 train_loss=0.0612 train_acc=0.9953 val_loss=1.7674 val_acc=0.5656 epoch_ms=1807.3 step_ms=5.149 images_per_s=24860
+EPOCH epoch=18 lr=0.00500 steps=351 train_loss=0.0517 train_acc=0.9966 val_loss=1.7875 val_acc=0.5612 epoch_ms=1807.0 step_ms=5.148 images_per_s=24863
+EPOCH epoch=19 lr=0.00500 steps=351 train_loss=0.0457 train_acc=0.9976 val_loss=1.7958 val_acc=0.5582 epoch_ms=1807.4 step_ms=5.149 images_per_s=24857
+EPOCH epoch=20 lr=0.00500 steps=351 train_loss=0.0398 train_acc=0.9987 val_loss=1.8133 val_acc=0.5688 epoch_ms=1807.5 step_ms=5.149 images_per_s=24857
+EPOCH epoch=21 lr=0.00250 steps=351 train_loss=0.0317 train_acc=0.9995 val_loss=1.8151 val_acc=0.5686 epoch_ms=1807.4 step_ms=5.149 images_per_s=24858
+EPOCH epoch=22 lr=0.00250 steps=351 train_loss=0.0298 train_acc=0.9997 val_loss=1.8189 val_acc=0.5690 epoch_ms=1807.2 step_ms=5.149 images_per_s=24861
+EPOCH epoch=23 lr=0.00250 steps=351 train_loss=0.0287 train_acc=0.9997 val_loss=1.8263 val_acc=0.5668 epoch_ms=1807.1 step_ms=5.148 images_per_s=24863
+EPOCH epoch=24 lr=0.00250 steps=351 train_loss=0.0280 train_acc=0.9998 val_loss=1.8237 val_acc=0.5678 epoch_ms=1811.7 step_ms=5.161 images_per_s=24799
+EPOCH epoch=25 lr=0.00250 steps=351 train_loss=0.0272 train_acc=0.9999 val_loss=1.8267 val_acc=0.5674 epoch_ms=1813.6 step_ms=5.167 images_per_s=24773
+EPOCH epoch=26 lr=0.00250 steps=351 train_loss=0.0267 train_acc=0.9999 val_loss=1.8261 val_acc=0.5656 epoch_ms=1812.8 step_ms=5.165 images_per_s=24784
+EPOCH epoch=27 lr=0.00250 steps=351 train_loss=0.0262 train_acc=0.9999 val_loss=1.8211 val_acc=0.5680 epoch_ms=1812.2 step_ms=5.163 images_per_s=24791
+EPOCH epoch=28 lr=0.00250 steps=351 train_loss=0.0257 train_acc=1.0000 val_loss=1.8262 val_acc=0.5652 epoch_ms=1811.8 step_ms=5.162 images_per_s=24797
+EPOCH epoch=29 lr=0.00250 steps=351 train_loss=0.0252 train_acc=1.0000 val_loss=1.8313 val_acc=0.5662 epoch_ms=1811.5 step_ms=5.161 images_per_s=24801
+EPOCH epoch=30 lr=0.00250 steps=351 train_loss=0.0247 train_acc=1.0000 val_loss=1.8264 val_acc=0.5680 epoch_ms=1811.0 step_ms=5.160 images_per_s=24808
+saved checkpoint /home/CAD04/ese566/fnn_project_v1/fnn_project/result-FNN_Fri Nov 13 02:46:02 PM EST 2026/checkpoints/cifar_main.ckpt
+RESULT exp=main dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu epochs=30 lr=0.01 | train_s=54.295 step_ms=5.1562 images_per_s=24825 val_acc=0.5680 best_val_acc=0.5690 test_loss=1.8563 test_acc=0.5638 test_eval_ms=169.2
+CONFUSION class=airplane 642 21 51 28 36 17 19 16 113 57 | class_acc=0.6420
+CONFUSION class=automobile 42 648 20 20 14 17 15 20 60 144 | class_acc=0.6480
+CONFUSION class=bird 70 12 433 89 118 74 94 62 24 24 | class_acc=0.4330
+CONFUSION class=cat 21 15 97 380 61 207 111 42 27 39 | class_acc=0.3800
+CONFUSION class=deer 38 4 114 72 490 63 88 84 22 25 | class_acc=0.4900
+CONFUSION class=dog 20 3 68 200 65 486 53 71 19 15 | class_acc=0.4860
+CONFUSION class=frog 12 20 64 85 77 57 639 13 14 19 | class_acc=0.6390
+CONFUSION class=horse 33 9 51 64 78 84 26 604 9 42 | class_acc=0.6040
+CONFUSION class=ship 96 58 16 28 14 19 14 9 699 47 | class_acc=0.6990
+CONFUSION class=truck 47 140 18 33 11 26 19 33 56 617 | class_acc=0.6170
++ ./fnn --dataset cifar10 --data-dir data/cifar10 --hidden 1024,1024 --batch 128 --epochs 1 --profile 1 --confusion 0 --exp profile
+fnn mode=train precision_build=float32
+device name="Orin" cc=8.7 sms=8 mem_total_mib=7546 mem_free_mib=3570
+normalize channel=0 mean=0.4915 std=0.2472
+normalize channel=1 mean=0.4821 std=0.2437
+normalize channel=2 mean=0.4464 std=0.2617
+data dataset=cifar10 train_pool=45000 val=5000 test=10000 dim=3072 classes=10 load_ms=1496 mode=gpu
+network params=4206602 device_bytes=55214208 dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu
+pool base=45000 replay=0 range=0:45000 classes=all
+EPOCH epoch=1 lr=0.01000 steps=351 train_loss=1.6750 train_acc=0.4192 val_loss=1.5054 val_acc=0.4684 epoch_ms=2069.2 step_ms=5.895 images_per_s=21713
+RESULT exp=profile dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu epochs=1 lr=0.01 | train_s=2.069 step_ms=5.8952 images_per_s=21713 val_acc=0.4684 best_val_acc=0.4684 test_loss=1.4888 test_acc=0.4673 test_eval_ms=178.7
+RESULT exp=profile dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu phase=data | ms_per_step=0.1289 share=0.020
+RESULT exp=profile dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu phase=fwd_gemm | ms_per_step=2.8515 share=0.433
+RESULT exp=profile dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu phase=fwd_elementwise | ms_per_step=0.0000 share=0.000
+RESULT exp=profile dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu phase=softmax_loss | ms_per_step=0.0458 share=0.007
+RESULT exp=profile dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu phase=bwd_gemm | ms_per_step=2.3228 share=0.352
+RESULT exp=profile dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu phase=bwd_elementwise | ms_per_step=0.2381 share=0.036
+RESULT exp=profile dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu phase=update | ms_per_step=1.0047 share=0.152
++ ./fnn --dataset cifar10 --data-dir data/cifar10 --mode eval --load /home/CAD04/ese566/fnn_project_v1/fnn_project/result-FNN_Fri Nov 13 02:46:02 PM EST 2026/checkpoints/cifar_main.ckpt --infer fp32,fp16,int8 --exp infer
+fnn mode=eval precision_build=float32
+device name="Orin" cc=8.7 sms=8 mem_total_mib=7546 mem_free_mib=3587
+normalize channel=0 mean=0.4915 std=0.2472
+normalize channel=1 mean=0.4821 std=0.2437
+normalize channel=2 mean=0.4464 std=0.2617
+data dataset=cifar10 train_pool=45000 val=5000 test=10000 dim=3072 classes=10 load_ms=1454 mode=gpu
+RESULT exp=infer dataset=cifar10 hidden=1024x1024 batch=256 precision=eval gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu infer=fp32 | test_acc=0.5638 test_loss=1.8563 eval_ms=155.61 images_per_s=64265
+RESULT exp=infer dataset=cifar10 hidden=1024x1024 batch=256 precision=eval gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu infer=fp16 | test_acc=0.5639 test_loss=1.8563 eval_ms=91.16 images_per_s=109699
+RESULT exp=infer dataset=cifar10 hidden=1024x1024 batch=256 precision=eval gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu infer=int8 | test_acc=0.5638 test_loss=1.8578 eval_ms=135.38 images_per_s=73869
++ ./fnn --dataset fashion --data-dir data/fashion --hidden 1024,1024 --batch 128 --epochs 15 --decay-every 5 --save /home/CAD04/ese566/fnn_project_v1/fnn_project/result-FNN_Fri Nov 13 02:46:02 PM EST 2026/checkpoints/fashion_main.ckpt --exp main_fashion
+fnn mode=train precision_build=float32
+device name="Orin" cc=8.7 sms=8 mem_total_mib=7546 mem_free_mib=3516
+normalize channel=0 mean=0.2858 std=0.3529
+data dataset=fashion train_pool=55000 val=5000 test=10000 dim=784 classes=10 load_ms=391 mode=gpu
+network params=1863690 device_bytes=25927808 dataset=fashion hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu
+pool base=55000 replay=0 range=0:55000 classes=all
+EPOCH epoch=1 lr=0.01000 steps=429 train_loss=0.4705 train_acc=0.8333 val_loss=0.3603 val_acc=0.8656 epoch_ms=1229.2 step_ms=2.865 images_per_s=44671
+EPOCH epoch=2 lr=0.01000 steps=429 train_loss=0.3233 train_acc=0.8816 val_loss=0.3288 val_acc=0.8768 epoch_ms=1185.5 step_ms=2.763 images_per_s=46320
+EPOCH epoch=3 lr=0.01000 steps=429 train_loss=0.2812 train_acc=0.8976 val_loss=0.3232 val_acc=0.8822 epoch_ms=1185.2 step_ms=2.763 images_per_s=46332
+EPOCH epoch=4 lr=0.01000 steps=429 train_loss=0.2535 train_acc=0.9081 val_loss=0.3387 val_acc=0.8796 epoch_ms=1185.6 step_ms=2.764 images_per_s=46318
+EPOCH epoch=5 lr=0.01000 steps=429 train_loss=0.2289 train_acc=0.9178 val_loss=0.3043 val_acc=0.8876 epoch_ms=1185.2 step_ms=2.763 images_per_s=46332
+EPOCH epoch=6 lr=0.00500 steps=429 train_loss=0.1889 train_acc=0.9335 val_loss=0.2896 val_acc=0.8924 epoch_ms=1185.4 step_ms=2.763 images_per_s=46324
+EPOCH epoch=7 lr=0.00500 steps=429 train_loss=0.1760 train_acc=0.9394 val_loss=0.2961 val_acc=0.8892 epoch_ms=1185.4 step_ms=2.763 images_per_s=46324
+EPOCH epoch=8 lr=0.00500 steps=429 train_loss=0.1677 train_acc=0.9418 val_loss=0.2915 val_acc=0.8944 epoch_ms=1185.4 step_ms=2.763 images_per_s=46324
+EPOCH epoch=9 lr=0.00500 steps=429 train_loss=0.1567 train_acc=0.9468 val_loss=0.2903 val_acc=0.8914 epoch_ms=1185.2 step_ms=2.763 images_per_s=46330
+EPOCH epoch=10 lr=0.00500 steps=429 train_loss=0.1473 train_acc=0.9513 val_loss=0.2903 val_acc=0.8950 epoch_ms=1184.8 step_ms=2.762 images_per_s=46347
+EPOCH epoch=11 lr=0.00250 steps=429 train_loss=0.1281 train_acc=0.9598 val_loss=0.2908 val_acc=0.8926 epoch_ms=1185.3 step_ms=2.763 images_per_s=46329
+EPOCH epoch=12 lr=0.00250 steps=429 train_loss=0.1232 train_acc=0.9615 val_loss=0.2850 val_acc=0.8944 epoch_ms=1185.4 step_ms=2.763 images_per_s=46324
+EPOCH epoch=13 lr=0.00250 steps=429 train_loss=0.1188 train_acc=0.9636 val_loss=0.2884 val_acc=0.8908 epoch_ms=1191.8 step_ms=2.778 images_per_s=46075
+EPOCH epoch=14 lr=0.00250 steps=429 train_loss=0.1148 train_acc=0.9658 val_loss=0.2914 val_acc=0.8936 epoch_ms=1200.5 step_ms=2.798 images_per_s=45740
+EPOCH epoch=15 lr=0.00250 steps=429 train_loss=0.1105 train_acc=0.9668 val_loss=0.2862 val_acc=0.8936 epoch_ms=1198.5 step_ms=2.794 images_per_s=45819
+saved checkpoint /home/CAD04/ese566/fnn_project_v1/fnn_project/result-FNN_Fri Nov 13 02:46:02 PM EST 2026/checkpoints/fashion_main.ckpt
+RESULT exp=main_fashion dataset=fashion hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu epochs=15 lr=0.01 | train_s=17.858 step_ms=2.7752 images_per_s=46123 val_acc=0.8936 best_val_acc=0.8950 test_loss=0.3148 test_acc=0.8900 test_eval_ms=88.3
+CONFUSION class=tshirt 877 0 18 13 6 1 78 0 7 0 | class_acc=0.8770
+CONFUSION class=trouser 2 970 2 20 3 0 3 0 0 0 | class_acc=0.9700
+CONFUSION class=pullover 21 0 850 11 64 1 49 0 4 0 | class_acc=0.8500
+CONFUSION class=dress 28 7 23 880 42 0 15 0 5 0 | class_acc=0.8800
+CONFUSION class=coat 0 1 101 21 822 0 51 0 4 0 | class_acc=0.8220
+CONFUSION class=sandal 1 0 0 0 0 969 0 13 2 15 | class_acc=0.9690
+CONFUSION class=shirt 169 1 86 18 64 0 651 0 11 0 | class_acc=0.6510
+CONFUSION class=sneaker 0 0 0 0 0 23 0 939 0 38 | class_acc=0.9390
+CONFUSION class=bag 9 0 4 4 2 5 3 5 968 0 | class_acc=0.9680
+CONFUSION class=boot 0 0 0 0 0 6 1 19 0 974 | class_acc=0.9740
++ ./fnn --dataset fashion --data-dir data/fashion --mode eval --load /home/CAD04/ese566/fnn_project_v1/fnn_project/result-FNN_Fri Nov 13 02:46:02 PM EST 2026/checkpoints/fashion_main.ckpt --infer fp32,fp16,int8 --exp infer_fashion
+fnn mode=eval precision_build=float32
+device name="Orin" cc=8.7 sms=8 mem_total_mib=7546 mem_free_mib=3522
+normalize channel=0 mean=0.2858 std=0.3529
+data dataset=fashion train_pool=55000 val=5000 test=10000 dim=784 classes=10 load_ms=379 mode=gpu
+RESULT exp=infer_fashion dataset=fashion hidden=1024x1024 batch=256 precision=eval gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu infer=fp32 | test_acc=0.8900 test_loss=0.3148 eval_ms=78.44 images_per_s=127484
+RESULT exp=infer_fashion dataset=fashion hidden=1024x1024 batch=256 precision=eval gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu infer=fp16 | test_acc=0.8900 test_loss=0.3148 eval_ms=47.79 images_per_s=209270
+RESULT exp=infer_fashion dataset=fashion hidden=1024x1024 batch=256 precision=eval gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu infer=int8 | test_acc=0.8908 test_loss=0.3147 eval_ms=60.06 images_per_s=166489
+stage=baseline finished=2026-11-13T15:17:01-05:00  summary: /home/CAD04/ese566/fnn_project_v1/fnn_project/result-FNN_Fri Nov 13 02:46:02 PM EST 2026/baseline/summary.md

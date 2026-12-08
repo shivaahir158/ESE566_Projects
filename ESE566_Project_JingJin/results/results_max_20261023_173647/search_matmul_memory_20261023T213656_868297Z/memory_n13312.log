@@ -1,0 +1,8 @@
+operation=matmul N=13312 buffer_bytes=4253024256 precision=float32
+stage=host_allocate buffer=0 bytes=708837376
+stage=host_allocate buffer=1 bytes=708837376
+stage=host_allocate buffer=2 bytes=708837376
+stage=device_allocate buffer=0 bytes=708837376
+stage=device_allocate buffer=1 bytes=708837376
+stage=device_allocate buffer=2 bytes=708837376
+probe_status=MEMORY_OK checksum=2661545240

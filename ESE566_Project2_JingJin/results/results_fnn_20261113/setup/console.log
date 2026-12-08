@@ -1,0 +1,24 @@
+stage=setup arch=sm_87 started=2026-11-13T14:47:01-05:00
++ ./fnn --mode selftest
+fnn mode=selftest precision_build=float32
+device name="Orin" cc=8.7 sms=8 mem_total_mib=7546 mem_free_mib=4357
+device name="Orin" cc=8.7 sms=8 mem_total_mib=7546 mem_free_mib=4357
+RESULT exp=selftest precision=float32 | passed=254 failed=0
++ ./fnn --mode gradcheck
+fnn mode=gradcheck precision_build=float32
+device name="Orin" cc=8.7 sms=8 mem_total_mib=7546 mem_free_mib=4362
+RESULT exp=gradcheck act=tanh precision=float32 params=107 | max_rel_err=2.080e-03 max_abs_err=1.170e-05 rel_tol=2e-02 abs_tol=1e-04 pass=1
+RESULT exp=gradcheck act=sigmoid precision=float32 params=107 | max_rel_err=6.961e-03 max_abs_err=8.787e-06 rel_tol=2e-02 abs_tol=1e-04 pass=1
+RESULT exp=gradcheck act=relu precision=float32 params=107 | max_rel_err=4.752e-03 max_abs_err=9.492e-06 rel_tol=2e-02 abs_tol=1e-04 pass=1
++ ./fnn_double --mode gradcheck
+fnn mode=gradcheck precision_build=float64
+device name="Orin" cc=8.7 sms=8 mem_total_mib=7546 mem_free_mib=4370
+RESULT exp=gradcheck act=tanh precision=float64 params=107 | max_rel_err=3.804e-06 max_abs_err=2.313e-10 rel_tol=1e-06 abs_tol=1e-08 pass=1
+RESULT exp=gradcheck act=sigmoid precision=float64 params=107 | max_rel_err=7.326e-06 max_abs_err=2.291e-10 rel_tol=1e-06 abs_tol=1e-08 pass=1
+RESULT exp=gradcheck act=relu precision=float64 params=107 | max_rel_err=1.718e-07 max_abs_err=2.112e-10 rel_tol=1e-06 abs_tol=1e-08 pass=1
++ ./fnn_cpu --mode gradcheck
+fnn mode=gradcheck precision_build=float32
+RESULT exp=gradcheck act=tanh precision=float32 params=107 | max_rel_err=1.365e-03 max_abs_err=1.064e-05 rel_tol=2e-02 abs_tol=1e-04 pass=1
+RESULT exp=gradcheck act=sigmoid precision=float32 params=107 | max_rel_err=3.451e-03 max_abs_err=4.245e-06 rel_tol=2e-02 abs_tol=1e-04 pass=1
+RESULT exp=gradcheck act=relu precision=float32 params=107 | max_rel_err=2.460e-03 max_abs_err=5.126e-06 rel_tol=2e-02 abs_tol=1e-04 pass=1
+stage=setup finished=2026-11-13T14:47:57-05:00  summary: /home/CAD04/ese566/fnn_project_v1/fnn_project/result-FNN_Fri Nov 13 02:46:02 PM EST 2026/setup/summary.md

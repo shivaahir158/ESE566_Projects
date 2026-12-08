@@ -1,0 +1,870 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[scaled=0.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\x}{$\times$}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\tabcolsep}{5pt}
+
+\title{CUDA Matrix Operations on the Jetson Orin Nano Super}
+\author{Jing Jin \\ ESE 566}
+\date{23 October 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Six matrix operations (transpose, trace, addition, multiplication, inverse, and eigenvalues) were
+implemented in CUDA C and studied on a Jetson Orin Nano Super. The study covers increasing and
+maximum matrix sizes, launch configuration, register and shared-memory partitioning, warp
+divergence, synchronization, CPU--GPU parallelism, Special Function Units, latency hiding,
+shared-memory reuse, loop unrolling, and the tradeoff between execution time and precision.
+The most effective FP32 optimization was register tiling, which raised multiplication throughput
+from 236 to 766~GFLOP/s at $N=4096$. Tensor Cores with FP16 inputs and FP32 accumulation reached
+1929~GFLOP/s with an error equal to that of rounding the inputs to FP16. On this integrated
+CPU--GPU system, avoiding host--device copies was more effective than overlapping them.
+Multiplication completed at sizes up to $N=14\,366$, and the other memory-bound operations reached
+$N \approx 14\,000$--$23\,000$ before allocation failed, while the iterative solvers were limited by
+run time.
+\end{abstract}
+
+% =====================================================================
+\section{Objective and platform}
+
+This project evaluates six CUDA matrix operations: addition, transpose, multiplication, trace,
+inversion, and eigenvalue computation. The experiments investigate increasing problem size, the
+maximum usable size, threads per block, blocks per grid, register usage, shared-memory tiling,
+warp divergence, and synchronization, followed by the additional techniques requested:
+CPU--GPU parallelism, Special Function Units (SFUs), latency hiding, shared-memory reuse, loop
+unrolling, and precision.
+
+The assignment names the Jetson Nano. The experiments used the Jetson Orin Nano Super, whose
+Ampere GPU (compute capability 8.7) differs from the original Maxwell-based Nano (\code{sm_53})
+in register file, shared memory per SM, Tensor Cores, and memory size.
+
+\begin{table}[H]
+\centering\small
+\caption{Recorded configuration.}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Component & Recorded configuration \\
+\midrule
+Platform & NVIDIA Jetson Orin Nano Super developer kit \\
+GPU & Ampere, 8 SMs, 1024 CUDA cores, 32 Tensor Cores, \code{sm_87} \\
+GPU limits (reported) & 48 warps/SM, 164 KiB shared memory per SM, 128-bit memory bus \\
+CPU & Six ARM Cortex-A78AE cores, maximum 1.728 GHz (observed in tegrastats) \\
+System memory & Approximately 7.4 GiB visible to Linux, shared by CPU and GPU \\
+Swap & Approximately 3.7 GiB \\
+Power mode & MAXN\_SUPER, mode 2 (confirmed with \code{nvpmodel -q}) \\
+CUDA compiler & CUDA 12.6, V12.6.68 \\
+Default arithmetic & Single precision \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+CPU and GPU allocations compete for the same physical memory, so available capacity depends on
+both the program's allocations and other system activity. The device reports that the GPU is
+integrated (\code{integrated=1}), that it has two copy engines (\code{asyncEngineCount=2}), and
+that the CPU may not access managed memory while a kernel runs (\code{concurrentManagedAccess=0}).
+
+MAXN\_SUPER has a published GPU maximum of 1.02~GHz and memory bandwidth of 102~GB/s. The
+measured SFU throughput (Section~\ref{sec:sfu}) implies a GPU clock of at least about 0.99~GHz
+during the experiments, consistent with that mode.
+With 1024 FP32 cores at about 1.02~GHz, peak FP32 throughput is approximately
+$2 \times 1024 \times 1.02\times10^{9} \approx 2.1$~TFLOP/s.
+
+% =====================================================================
+\section{Implementation and measurement}
+
+Addition uses a grid-stride loop. Transpose uses padded shared-memory tiles and is compared with a
+direct global-memory implementation. Tiled multiplication assigns one output element to each
+thread: threads cooperatively load A and B tiles, each thread keeps its accumulated sum across
+successive inner-dimension tiles and writes C once. A naive kernel provides a comparison without
+explicit shared-memory tiling.
+
+Trace reduces diagonal entries using interleaved, contiguous-halving, or warp-shuffle reductions.
+Inversion uses Gauss--Jordan elimination with partial pivoting. Eigenvalues are computed with
+cyclic Jacobi rotations. Both iterative solvers launch repeated kernels with host coordination
+between steps.
+
+\paragraph{Scope of the eigenvalue solver.} The solver accepts real symmetric matrices only. This
+is a deliberate choice: Jacobi rotations rely on symmetry, symmetric matrices have real
+eigenvalues, and the pairs of rotations in each round are independent, which suits parallel
+execution. A general nonsymmetric solver (for example, QR iteration with complex eigenvalues) is
+outside this implementation's scope.
+
+\paragraph{Timing.} Unless stated otherwise, times in Sections~\ref{sec:size}--\ref{sec:warp}
+are medians of three measured runs after one warm-up, in milliseconds, using \code{solve_wall_ms}.
+This CPU timer includes the solve and its internal host coordination but excludes allocation,
+input generation, initial host-to-device transfer, and final output transfer. Reduction tests use
+seven measured runs. The additional programs in Sections~\ref{sec:cpugpu}--\ref{sec:prec} use
+3--5 measured runs. \code{sfu}, \code{latency}, \code{matmul_ilp}, and \code{matmul_half} time the
+kernel with CUDA events; \code{overlap} and \code{hybrid} use CPU wall-clock time over the whole
+pipeline; the precision study uses \code{solve_wall_ms}. Comparisons are made only within one
+program. The baseline of \code{matmul_ilp} is the \emph{unrolled} tiled kernel, so its 582~ms at
+$N=4096$ corresponds to the 652~ms of Section~\ref{sec:unroll}, not the 955--1001~ms of the rolled kernel in
+Sections~\ref{sec:size}--\ref{sec:tile}; the remaining difference comes from a different program,
+timer, and session. Speedup is the matched baseline time divided by the comparison time.
+
+% =====================================================================
+\section{Correctness}
+
+\begin{itemize}
+\item The setup tests report 22 passing checks, covering small cases, non-aligned dimensions,
+  pivoting, and rejection of unsupported inputs. The three reductions pass a further 12 checks.
+  References are computed on the CPU in float64, including inverse residuals and symmetric
+  eigenvalues; transpose is checked exactly and other operations use floating-point tolerances.
+\item The additional programs check their outputs. Addition in \code{overlap} (every run) and
+  \code{latency} (first measured run of each configuration) is compared element by element with
+  $A+B$, with 0 mismatches. Multiplication variants are compared with double-precision dot
+  products at 512 (\code{hybrid}) or 1024 (\code{matmul_ilp}, \code{matmul_half}) sampled
+  entries; the latter two always include the last entry $C_{N-1,N-1}$. The precision study
+  compares complete outputs with a NumPy float64 reference.
+\item All 468 rows of the original benchmark completed with status \code{OK}. Every program also
+  checks that its output contains no NaN or infinity before reporting success, including the
+  capacity runs of Section~\ref{sec:max}; numerical accuracy is established by the reference
+  comparisons above.
+\end{itemize}
+
+% =====================================================================
+\section{Increasing matrix size}\label{sec:size}
+
+$N$ denotes the dimension of an $N\times N$ matrix. Baseline multiplication and transpose use
+$16\times16$ tiles; one-dimensional kernels use 256 threads and automatic grid sizing.
+
+\begin{table}[H]
+\centering\small
+\caption{Scaling at a fixed configuration (median \code{solve_wall_ms}, ms).}
+\begin{tabular}{@{}rrrrr@{\hspace{2.5em}}rrr@{}}
+\toprule
+$N$ & add & transpose & matmul & trace & $N$ & inverse & eigen \\
+\midrule
+128  &        &        & 0.130    &       & 16  & 1.458  & 1.708 \\
+256  & 0.045  & 0.048  & 1.617    & 0.043 & 32  & 2.684  & 3.702 \\
+512  & 0.134  & 0.092  & 5.754    & 0.049 & 64  & 4.596  & 9.727 \\
+1024 & 0.428  & 0.406  & 18.117   & 0.064 & 128 & 12.130 & 16.862 \\
+2048 & 1.632  & 1.846  & 120.646  & 0.058 & 256 & 31.347 & 34.107 \\
+4096 & 8.488  & 5.749  & 1000.957 & 0.064 &     &        &        \\
+8192 & 28.386 & 42.737 & 8014.757 & 0.119 &     &        &        \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Multiplication increases from 1000.957~ms at $N=4096$ to 8014.757~ms at $N=8192$, approximately
+8.01\x, consistent with cubic arithmetic growth. Its rate at $N=4096$ is
+$2N^3/t \approx 137$~GFLOP/s. Addition at $N=4096$ moves $3N^2\times4$~bytes in 8.488~ms,
+about 23.7~GB/s. Addition and transpose process $N^2$ entries, whereas trace reads only $N$
+diagonal entries and remains dominated by launch overhead (about 0.06~ms) across all sizes.
+Small cases are sensitive to launch overhead and timing variability.
+
+For comparison, six OpenMP CPU threads compute the same multiplication at about 12.5~GFLOP/s
+(Section~\ref{sec:hybrid}). The GPU baseline is therefore about 19\x\ faster than the CPU, and the
+register-tiled kernel of Section~\ref{sec:matilp} about 61\x\ faster.
+
+\subsection{Maximum matrix size}\label{sec:max}
+
+The maximum size was measured separately for each operation with \code{find_max.py}. For the four
+memory-limited operations, a \emph{memory probe} allocates and touches the program's host and
+device buffers and grows $N$ until allocation fails, then bisects to a 256 bracket; one complete
+solve is then run at the largest passing size. The two iterative solvers fit in memory at far
+larger sizes than they can solve in reasonable time, so they were searched with complete solves
+under a 300~s per-size budget. The search started with 3.8~GiB of memory available and 1.0~GiB of
+swap already in use.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Maximum sizes. Footprint is the dominant float32 host+device buffers at the largest
+passing $N$. Solve time is \code{solve_wall_ms} of one cold run. For the time-limited solvers the
+limit column is the size at which the 300~s budget is reached, from the cubic fit in
+Figure~\ref{fig:solvers}.}
+\label{tab:max}
+\begin{tabular}{@{}lcrrrl@{}}
+\toprule
+Operation & Model & Largest passing $N$ & First failing $N$ & Footprint & Complete solve at largest $N$ \\
+\midrule
+matmul    & $24N^2$ & 13\,568 & 13\,824 (out of memory) & 4.11 GiB & completed, 135.2 s \\
+add       & $24N^2$ & 14\,336 & 14\,592 (out of memory) & 4.59 GiB & completed, 60.9 ms \\
+transpose & $16N^2$ & 17\,664 & 17\,920 (out of memory) & 4.65 GiB & completed, 971.5 ms \\
+trace     & $8N^2$  & 23\,296 & 23\,552 (out of memory) & 4.04 GiB & failed: CUDA out of memory \\
+\midrule
+inverse   & $16N^2$ & 8\,064  & $\approx$10\,000 (300 s, est.) & 0.97 GiB & completed, 156.0 s \\
+eigen     & $16N^2$ & 4\,096  & $\approx$6\,400 (300 s, est.)  & 0.25 GiB & completed, 80.0 s \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Memory-limited operations.} All four memory-limited operations fail at a dominant
+footprint of 4.0--4.7~GiB, which is the memory the 7.4~GiB system leaves after the operating
+system and other processes. The largest $N$ therefore scales as $1/\sqrt{\text{bytes per entry}}$:
+trace (8 bytes per entry across host and device) reaches 23\,296, transpose (16 bytes) 17\,664,
+and addition and multiplication (24 bytes) about 14\,000. The boundary moves slightly with the
+memory free at run time: an earlier session completed multiplication at $N=14\,366$ (4.61~GiB;
+Table~\ref{tab:mmcap}), while the search session above failed allocation at 13\,824. For trace, the memory
+probe passed at 23\,296 but the complete program then failed device allocation at the same size,
+so its complete-solve limit lies between 8192 (the largest benchmarked size) and 23\,296.
+
+\begin{table}[tbp]
+\centering\small
+\caption{Multiplication near the memory limit (one cold run per size; whole-process time also
+includes input generation and one warm-up solve).}
+\label{tab:mmcap}
+\begin{tabular}{@{}rrrrrl@{}}
+\toprule
+$N$ & Footprint & Solve time (s) & GFLOP/s & Whole process (s) & Session \\
+\midrule
+10\,240 & 2.34 GiB & 18.44  & 116.5 & 43.7  & earlier capacity runs \\
+11\,264 & 2.84 GiB & 24.82  & 115.1 & 58.2  & earlier capacity runs \\
+12\,288 & 3.38 GiB & 147.16 & 25.2  & 306.0 & earlier capacity runs \\
+13\,568 & 4.11 GiB & 135.19 & 37.0  & 150.7 & maximum-size search \\
+14\,366 & 4.61 GiB & 370.97 & 16.0  & 771.9 & earlier capacity runs \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Swap and slowdown.} Near the boundary, completing is not the same as running
+efficiently (Table~\ref{tab:mmcap}). Up to $N=11\,264$, multiplication keeps about 115~GFLOP/s
+(the rate of this cold, rolled-loop build). From 11\,264 to 12\,288, arithmetic grows 1.30\x\ but
+solve time grows 5.93\x, and at 14\,366 the rate falls to 16~GFLOP/s as the system swaps. In the
+search session, the run at 13\,568 swapped out about 1.9~GiB. Transpose at 17\,664 took 971.5~ms, about 4.9\x\ longer than $N^2$ scaling from
+$N=8192$ predicts, again with swapping (0.18~GiB swapped out). Addition showed no such slowdown.
+Swap monitoring is system-wide, so it supports memory pressure as a cause but does not prove it is
+the only one.
+
+\paragraph{Time-limited operations.} Inversion and eigenvalue computation grow as $N^3$
+(Figure~\ref{fig:solvers}): from $N=3072$ to 4096, eigen time grows 2.35\x\ against a predicted
+2.37\x. Inversion completed at $N=8064$ in 156.0~s (about 6.7~GFLOP/s, counting $2N^3$ operations)
+and eigenvalues at $N=4096$ in 80.0~s. Following the cubic trend, the 300~s budget is reached near
+$N\approx10\,000$ for inversion and $N\approx6\,400$ for eigenvalues.
+Both limits come from run time, not memory: the inverse at 8064 needs under 1~GiB.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{loglogaxis}[
+  width=0.72\textwidth, height=6.2cm,
+  xlabel={Matrix size $N$}, ylabel={Solve time (s)},
+  log basis x=2, xtick={256,512,1024,2048,4096,8192},
+  xticklabels={256,512,1024,2048,4096,8192},
+  legend pos=south east, legend cell align=left, grid=major, grid style={gray!25},
+  tick label style={font=\small}, label style={font=\small}, legend style={font=\small}]
+\addplot+[mark=*, thick] coordinates {
+ (256,0.0367) (384,0.0719) (512,0.1397) (640,0.2524) (896,0.4038) (1152,0.6768)
+ (1536,1.364) (1920,2.512) (2432,4.869) (3072,9.403) (3840,17.77) (4096,22.34)
+ (5120,40.11) (6400,79.01) (8064,156.0)};
+\addlegendentry{inverse (Gauss--Jordan)}
+\addplot+[mark=square*, thick] coordinates {
+ (256,0.0651) (384,0.1125) (512,0.2094) (640,0.3655) (896,0.8919) (1152,1.849)
+ (1536,4.316) (1920,8.367) (2432,16.91) (3072,34.11) (3840,66.86) (4096,80.02)};
+\addlegendentry{eigen (Jacobi)}
+\addplot[dashed, gray, domain=1024:8192, samples=2] {22.34*(x/4096)^3};
+\addlegendentry{$\propto N^3$}
+\addplot[red, densely dotted, thick, domain=256:8192, samples=2] {300};
+\addlegendentry{300 s budget}
+\end{loglogaxis}
+\end{tikzpicture}
+\caption{Iterative solver time against size, from the capacity search (one cold run per size).}
+\label{fig:solvers}
+\end{figure}
+
+% =====================================================================
+\section{Shared memory and tile size}\label{sec:tile}
+
+\begin{table}[H]
+\centering\small
+\caption{Tile size (ms).}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Operation & $N$ & Tile $8\times8$ & Tile $16\times16$ & Tile $32\times32$ \\
+\midrule
+Multiplication & 1024 & 33.093   & \textbf{21.056}  & 23.050 \\
+Multiplication & 4096 & 1691.802 & \textbf{955.046} & 1170.941 \\
+Transpose      & 1024 & 0.503    & \textbf{0.370}   & 0.561 \\
+Transpose      & 4096 & 11.708   & \textbf{5.733}   & 8.828 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The $16\times16$ tile has the lowest median time in these tests. Multiplication's two float tiles
+require $8T^2$ bytes of shared memory per block (512~B, 2~KiB, and 8~KiB), and the corresponding
+blocks contain 64, 256, and 1024 threads. Larger tiles improve reuse and reduce tile-loop
+iterations but increase per-block resource requirements; tile size changes several factors at
+once.
+
+\begin{table}[H]
+\centering\small
+\caption{Naive global-memory kernels against shared-memory tiled kernels (ms).}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Operation & $N$ & Naive & Tiled & Naive / tiled \\
+\midrule
+Multiplication & 512  & 7.203   & 7.061   & 1.02\x \\
+Multiplication & 1024 & 20.362  & 21.802  & 0.93\x \\
+Multiplication & 2048 & 120.514 & 121.914 & 0.99\x \\
+Transpose      & 512  & 0.154   & 0.101   & 1.53\x \\
+Transpose      & 1024 & 0.646   & 0.399   & 1.62\x \\
+Transpose      & 2048 & 4.612   & 1.845   & 2.50\x \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A $16\times16$ shared tile alone gives no clear multiplication benefit over the naive kernel, which
+may benefit from the caches. Reuse becomes decisive only when each thread also reuses values from
+registers (Section~\ref{sec:matilp}), where each global value is used 64 times instead of 16.
+Transpose benefits because the shared tile allows coalesced accesses in both the load and store
+phases, and the benefit grows with size (1.53\x\ to 2.50\x).
+
+% =====================================================================
+\section{Threads per block and blocks per grid}
+
+\begin{table}[H]
+\centering\small
+\caption{Threads per block, automatic grid (ms).}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Operation & $N$ & 64 & 128 & 256 & 512 \\
+\midrule
+add     & 4096 & 6.661  & 8.467  & 6.677  & 8.505 \\
+trace   & 4096 & 0.062  & 0.062  & 0.064  & 0.066 \\
+inverse & 256  & 47.209 & 41.609 & 68.635 & 41.642 \\
+eigen   & 256  & 34.494 & 43.290 & 33.482 & 31.644 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{Blocks per grid, 256 threads per block (ms).}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Operation & $N$ & 16 & 32 & 64 & 128 & Auto \\
+\midrule
+add     & 4096 & 8.709  & 8.220  & 12.020 & 13.237 & 7.109 \\
+trace   & 4096 & 0.064  & 0.064  & 0.068  & 0.074  & 0.065 \\
+inverse & 256  & 47.327 & 71.825 & 43.949 & 44.915 & 43.765 \\
+eigen   & 256  & 40.839 & 31.592 & 29.401 & 28.047 & 30.762 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+No launch configuration is consistently best. Addition has similar medians with 64 and 256 threads,
+and trace barely changes. For the iterative solvers, variation between runs is larger than the
+configuration effects (inverse at $N=256$ with 256 threads differs between stages), because their
+time is dominated by host coordination and repeated small launches. Too few blocks can leave SMs
+idle, while more blocks do not help coordination-bound workloads. How occupancy actually affects
+performance is measured directly in Section~\ref{sec:latency}.
+
+% =====================================================================
+\section{Unrolling and register allocation}\label{sec:unroll}
+
+\begin{table}[H]
+\centering\small
+\caption{Loop unrolling of the $16\times16$ tiled multiplication (ms).}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$N$ & Rolled loop & Unrolled loop & Speedup \\
+\midrule
+1024 & 21.041  & 14.125  & 1.49\x \\
+4096 & 975.250 & 652.103 & 1.50\x \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Unrolling the fixed-length inner loop removes loop-control instructions and lets the compiler
+schedule the shared-memory loads and FMAs together, giving a consistent 1.50\x. At $N=4096$ the
+unrolled kernel reaches about 211~GFLOP/s, roughly 10\% of FP32 peak.
+
+\begin{table}[H]
+\centering\small
+\caption{Register limit for the unrolled tiled kernel ($N=4096$, 2 KiB shared memory per block).}
+\begin{tabular}{@{}lrlr@{}}
+\toprule
+Requested limit & Actual registers/thread & Spills & Time (ms) \\
+\midrule
+Default & 37 & None & 655.285 \\
+32      & 31 & None & 642.395 \\
+64      & 40 & None & 655.231 \\
+96      & 40 & None & 633.964 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A requested limit is an upper bound, not an allocation: a limit of 96 still yields 40 registers.
+No spills occur, and the differences (634--655~ms) are small compared with unrolling. Register
+limits matter when they change residency or force spills, which they do not for this kernel. The
+register-file tradeoff appears clearly in Section~\ref{sec:matilp}, where 64 registers per thread
+reduce occupancy but still give a 3.25\x\ speedup.
+
+% =====================================================================
+\section{Warp divergence and synchronization}\label{sec:warp}
+
+\begin{table}[H]
+\centering\small
+\caption{Trace reductions (ms; seven runs; 256 threads, 32 blocks).}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$N$ & Interleaved & Contiguous halving & Warp shuffle \\
+\midrule
+1024 & 0.066914 & 0.056514 & 0.053729 \\
+4096 & 0.070754 & 0.062337 & 0.058530 \\
+8192 & 0.127907 & 0.118276 & 0.115459 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Interleaved reduction keeps scattered lanes active, so warps diverge at every stage; contiguous
+halving concentrates active threads in whole warps. The warp version reduces within warps with
+shuffles, stores one partial sum per warp, and combines them after a single block-wide barrier,
+compared with nine barriers (an initial one plus eight stages) for the shared-memory tree with 256
+threads. At $N=4096$ it is 1.07\x\ faster than contiguous halving and 1.21\x\ faster than
+interleaved. Instruction counts and floating-point summation order also change, so the gain
+cannot be attributed only to divergence or synchronization, and at $N=8192$ the differences are
+small relative to run variation.
+
+\begin{table}[H]
+\centering\small
+\caption{Boundary handling (ms).}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Operation & $N=4095$ & $N=4096$ & $N=4097$ \\
+\midrule
+Multiplication & 964.337 & 978.114 & 990.289 \\
+Transpose      & 7.964   & 7.534   & 8.571 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Non-aligned sizes need bounds checks and partially filled tiles. Going from 4096 to 4097 also adds
+a row and column of tile blocks, so this comparison combines extra work with boundary divergence.
+Multiplication shows a modest increase, while the transpose results are noisy.
+Section~\ref{sec:latency} adds a second example of reducing synchronization: double buffering
+halves the barriers per tile step.
+
+% =====================================================================
+\section{CPU--GPU parallelism}\label{sec:cpugpu}
+
+\subsection{Transfers, streams, and shared memory}
+
+This experiment times the whole pipeline (input copies, the addition kernel, and the output copy)
+for six memory strategies running the same kernel on the same input.
+
+\begin{table}[H]
+\centering\small
+\caption{End-to-end matrix addition with different transfer strategies (median of 5 runs).}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Mode & $N=4096$ (ms) & $N=8192$ (ms) & GB/s (8192) & Speedup (8192) \\
+\midrule
+pageable \code{malloc} + \code{cudaMemcpy}   & 43.45 & 169.78 & 4.7  & 1.00\x \\
+pinned \code{cudaMallocHost}, one stream    & 38.42 & 83.39  & 9.7  & 2.04\x \\
+pinned, 16 panels, 2 streams                 & 17.07 & 65.48  & 12.3 & 2.59\x \\
+pinned, 16 panels, 4 streams                 & 18.09 & 62.27  & 12.9 & 2.73\x \\
+pinned, 16 panels, 8 streams                 & 16.44 & 53.56  & 15.0 & 3.17\x \\
+zero-copy (mapped pinned memory)             & 7.40  & 26.43  & 30.5 & 6.42\x \\
+managed (\code{cudaMallocManaged})           & 9.30  & 46.66  & 17.3 & 3.64\x \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Pinned memory alone doubles throughput at $N=8192$, because pageable copies must pass through a
+staging buffer. Splitting the matrix into row panels on several streams lets the two copy engines
+and the kernel work on different panels at once, a further 1.6\x\ with 8 streams. With 64 smaller
+panels at $N=4096$, 8 streams were slower than 2--4 streams (26.0 against 19.5~ms), so per-panel
+overhead limits how finely the work can be split.
+
+The largest gain comes from not copying at all. On the Orin, CPU and GPU share one DRAM, so a
+``transfer'' is a DRAM-to-DRAM copy that competes with the kernel for the same bandwidth.
+Zero-copy removes two of the three passes over the data and is 6.4\x\ faster than pageable copies.
+It reaches 30.5~GB/s, about half of the 62~GB/s that the same addition reaches in device memory
+(Section~\ref{sec:latency}): the GPU reads mapped host memory more slowly, but less slowly than the
+copies cost. This ranking is specific to the integrated memory system; on a discrete GPU,
+zero-copy traffic would cross PCIe. Managed memory was fast at $N=4096$ but varied from 30 to
+64~ms at $N=8192$.
+
+\subsection{Host work during GPU execution}
+
+Kernel launches and \code{cudaMemcpyAsync} return immediately. The program queues the 4-stream
+pipeline, then computes a double-precision trace on the CPU 200 times before synchronizing, and
+compares this with doing the same CPU work after the GPU finishes. At $N=8192$ the total fell from
+70.56 to 52.81~ms; at $N=4096$, from 23.92 to 19.74~ms. With overlap, the total is close to the
+GPU pipeline alone (53.6--62.3~ms at $N=8192$), so the 15~ms of CPU work is almost entirely hidden
+behind GPU execution.
+
+\subsection{CPU and GPU sharing one multiplication}\label{sec:hybrid}
+
+The GPU computes the first rows of $C$ with the unrolled $16\times16$ kernel (including copying
+its rows back), while six OpenMP CPU threads compute the remaining rows at the same time. Sampled
+errors are 1.3--3.5\,$\times10^{-5}$ in all configurations.
+
+\begin{table}[H]
+\centering\small
+\caption{Hybrid multiplication, $N=4096$ (ms, median of 3).}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+CPU share of rows & Concurrent & Serial (GPU then CPU) & GPU part alone & CPU part alone \\
+\midrule
+0     & 590.6          & 590.7  & 590.4 & --     \\
+1/64  & \textbf{576.7} & 743.8  & 575.5 & 169.7  \\
+2/64  & 591.8          & 916.5  & 565.5 & 351.0  \\
+4/64  & 662.0          & 1176.5 & 546.7 & 630.0  \\
+8/64  & 1387.3         & 2113.1 & 597.6 & 1492.5 \\
+16/64 & 2680.3         & 3215.3 & 513.1 & 2671.4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The GPU sustains about 233~GFLOP/s and the CPU about 12.5~GFLOP/s, so the balanced CPU share is
+$f^* = 12.5/(12.5+233) \approx 5\%$. The best measured share, 1/64, saves only 2.4\%. At 2/64,
+the CPU part (351~ms) finishes well before the GPU part alone (565.5~ms), yet the concurrent total
+(591.8~ms) is no better than the GPU alone. This is consistent with the CPU threads and GPU
+competing for the shared DRAM and slowing the GPU part, although it was not measured with
+counters. Beyond 4/64 the CPU becomes the critical path. The CPU is too slow relative to the GPU
+to help much with a dense multiplication; it is more useful for independent work, as above.
+
+% =====================================================================
+\section{Special Function Units}\label{sec:sfu}
+
+Each SM has Special Function Units that execute \code{MUFU} instructions: approximate sine, cosine,
+base-2 exponential and logarithm, reciprocal, and reciprocal square root. The standard math
+functions are accurate software sequences, while the intrinsics map almost directly to one
+\code{MUFU} instruction. The compiled SASS shows which kernels use the SFUs.
+
+\begin{table}[H]
+\centering\small
+\caption{Instructions in the SASS (\code{cuobjdump -sass}); throughput kernels contain 32 calls.}
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+Kernel & Instructions found \\
+\midrule
+\code{sinf} (precise)              & no MUFU; 32 FP64 arithmetic instructions \\
+\code{__sinf} (intrinsic)          & \code{MUFU.SIN} \x\ 32 \\
+\code{expf} (precise)              & \code{MUFU.EX2} \x\ 32 plus scaling and correction \\
+\code{__expf} (intrinsic)          & \code{MUFU.EX2} \x\ 32 \\
+\code{logf} (precise)              & no MUFU (polynomial) \\
+\code{__logf} (intrinsic)          & \code{MUFU.LG2} \x\ 32 \\
+\code{1.0f/sqrtf(x)} (precise)     & \code{MUFU.RSQ} \x\ 33, \code{MUFU.RCP} \x\ 36 \\
+\code{rsqrtf} (intrinsic)          & \code{MUFU.RSQ} \x\ 32 \\
+eigen \code{rotation_cuda} & RCP \x\ 15, RSQ \x\ 8 \\
+same, \code{--use_fast_math} & RCP \x\ 7, RSQ \x\ 3, SQRT \x\ 3 \\
+eigen \code{rotate_rows_cuda} and \code{rotate_columns_cuda} & \code{MUFU.RCP} \x\ 3, from integer $i/N$ and $i \bmod N$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The last row is notable: integer division by a runtime value is compiled to a reciprocal-based
+sequence, so the SFU is used even in kernels with no math function, including several inverse
+kernels.
+
+\subsection{Throughput and accuracy}
+
+Each thread runs four independent chains $y \leftarrow f(y)+c$, so the rate reflects the function
+rather than memory. Accuracy is the maximum error over $2^{20}$ inputs against a double-precision
+CPU result.
+
+\begin{table}[H]
+\centering\small
+\caption{Function throughput (Gop/s) and maximum error. Relative error where marked (rel.),
+otherwise absolute.}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Function, range & Precise & Intrinsic & Speedup & FP64 & Precise err. & Intrinsic err. \\
+\midrule
+sin, $[-\pi,\pi]$            & 25.5 & 127.2 & 4.99\x & 0.78 & 7.8e-8 & 3.4e-7 \\
+sin, $[-1000,1000]$          &      &       &        &      & 8.4e-8 & \textbf{1.4e-4} \\
+cos, $[-\pi,\pi]$            & 34.5 & 127.1 & 3.69\x & 0.78 & 6.8e-8 & 3.9e-7 \\
+cos, $[-1000,1000]$          &      &       &        &      & 8.4e-8 & \textbf{1.4e-4} \\
+exp, $[-10,10]$ (rel.)       & 97.2 & 125.0 & 1.29\x & 0.85 & 1.4e-7 & 5.0e-7 \\
+log, $[10^{-3},10^{3}]$      & 34.2 & 76.3  & 2.23\x & 0.45 & 2.8e-7 & 9.0e-7 \\
+$1/\sqrt{x}$ (rel.)          & 40.3 & 126.6 & 3.14\x & 2.30 & 8.9e-8 & 1.2e-7 \\
+$1/x$ (rel.)                 & 77.9 & 124.5 & 1.60\x & 2.40 & 6.0e-8 & 9.6e-8 \\
+$\sqrt{x}$ (rel.)            & 81.3 & 124.2 & 1.53\x & 1.58 & 6.0e-8 & 1.5e-7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All intrinsics converge to about 125~Gop/s. With 16 SFU lanes per SM, the limit is
+$8 \times 16 \times f_\text{GPU} \approx 128$~Gop/s at 1~GHz, so these kernels run at the SFU's
+throughput limit. The precise functions are 1.3--5\x\ slower because they add range reduction and
+correction steps in ordinary FP32 (and, for \code{sinf}, FP64) arithmetic. \code{expf} already
+uses \code{MUFU.EX2}, so its intrinsic saves only 1.29\x.
+
+The intrinsics cost accuracy. On $[-\pi,\pi]$, \code{__sinf} keeps the absolute error near
+$3\times10^{-7}$. On $[-1000,1000]$ its crude hardware argument reduction raises the error about
+400\x\ to $1.4\times10^{-4}$, while \code{sinf} stays at $8\times10^{-8}$. FP64 functions run at
+0.45--2.4~Gop/s, 17--160\x\ slower than FP32, because the Orin GPU has few FP64 units and only
+seed instructions (\code{MUFU.RCP64H}, \code{MUFU.RSQ64H}) for double precision.
+
+\subsection{Effect inside matrix operations}
+
+\begin{table}[H]
+\centering\small
+\caption{Row softmax of a $4096\times4096$ matrix (256 rows checked against double).}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Variant & Median (ms) & Minimum (ms) & Max rel. error \\
+\midrule
+\code{expf} and division (precise)      & 6.07  & 4.39  & 5.1e-7 \\
+\code{__expf} and \code{__fdividef} (SFU) & 2.87  & 2.87  & 8.1e-7 \\
+FP64 \code{exp}                         & 25.07 & 25.07 & 5.0e-15 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Row softmax was added as an exponential-heavy matrix operation. The SFU version is 1.5--2.1\x\
+faster with almost unchanged accuracy, so the exponential was a significant part of its cost.
+This is the motivation behind hardware-friendly softmax approximations for ML inference such as
+Softermax.
+
+For eigenvalues, fast math changes only \code{rotation_cuda}, which does $O(N)$ work per round,
+against $O(N^2)$ in the rotation kernels. \code{eigen_fast} and \code{eigen} times are within run
+variation (24.9 against 25.2~ms at $N=128$), while the fast version's errors are about 2\x\ larger.
+Here the SFU trades accuracy without a measurable speed benefit, because special functions are not
+on the critical path.
+
+% =====================================================================
+\section{Latency hiding}\label{sec:latency}
+
+A global load takes hundreds of cycles. The SM hides that latency by switching to another resident
+warp (thread-level parallelism, which needs occupancy) or by keeping several independent loads in
+flight per thread (instruction-level parallelism, ILP).
+
+\subsection{Occupancy against ILP on a streaming kernel}
+
+The same addition kernel runs on device memory at $N=8192$ (805~MB moved per call). Resident blocks
+per SM are limited by requesting shared memory the kernel never uses, with the L1/shared split
+fixed; the occupancy API reports warps per SM. ILP is the number of independent element pairs each
+thread loads before using any of them.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.72\textwidth, height=6.2cm,
+  xlabel={Resident warps per SM (of 48)}, ylabel={Bandwidth (GB/s)},
+  xtick={8,16,24,32,40,48}, ymin=0, ymax=70,
+  legend pos=south east, legend cell align=left, grid=major, grid style={gray!25},
+  tick label style={font=\small}, label style={font=\small}, legend style={font=\small}]
+\addplot+[mark=*, thick] coordinates {(8,17.1) (16,26.7) (24,38.0) (32,48.2) (40,53.8) (48,53.2)};
+\addlegendentry{ILP = 1}
+\addplot+[mark=square*, thick] coordinates {(8,25.7) (16,44.7) (24,55.2) (32,58.7) (40,59.7) (48,60.2)};
+\addlegendentry{ILP = 2}
+\addplot+[mark=triangle*, thick] coordinates {(8,40.8) (16,55.9) (24,61.0) (32,62.2) (40,61.0) (48,61.9)};
+\addlegendentry{ILP = 4}
+\addplot+[mark=diamond*, thick] coordinates {(8,49.5) (16,59.7) (24,59.3) (32,59.9) (40,60.2) (48,61.8)};
+\addlegendentry{ILP = 8}
+\end{axis}
+\end{tikzpicture}
+\caption{Addition bandwidth at $N=8192$ against resident warps and independent loads per thread
+(median of 5 runs; all outputs exact).}
+\label{fig:latency}
+\end{figure}
+
+With one load per thread, bandwidth rises from 17 to 54~GB/s as resident warps increase from 8 to
+40: latency hiding by thread-level parallelism. More independent loads per thread give the same
+effect with far fewer warps: with ILP~=~4, 16 warps per SM reach 56~GB/s, more than ILP~=~1 at full
+occupancy. All curves level off at about 60--62~GB/s, roughly 60\% of the published 102~GB/s,
+which is the practical limit for this kernel. This agrees with Little's law
+(bandwidth = bytes in flight / latency): warps and ILP are two ways of increasing the bytes in
+flight, and once enough are in flight more occupancy does not help. The $N=4096$ sweep follows the
+same trend but was less regular at ILP~=~1.
+
+\subsection{Register tiling and double buffering in multiplication}\label{sec:matilp}
+
+\begin{table}[H]
+\centering\small
+\caption{Multiplication kernels (CUDA-event time, median of 3).}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Kernel & Regs & Blocks/SM & $N=2048$ & $N=4096$ & $N=8192$ & GFLOP/s \\
+ & & (occupancy) & (ms) & (ms) & (ms) & ($N=4096$) \\
+\midrule
+tiled16 (baseline, unrolled)              & 37 & 6 (1.00) & 72.78 & 582.14          & 5207.5          & 236 \\
+reg4x4 ($64\times64$ tile, $4\times4$/thread) & 64 & 4 (0.67) & 24.46 & \textbf{179.32} & \textbf{1461.2} & \textbf{766} \\
+reg4x4\_db (+ double buffering)           & 79 & 3 (0.50) & 25.45 & 190.28          & 1547.5          & 722 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All three kernels give identical sampled errors at each $N$ ($4.03\times10^{-5}$ at $N=4096$),
+because they sum the $k$ terms in the same order; the ragged size 4095 behaves like 4096.
+
+Register tiling is the largest optimization in this project: 3.25\x\ over the unrolled baseline at
+$N=4096$ and 3.56\x\ at $N=8192$, reaching 766~GFLOP/s, about 37\% of FP32 peak. Each thread keeps
+16 independent accumulators (more ILP) and performs 16 FMAs per 8 shared-memory loads, against
+1 FMA per 2 loads in the baseline. Each value fetched from global memory is reused 64 times instead
+of 16, which cuts global traffic (requirement~(d)). This is achieved with lower occupancy (0.67
+against 1.00): ILP and reuse more than compensate for fewer resident warps, which is the
+register-file partitioning tradeoff with a clear winner.
+
+Double buffering issues the global loads of the next tile before computing the current one and
+needs one barrier per tile step instead of two. It was 6\% slower than \code{reg4x4}: its extra
+registers (79) and doubled shared memory reduce residency to 3 blocks per SM, while \code{reg4x4}
+already hid its load latency at 4 blocks per SM. Removing synchronizations does not help when it
+costs occupancy and the barriers were not the bottleneck.
+
+% =====================================================================
+\section{Execution time and precision}\label{sec:prec}
+
+\subsection{Float32, float64, and fast math}
+
+All three builds of each program receive identical input values: inputs are generated once,
+rounded to float32, and the float64 build reads the same values. Errors are against a NumPy float64
+reference of that input; times are \code{solve_wall_ms}.
+
+\begin{table}[H]
+\centering\small
+\caption{Single against double precision.}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Operation & $N$ & float32 (ms) & float64 (ms) & f64 / f32 & float32 rel. err. & float64 rel. err. \\
+\midrule
+add                     & 4096 & 6.76   & 12.97  & 1.92\x & 2.8e-8 & 0 \\
+trace                   & 4096 & 0.062  & 0.093  & 1.50\x & 3.0e-7 & 0 \\
+matmul                  & 1024 & 18.99  & 70.95  & 3.74\x & 5.7e-7 & 8.0e-16 \\
+matmul                  & 2048 & 109.67 & 546.41 & 4.98\x & 8.1e-7 & 1.2e-15 \\
+inverse (diag.\ dominant) & 256  & 22.97  & 34.46  & 1.50\x & 4.0e-7 & 7.3e-16 \\
+eigen (diag.\ dominant)   & 128  & 25.23  & 27.79  & 1.10\x & 2.3e-5 & 2.8e-14 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The cost of double precision depends on what limits the operation. Memory-bound addition slows by
+1.9\x, about the ratio of bytes moved. Arithmetic-bound multiplication slows by 3.7--5.0\x,
+increasing with $N$, because the GPU has much lower FP64 than FP32 throughput. Inversion and
+eigenvalues slow by only 1.1--1.5\x\ because host coordination and launch overhead dominate at
+these sizes. \code{--use_fast_math} had no consistent effect on add, trace, multiplication, or
+inversion, which use no special functions, and roughly doubled the eigenvalue error.
+
+\subsection{Conditioning}
+
+The default inputs are diagonally dominant (condition number about 1.5), which hides precision
+problems. The study adds symmetric matrices $A = Q\,\mathrm{diag}(d)\,Q^T$ with condition numbers
+$\kappa = 10^2, 10^4, 10^6$.
+
+\begin{table}[H]
+\centering\small
+\caption{Accuracy against condition number. Inverse at $N=256$; eigenvalues at $N=128$
+(relative error of the smallest eigenvalue).}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{Inverse} & \multicolumn{3}{c}{Smallest eigenvalue} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+$\kappa$ & f32 rel.\ err. & f64 rel.\ err. & f32 $\|AX-I\|_{\max}$ & float32 & fast math & float64 \\
+\midrule
+$\approx1.5$ & 4.0e-7          & 7.3e-16 & 1.0e-6          & 2.2e-5          & 4.2e-5          & 1.8e-14 \\
+$10^2$       & 2.0e-6          & 4.3e-15 & 3.6e-6          & 2.4e-5          & 5.6e-5          & 2.9e-14 \\
+$10^4$       & 7.7e-5          & 2.0e-13 & 1.1e-4          & 2.8e-4          & 1.8e-4          & 3.5e-13 \\
+$10^6$       & \textbf{4.1e-3} & 1.5e-11 & \textbf{6.7e-3} & \textbf{1.9e-2} & \textbf{1.9e-1} & 2.7e-11 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Float32 inverse error grows by about four orders of magnitude from $\kappa\approx1$ to $10^6$,
+consistent with the standard bound $\lesssim \kappa\,\varepsilon_{32}$ ($\varepsilon_{32}\approx
+6\times10^{-8}$). Float64 grows the same way from $10^{-16}$ and stays below $10^{-10}$, at
+1.1--1.5\x\ the run time. For eigenvalues the absolute error stays near
+$\varepsilon_{32}\max|\lambda| \approx 2\times10^{-5}$, so the smallest eigenvalue ($10^{-6}$ at
+$\kappa=10^6$) loses most of its relative accuracy: 2\% in float32 and 19\% with fast math.
+
+\subsection{16-bit formats for multiplication}
+
+\begin{table}[H]
+\centering\small
+\caption{16-bit multiplication at $N=4096$ (CUDA-event time, median of 3; 1024 sampled entries).}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Kernel & Time (ms) & GFLOP/s & Speedup & Max abs.\ err. & Bytes/entry \\
+\midrule
+FP32 ($16\times16$ tiled baseline)               & 584.37         & 235           & 1.00\x          & 4.0e-5          & 4 \\
+FP16 storage, FP32 accumulate                    & 574.09         & 239           & 1.02\x          & 4.1e-3          & 2 \\
+FP16 \code{half2}, FP16 accumulate               & 287.95         & 477           & 2.03\x          & \textbf{2.8e-1} & 2 \\
+Tensor Cores (WMMA), FP16 in, FP32 accumulate    & \textbf{71.25} & \textbf{1929} & \textbf{8.20\x} & 4.2e-3          & 2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Rounding the inputs to FP16 alone gives an error of $4.1\times10^{-3}$ at $N=4096$, 100\x\ the FP32
+error, and kernels that accumulate in FP32 add almost nothing to it. Converting FP16 to FP32 on CUDA
+cores gives no speedup, since the instruction count is unchanged. \code{half2} arithmetic doubles
+throughput (two FMAs per \code{HFMA2}), but FP16 accumulation keeps only 11 significant bits, so its
+error is 70\x\ larger and grows with $N$: 0.12, 0.15, 0.28, and 0.70 for $N = 1024$ to 8192. Tensor
+Cores give 8.2\x\ FP32 throughput at 1.9~TFLOP/s, and because they accumulate in FP32 their error
+equals the input-rounding error. This is the best time--precision point measured, and the same
+tradeoff that quantized ML inference uses: low-precision operands with wider accumulation. FP16
+storage also halves memory per entry, so by the footprint model of Section~\ref{sec:max} the
+largest $N$ would grow by about $\sqrt2$.
+
+% =====================================================================
+\section{Conclusions}
+
+\begin{enumerate}
+\item \textbf{Multiplication.} Register tiling ($4\times4$ outputs per thread, $64\times64$ tiles)
+  was the most effective FP32 optimization: 766~GFLOP/s, 3.25\x\ the unrolled $16\times16$ kernel,
+  despite lower occupancy. Unrolling (1.50\x) and the $16\times16$ tile were next; double
+  buffering and register limits did not help.
+\item \textbf{Maximum size.} Memory-bound operations fail at a 4.0--4.7~GiB footprint on the
+  7.4~GiB shared memory. Multiplication completed at up to 14\,366 and addition at 14\,336;
+  transpose reaches 17\,664 and trace 23\,296 (memory probe). Near the limit, swapping cuts
+  multiplication throughput from about 115 to 16--37~GFLOP/s. Inversion (8064 in 156~s) and eigenvalues (4096 in 80~s) are limited by run time.
+\item \textbf{Latency hiding.} The streaming kernel reaches about 62~GB/s either with high
+  occupancy or with 4--8 independent loads per thread at low occupancy.
+\item \textbf{CPU--GPU.} On the integrated Orin, avoiding copies (zero-copy, 6.4\x\ against
+  pageable) beats overlapping them (streams, 3.2\x). The CPU hides independent work behind GPU
+  execution but adds only about 2\% to a shared multiplication.
+\item \textbf{SFU.} Intrinsics run at the SFU limit (about 125~Gop/s), 1.3--5\x\ faster than
+  precise functions, and speed up softmax 1.5--2.1\x; \code{__sinf} and \code{__cosf} lose
+  accuracy outside $[-\pi,\pi]$. Fast math does not speed up the eigensolver.
+\item \textbf{Precision.} Double precision costs 1.1--5\x\ depending on whether memory,
+  arithmetic, or coordination limits the operation, and is needed for ill-conditioned inverses.
+  Tensor Cores with FP32 accumulation give 8.2\x\ FP32 throughput at the cost of FP16 input
+  rounding only; FP16 accumulation is 2\x\ faster but its error grows with $N$.
+\end{enumerate}
+
+\paragraph{Notes on method.} Occupancy values come from the CUDA occupancy API, and CPU--GPU memory
+contention is inferred from timing. Because CPU and GPU share memory, maximum sizes depend on the
+memory free at run time; the values in Table~\ref{tab:max} were measured with about 3.8~GiB
+available. The iterative solvers show the largest run-to-run variation, so their launch-configuration
+results are reported as trends rather than optima.
+
+% =====================================================================
+\appendix
+\section{Data and reproduction}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+Folder in \code{results/} & Contents \\
+\midrule
+\code{results_20261023_160950} & Sections 3--8: setup tests, scaling, tiles, threads, grids,
+  shared memory, unrolling, registers, edges, reductions, earlier capacity runs \\
+\code{results_extra_20261023_172912} & Sections 9--12: \code{overlap}, \code{hybrid}, \code{sfu}, SASS
+  counts, \code{latency}, \code{matmul_ilp}, \code{matmul_half}, precision study \\
+\code{results_max_20261023_173647} & Section 4.1: maximum-size searches for all six operations \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Each folder keeps the raw program output, per-run CSV files, build output with register usage,
+and tegrastats logs. The code in \code{code/} reproduces all results; the build log in each folder
+records the exact configuration used.
+Benchmark tables use medians of the recorded repetitions; capacity rows use individual runs. The
+code builds with \code{make all extra}; the experiments run with
+\code{bash run_experiments.sh STAGE DIR}, \code{bash run_extra.sh STAGE DIR}, and
+\code{python3 find_max.py}, as described in the project \code{README.md}.
+
+\end{document}

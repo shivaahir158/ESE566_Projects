@@ -1,0 +1,17 @@
+exp,dataset,hidden,batch,precision,gemm,tile,fused,fast_math,act,softmax,data,threads,blocks,build,infer,test_acc,test_loss,eval_ms,images_per_s,epochs,lr,train_s,step_ms,val_acc,best_val_acc,test_eval_ms,phase,ms_per_step,share
+infer,cifar10,1024x1024,256,eval,reg,16,1,1,relu,warp,gpu,256,0,gpu,fp32,0.5638,1.856,155.6,6.426e+04,,,,,,,,,,
+infer,cifar10,1024x1024,256,eval,reg,16,1,1,relu,warp,gpu,256,0,gpu,fp16,0.5639,1.856,91.16,109699,,,,,,,,,,
+infer,cifar10,1024x1024,256,eval,reg,16,1,1,relu,warp,gpu,256,0,gpu,int8,0.5638,1.858,135.4,7.387e+04,,,,,,,,,,
+main,cifar10,1024x1024,128,fp32,reg,16,1,1,relu,warp,gpu,256,0,gpu,,0.5638,1.856,,2.482e+04,30,0.01,54.3,5.156,0.568,0.569,169.2,,,
+profile,cifar10,1024x1024,128,fp32,reg,16,1,1,relu,warp,gpu,256,0,gpu,,0.4673,1.489,,2.171e+04,1,0.01,2.069,5.895,0.4684,0.4684,178.7,,,
+profile,cifar10,1024x1024,128,fp32,reg,16,1,1,relu,warp,gpu,256,0,gpu,,,,,,,,,,,,,data,0.1289,0.02
+profile,cifar10,1024x1024,128,fp32,reg,16,1,1,relu,warp,gpu,256,0,gpu,,,,,,,,,,,,,fwd_gemm,2.852,0.433
+profile,cifar10,1024x1024,128,fp32,reg,16,1,1,relu,warp,gpu,256,0,gpu,,,,,,,,,,,,,fwd_elementwise,0,0
+profile,cifar10,1024x1024,128,fp32,reg,16,1,1,relu,warp,gpu,256,0,gpu,,,,,,,,,,,,,softmax_loss,0.0458,0.007
+profile,cifar10,1024x1024,128,fp32,reg,16,1,1,relu,warp,gpu,256,0,gpu,,,,,,,,,,,,,bwd_gemm,2.323,0.352
+profile,cifar10,1024x1024,128,fp32,reg,16,1,1,relu,warp,gpu,256,0,gpu,,,,,,,,,,,,,bwd_elementwise,0.2381,0.036
+profile,cifar10,1024x1024,128,fp32,reg,16,1,1,relu,warp,gpu,256,0,gpu,,,,,,,,,,,,,update,1.005,0.152
+infer_fashion,fashion,1024x1024,256,eval,reg,16,1,1,relu,warp,gpu,256,0,gpu,fp32,0.89,0.3148,78.44,127484,,,,,,,,,,
+infer_fashion,fashion,1024x1024,256,eval,reg,16,1,1,relu,warp,gpu,256,0,gpu,fp16,0.89,0.3148,47.79,209270,,,,,,,,,,
+infer_fashion,fashion,1024x1024,256,eval,reg,16,1,1,relu,warp,gpu,256,0,gpu,int8,0.8908,0.3147,60.06,166489,,,,,,,,,,
+main_fashion,fashion,1024x1024,128,fp32,reg,16,1,1,relu,warp,gpu,256,0,gpu,,0.89,0.3148,,4.612e+04,15,0.01,17.86,2.775,0.8936,0.895,88.3,,,

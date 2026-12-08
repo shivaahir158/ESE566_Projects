@@ -1,0 +1,5 @@
+fnn mode=gradcheck precision_build=float32
+RESULT exp=gradcheck act=tanh precision=float32 params=107 | max_rel_err=1.365e-03 max_abs_err=1.064e-05 rel_tol=2e-02 abs_tol=1e-04 pass=1
+RESULT exp=gradcheck act=sigmoid precision=float32 params=107 | max_rel_err=3.451e-03 max_abs_err=4.245e-06 rel_tol=2e-02 abs_tol=1e-04 pass=1
+RESULT exp=gradcheck act=relu precision=float32 params=107 | max_rel_err=2.460e-03 max_abs_err=5.126e-06 rel_tol=2e-02 abs_tol=1e-04 pass=1
+exit_code=0

@@ -1,0 +1,25 @@
+fnn mode=train precision_build=float32
+device name="Orin" cc=8.7 sms=8 mem_total_mib=7546 mem_free_mib=3476
+normalize channel=0 mean=0.4915 std=0.2472
+normalize channel=1 mean=0.4821 std=0.2437
+normalize channel=2 mean=0.4464 std=0.2617
+data dataset=cifar10 train_pool=45000 val=5000 test=10000 dim=3072 classes=10 load_ms=1406 mode=gpu
+network params=3157002 device_bytes=41046144 dataset=cifar10 hidden=1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu
+pool base=45000 replay=0 range=0:45000 classes=all
+EPOCH epoch=1 lr=0.01000 steps=351 train_loss=1.7877 train_acc=0.4052 val_loss=1.5342 val_acc=0.4580 epoch_ms=1308.0 step_ms=3.727 images_per_s=34348
+EPOCH epoch=2 lr=0.01000 steps=351 train_loss=1.4392 train_acc=0.5038 val_loss=1.5873 val_acc=0.4648 epoch_ms=1271.4 step_ms=3.622 images_per_s=35336
+EPOCH epoch=3 lr=0.01000 steps=351 train_loss=1.3313 train_acc=0.5384 val_loss=1.4554 val_acc=0.5056 epoch_ms=1271.6 step_ms=3.623 images_per_s=35332
+EPOCH epoch=4 lr=0.01000 steps=351 train_loss=1.2527 train_acc=0.5690 val_loss=1.5063 val_acc=0.5024 epoch_ms=1271.0 step_ms=3.621 images_per_s=35347
+EPOCH epoch=5 lr=0.01000 steps=351 train_loss=1.1856 train_acc=0.5966 val_loss=1.4984 val_acc=0.5016 epoch_ms=1272.8 step_ms=3.626 images_per_s=35299
+EPOCH epoch=6 lr=0.00500 steps=351 train_loss=0.9240 train_acc=0.6893 val_loss=1.3537 val_acc=0.5464 epoch_ms=1271.5 step_ms=3.622 images_per_s=35335
+EPOCH epoch=7 lr=0.00500 steps=351 train_loss=0.8431 train_acc=0.7183 val_loss=1.3927 val_acc=0.5442 epoch_ms=1271.2 step_ms=3.622 images_per_s=35344
+EPOCH epoch=8 lr=0.00500 steps=351 train_loss=0.7968 train_acc=0.7340 val_loss=1.4213 val_acc=0.5412 epoch_ms=1271.4 step_ms=3.622 images_per_s=35337
+EPOCH epoch=9 lr=0.00500 steps=351 train_loss=0.7431 train_acc=0.7551 val_loss=1.4589 val_acc=0.5334 epoch_ms=1271.8 step_ms=3.623 images_per_s=35326
+EPOCH epoch=10 lr=0.00500 steps=351 train_loss=0.7115 train_acc=0.7666 val_loss=1.4588 val_acc=0.5508 epoch_ms=1271.6 step_ms=3.623 images_per_s=35331
+EPOCH epoch=11 lr=0.00250 steps=351 train_loss=0.5464 train_acc=0.8355 val_loss=1.3883 val_acc=0.5656 epoch_ms=1274.0 step_ms=3.630 images_per_s=35266
+EPOCH epoch=12 lr=0.00250 steps=351 train_loss=0.5037 train_acc=0.8529 val_loss=1.4326 val_acc=0.5558 epoch_ms=1270.9 step_ms=3.621 images_per_s=35351
+EPOCH epoch=13 lr=0.00250 steps=351 train_loss=0.4690 train_acc=0.8660 val_loss=1.4102 val_acc=0.5610 epoch_ms=1272.4 step_ms=3.625 images_per_s=35310
+EPOCH epoch=14 lr=0.00250 steps=351 train_loss=0.4406 train_acc=0.8771 val_loss=1.4493 val_acc=0.5556 epoch_ms=1272.0 step_ms=3.624 images_per_s=35320
+EPOCH epoch=15 lr=0.00250 steps=351 train_loss=0.4162 train_acc=0.8867 val_loss=1.4771 val_acc=0.5530 epoch_ms=1267.8 step_ms=3.612 images_per_s=35439
+RESULT exp=depth_accuracy dataset=cifar10 hidden=1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu epochs=15 lr=0.01 | train_s=19.110 step_ms=3.6295 images_per_s=35266 val_acc=0.5530 best_val_acc=0.5656 test_loss=1.4892 test_acc=0.5433 test_eval_ms=132.4
+exit_code=0

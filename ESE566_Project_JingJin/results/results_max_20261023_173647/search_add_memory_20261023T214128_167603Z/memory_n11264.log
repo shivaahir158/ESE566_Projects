@@ -1,0 +1,8 @@
+operation=add N=11264 buffer_bytes=3045064704 precision=float32
+stage=host_allocate buffer=0 bytes=507510784
+stage=host_allocate buffer=1 bytes=507510784
+stage=host_allocate buffer=2 bytes=507510784
+stage=device_allocate buffer=0 bytes=507510784
+stage=device_allocate buffer=1 bytes=507510784
+stage=device_allocate buffer=2 bytes=507510784
+probe_status=MEMORY_OK checksum=1887635274

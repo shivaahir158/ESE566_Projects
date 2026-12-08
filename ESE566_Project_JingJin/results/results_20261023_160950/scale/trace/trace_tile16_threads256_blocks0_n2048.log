@@ -1,0 +1,8 @@
+operation=trace N=2048 precision=float32 device=Orin
+threads=256 blocks=8
+run=1 solve_wall_ms=0.060322 device_timeline_ms=0.049184 solve_with_output_ms=0.084226
+run=2 solve_wall_ms=0.057633 device_timeline_ms=0.047008 solve_with_output_ms=0.079874
+run=3 solve_wall_ms=0.057345 device_timeline_ms=0.046816 solve_with_output_ms=0.078818
+best_solve_wall_ms=0.057345
+output_first=-13.928512573242188 output_last=-13.928512573242188
+trace=-13.928512573242188

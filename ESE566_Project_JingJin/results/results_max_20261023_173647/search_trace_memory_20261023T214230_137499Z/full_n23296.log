@@ -1,0 +1,7 @@
+NvMapMemAllocInternalTagged: 1075072515 error 12
+NvMapMemHandleAlloc: error 0
+NvMapMemAllocInternalTagged: 1075072515 error 12
+NvMapMemHandleAlloc: error 0
+CUDA error at line 269: out of memory
+operation=trace N=23296 precision=float32 device=Orin
+threads=256 blocks=91

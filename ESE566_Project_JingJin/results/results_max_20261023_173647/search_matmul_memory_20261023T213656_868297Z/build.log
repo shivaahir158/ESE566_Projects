@@ -1,0 +1,4 @@
+make: Warning: File 'memory_probe.cu' has modification time 321 s in the future
+nvcc -O3 -std=c++11 -arch=sm_87 -DTILE=16 -DTHREADS=256 -DBLOCKS=0 -DREPEATS=1  memory_probe.cu -o memory_probe
+nvcc -O3 -std=c++11 -arch=sm_87 -DTILE=16 -DTHREADS=256 -DBLOCKS=0 -DREPEATS=1 -DWARMUPS=0  matmul.cu -o matmul_capacity
+make: warning:  Clock skew detected.  Your build may be incomplete.

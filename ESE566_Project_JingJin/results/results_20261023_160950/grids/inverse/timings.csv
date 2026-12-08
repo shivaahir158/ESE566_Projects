@@ -1,0 +1,16 @@
+operation,n,tile,threads,blocks_setting,variant,run,solve_wall_ms,device_timeline_ms,solve_with_output_ms,status,log
+inverse,256,,256,16,default,1,47.327243,47.311455,47.561458,OK,inverse_tile16_threads256_blocks16_n256.log
+inverse,256,,256,16,default,2,53.245749,53.229729,53.368696,OK,inverse_tile16_threads256_blocks16_n256.log
+inverse,256,,256,16,default,3,46.383568,46.365791,46.491636,OK,inverse_tile16_threads256_blocks16_n256.log
+inverse,256,,256,32,default,1,73.811332,73.792290,74.119949,OK,inverse_tile16_threads256_blocks32_n256.log
+inverse,256,,256,32,default,2,71.513826,71.491455,71.637062,OK,inverse_tile16_threads256_blocks32_n256.log
+inverse,256,,256,32,default,3,71.824652,71.804863,71.948623,OK,inverse_tile16_threads256_blocks32_n256.log
+inverse,256,,256,64,default,1,43.949133,43.933186,44.204373,OK,inverse_tile16_threads256_blocks64_n256.log
+inverse,256,,256,64,default,2,42.599046,42.581409,42.703177,OK,inverse_tile16_threads256_blocks64_n256.log
+inverse,256,,256,64,default,3,49.450091,49.433632,49.559599,OK,inverse_tile16_threads256_blocks64_n256.log
+inverse,256,,256,128,default,1,44.914731,44.898464,45.146961,OK,inverse_tile16_threads256_blocks128_n256.log
+inverse,256,,256,128,default,2,42.773005,42.757023,42.878672,OK,inverse_tile16_threads256_blocks128_n256.log
+inverse,256,,256,128,default,3,46.844610,46.828224,46.949445,OK,inverse_tile16_threads256_blocks128_n256.log
+inverse,256,,256,0,default,1,40.184100,40.167618,40.432811,OK,inverse_tile16_threads256_blocks0_n256.log
+inverse,256,,256,0,default,2,43.764906,43.749058,43.871981,OK,inverse_tile16_threads256_blocks0_n256.log
+inverse,256,,256,0,default,3,47.435957,47.419521,47.546168,OK,inverse_tile16_threads256_blocks0_n256.log

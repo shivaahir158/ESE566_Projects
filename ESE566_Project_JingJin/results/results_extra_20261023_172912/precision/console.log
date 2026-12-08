@@ -1,0 +1,203 @@
+Stage: precision
+Architecture: sm_87
+2026-10-23T17:34:37-04:00
+make -B add ARCH=sm_87 REPEATS=3
+make -B add_double ARCH=sm_87 REPEATS=3
+make -B add_fast ARCH=sm_87 REPEATS=3
+make -B trace ARCH=sm_87 REPEATS=3
+make -B trace_double ARCH=sm_87 REPEATS=3
+make -B trace_fast ARCH=sm_87 REPEATS=3
+make -B matmul ARCH=sm_87 REPEATS=3
+make -B matmul_double ARCH=sm_87 REPEATS=3
+make -B matmul_fast ARCH=sm_87 REPEATS=3
+make -B inverse ARCH=sm_87 REPEATS=3
+make -B inverse_double ARCH=sm_87 REPEATS=3
+make -B inverse_fast ARCH=sm_87 REPEATS=3
+make -B eigen ARCH=sm_87 REPEATS=3
+make -B eigen_double ARCH=sm_87 REPEATS=3
+make -B eigen_fast ARCH=sm_87 REPEATS=3
+/home/cad03/ese566_projects/nano_matrix_project/add 4096 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/add_n4096_random/out_float32 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/add_n4096_random/in_float32
+OK {'max_abs_err': 2.9802322387695312e-08, 'rel_err': 2.756160042916785e-08}
+/home/cad03/ese566_projects/nano_matrix_project/add_double 4096 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/add_n4096_random/out_float64 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/add_n4096_random/in_float64
+OK {'max_abs_err': 0.0, 'rel_err': 0.0}
+/home/cad03/ese566_projects/nano_matrix_project/add_fast 4096 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/add_n4096_random/out_fast32 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/add_n4096_random/in_float32
+OK {'max_abs_err': 2.9802322387695312e-08, 'rel_err': 2.756160042916785e-08}
+/home/cad03/ese566_projects/nano_matrix_project/trace 4096 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/trace_n4096_random/out_float32 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/trace_n4096_random/in_float32
+OK {'max_abs_err': 1.7063866835087538e-06, 'rel_err': 2.9640748110267136e-07}
+/home/cad03/ese566_projects/nano_matrix_project/trace_double 4096 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/trace_n4096_random/out_float64 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/trace_n4096_random/in_float64
+OK {'max_abs_err': 0.0, 'rel_err': 0.0}
+/home/cad03/ese566_projects/nano_matrix_project/trace_fast 4096 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/trace_n4096_random/out_fast32 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/trace_n4096_random/in_float32
+OK {'max_abs_err': 1.7063866835087538e-06, 'rel_err': 2.9640748110267136e-07}
+/home/cad03/ese566_projects/nano_matrix_project/matmul 1024 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/matmul_n1024_random/out_float32 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/matmul_n1024_random/in_float32
+OK {'max_abs_err': 1.8144112809537205e-05, 'rel_err': 5.734274379043615e-07}
+/home/cad03/ese566_projects/nano_matrix_project/matmul_double 1024 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/matmul_n1024_random/out_float64 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/matmul_n1024_random/in_float64
+OK {'max_abs_err': 3.375077994860476e-14, 'rel_err': 7.979228636419395e-16}
+/home/cad03/ese566_projects/nano_matrix_project/matmul_fast 1024 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/matmul_n1024_random/out_fast32 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/matmul_n1024_random/in_float32
+OK {'max_abs_err': 1.8144112809537205e-05, 'rel_err': 5.734274379043615e-07}
+/home/cad03/ese566_projects/nano_matrix_project/matmul 2048 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/matmul_n2048_random/out_float32 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/matmul_n2048_random/in_float32
+OK {'max_abs_err': 4.597141052187226e-05, 'rel_err': 8.093207411417919e-07}
+/home/cad03/ese566_projects/nano_matrix_project/matmul_double 2048 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/matmul_n2048_random/out_float64 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/matmul_n2048_random/in_float64
+OK {'max_abs_err': 7.815970093361102e-14, 'rel_err': 1.2179419310261123e-15}
+/home/cad03/ese566_projects/nano_matrix_project/matmul_fast 2048 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/matmul_n2048_random/out_fast32 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/matmul_n2048_random/in_float32
+OK {'max_abs_err': 4.597141052187226e-05, 'rel_err': 8.093207411417919e-07}
+/home/cad03/ese566_projects/nano_matrix_project/inverse 128 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/inverse_n128_diagdom/out_float32 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/inverse_n128_diagdom/in_float32
+OK {'max_abs_err': 4.129699995858438e-08, 'rel_err': 2.7497389136486205e-07, 'residual_max': 9.77777944610736e-07}
+/home/cad03/ese566_projects/nano_matrix_project/inverse_double 128 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/inverse_n128_diagdom/out_float64 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/inverse_n128_diagdom/in_float64
+OK {'max_abs_err': 6.938893903907228e-17, 'rel_err': 5.383034001496564e-16, 'residual_max': 2.3314683517128287e-15}
+/home/cad03/ese566_projects/nano_matrix_project/inverse_fast 128 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/inverse_n128_diagdom/out_fast32 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/inverse_n128_diagdom/in_float32
+OK {'max_abs_err': 4.129699995858438e-08, 'rel_err': 2.748130125599041e-07, 'residual_max': 9.775469504980094e-07}
+/home/cad03/ese566_projects/nano_matrix_project/inverse 128 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/inverse_n128_kappa1e2/out_float32 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/inverse_n128_kappa1e2/in_float32
+OK {'max_abs_err': 4.809513880132954e-05, 'rel_err': 1.4119459862645296e-06, 'residual_max': 2.8387874124735646e-06}
+/home/cad03/ese566_projects/nano_matrix_project/inverse_double 128 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/inverse_n128_kappa1e2/out_float64 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/inverse_n128_kappa1e2/in_float64
+OK {'max_abs_err': 9.947598300641403e-14, 'rel_err': 3.0269285143037146e-15, 'residual_max': 6.8833827526759706e-15}
+/home/cad03/ese566_projects/nano_matrix_project/inverse_fast 128 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/inverse_n128_kappa1e2/out_fast32 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/inverse_n128_kappa1e2/in_float32
+OK {'max_abs_err': 4.046574427007954e-05, 'rel_err': 1.363531736947572e-06, 'residual_max': 2.2769975700498435e-06}
+/home/cad03/ese566_projects/nano_matrix_project/inverse 128 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/inverse_n128_kappa1e4/out_float32 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/inverse_n128_kappa1e4/in_float32
+OK {'max_abs_err': 0.055959799795346044, 'rel_err': 5.3597637455404755e-05, 'residual_max': 8.603188141620421e-05}
+/home/cad03/ese566_projects/nano_matrix_project/inverse_double 128 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/inverse_n128_kappa1e4/out_float64 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/inverse_n128_kappa1e4/in_float64
+OK {'max_abs_err': 1.5762680050102063e-10, 'rel_err': 1.2777509027867013e-13, 'residual_max': 1.8496315590255108e-13}
+/home/cad03/ese566_projects/nano_matrix_project/inverse_fast 128 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/inverse_n128_kappa1e4/out_fast32 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/inverse_n128_kappa1e4/in_float32
+OK {'max_abs_err': 0.05719201525948847, 'rel_err': 5.06619301592621e-05, 'residual_max': 9.301483845547409e-05}
+/home/cad03/ese566_projects/nano_matrix_project/inverse 128 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/inverse_n128_kappa1e6/out_float32 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/inverse_n128_kappa1e6/in_float32
+OK {'max_abs_err': 328.47560578750563, 'rel_err': 0.002844982152708685, 'residual_max': 0.010992890111765519}
+/home/cad03/ese566_projects/nano_matrix_project/inverse_double 128 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/inverse_n128_kappa1e6/out_float64 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/inverse_n128_kappa1e6/in_float64
+OK {'max_abs_err': 1.0658404789865017e-06, 'rel_err': 1.1180131337307531e-11, 'residual_max': 2.5370117641779628e-11}
+/home/cad03/ese566_projects/nano_matrix_project/inverse_fast 128 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/inverse_n128_kappa1e6/out_fast32 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/inverse_n128_kappa1e6/in_float32
+OK {'max_abs_err': 262.0130447970041, 'rel_err': 0.0031565357709564235, 'residual_max': 0.010532925534107562}
+/home/cad03/ese566_projects/nano_matrix_project/inverse 256 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/inverse_n256_diagdom/out_float32 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/inverse_n256_diagdom/in_float32
+OK {'max_abs_err': 2.6079261680744814e-08, 'rel_err': 4.0102042163501453e-07, 'residual_max': 1.0393237890315987e-06}
+/home/cad03/ese566_projects/nano_matrix_project/inverse_double 256 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/inverse_n256_diagdom/out_float64 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/inverse_n256_diagdom/in_float64
+OK {'max_abs_err': 6.938893903907228e-17, 'rel_err': 7.279942662685785e-16, 'residual_max': 2.6645352591003757e-15}
+/home/cad03/ese566_projects/nano_matrix_project/inverse_fast 256 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/inverse_n256_diagdom/out_fast32 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/inverse_n256_diagdom/in_float32
+OK {'max_abs_err': 2.6079261680744814e-08, 'rel_err': 3.9913481210128395e-07, 'residual_max': 1.0393380992512746e-06}
+/home/cad03/ese566_projects/nano_matrix_project/inverse 256 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/inverse_n256_kappa1e2/out_float32 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/inverse_n256_kappa1e2/in_float32
+OK {'max_abs_err': 5.418802480150475e-05, 'rel_err': 2.0388205437633126e-06, 'residual_max': 3.567351290811871e-06}
+/home/cad03/ese566_projects/nano_matrix_project/inverse_double 256 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/inverse_n256_kappa1e2/out_float64 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/inverse_n256_kappa1e2/in_float64
+OK {'max_abs_err': 1.2079226507921703e-13, 'rel_err': 4.2508570875126304e-15, 'residual_max': 8.659739592076221e-15}
+/home/cad03/ese566_projects/nano_matrix_project/inverse_fast 256 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/inverse_n256_kappa1e2/out_fast32 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/inverse_n256_kappa1e2/in_float32
+OK {'max_abs_err': 6.751762080980939e-05, 'rel_err': 1.99465499012336e-06, 'residual_max': 3.8308093452954495e-06}
+/home/cad03/ese566_projects/nano_matrix_project/inverse 256 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/inverse_n256_kappa1e4/out_float32 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/inverse_n256_kappa1e4/in_float32
+OK {'max_abs_err': 0.07662172231994191, 'rel_err': 7.74029314956633e-05, 'residual_max': 0.00011047246090001295}
+/home/cad03/ese566_projects/nano_matrix_project/inverse_double 256 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/inverse_n256_kappa1e4/out_float64 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/inverse_n256_kappa1e4/in_float64
+OK {'max_abs_err': 1.6279955161735415e-10, 'rel_err': 1.9901723984935522e-13, 'residual_max': 3.268496584496461e-13}
+/home/cad03/ese566_projects/nano_matrix_project/inverse_fast 256 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/inverse_n256_kappa1e4/out_fast32 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/inverse_n256_kappa1e4/in_float32
+OK {'max_abs_err': 0.11094375312654847, 'rel_err': 7.636784174973325e-05, 'residual_max': 8.856546918423192e-05}
+/home/cad03/ese566_projects/nano_matrix_project/inverse 256 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/inverse_n256_kappa1e6/out_float32 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/inverse_n256_kappa1e6/in_float32
+OK {'max_abs_err': 485.17719821160426, 'rel_err': 0.004107779373272437, 'residual_max': 0.006726394920406165}
+/home/cad03/ese566_projects/nano_matrix_project/inverse_double 256 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/inverse_n256_kappa1e6/out_float64 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/inverse_n256_kappa1e6/in_float64
+OK {'max_abs_err': 1.0580552043393254e-06, 'rel_err': 1.4508815431764585e-11, 'residual_max': 1.8189894035458565e-11}
+/home/cad03/ese566_projects/nano_matrix_project/inverse_fast 256 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/inverse_n256_kappa1e6/out_fast32 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/inverse_n256_kappa1e6/in_float32
+OK {'max_abs_err': 504.4521261255577, 'rel_err': 0.004075814206055781, 'residual_max': 0.007334760588946665}
+/home/cad03/ese566_projects/nano_matrix_project/eigen 64 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/eigen_n64_diagdom/out_float32 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/eigen_n64_diagdom/in_float32
+OK {'max_abs_err': 0.00013358859580847593, 'rel_err': 8.878624737778227e-06, 'smallest_eig_rel_err': 5.418950199510354e-06}
+/home/cad03/ese566_projects/nano_matrix_project/eigen_double 64 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/eigen_n64_diagdom/out_float64 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/eigen_n64_diagdom/in_float64
+OK {'max_abs_err': 1.723066134218243e-13, 'rel_err': 1.1451918864415022e-14, 'smallest_eig_rel_err': 5.830783525434824e-15}
+/home/cad03/ese566_projects/nano_matrix_project/eigen_fast 64 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/eigen_n64_diagdom/out_fast32 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/eigen_n64_diagdom/in_float32
+OK {'max_abs_err': 0.0002946111722579303, 'rel_err': 1.958057891247884e-05, 'smallest_eig_rel_err': 1.76530955681185e-05}
+/home/cad03/ese566_projects/nano_matrix_project/eigen 64 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/eigen_n64_kappa1e2/out_float32 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/eigen_n64_kappa1e2/in_float32
+OK {'max_abs_err': 8.376384461494801e-06, 'rel_err': 8.376384498687149e-06, 'smallest_eig_rel_err': 1.3228741633470813e-05}
+/home/cad03/ese566_projects/nano_matrix_project/eigen_double 64 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/eigen_n64_kappa1e2/out_float64 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/eigen_n64_kappa1e2/in_float64
+OK {'max_abs_err': 1.3433698597964394e-14, 'rel_err': 1.3433698657611942e-14, 'smallest_eig_rel_err': 1.5785985516922198e-14}
+/home/cad03/ese566_projects/nano_matrix_project/eigen_fast 64 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/eigen_n64_kappa1e2/out_fast32 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/eigen_n64_kappa1e2/in_float32
+OK {'max_abs_err': 1.936706940863786e-05, 'rel_err': 1.9367069494630424e-05, 'smallest_eig_rel_err': 2.2999710846324215e-05}
+/home/cad03/ese566_projects/nano_matrix_project/eigen 64 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/eigen_n64_kappa1e4/out_float32 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/eigen_n64_kappa1e4/in_float32
+OK {'max_abs_err': 7.881266160469913e-06, 'rel_err': 7.881266179954964e-06, 'smallest_eig_rel_err': 1.554061449526125e-05}
+/home/cad03/ese566_projects/nano_matrix_project/eigen_double 64 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/eigen_n64_kappa1e4/out_float64 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/eigen_n64_kappa1e4/in_float64
+OK {'max_abs_err': 1.3988810110276972e-14, 'rel_err': 1.3988810144861857e-14, 'smallest_eig_rel_err': 7.35904898300765e-14}
+/home/cad03/ese566_projects/nano_matrix_project/eigen_fast 64 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/eigen_n64_kappa1e4/out_fast32 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/eigen_n64_kappa1e4/in_float32
+OK {'max_abs_err': 1.7748731092948056e-05, 'rel_err': 1.774873113682869e-05, 'smallest_eig_rel_err': 0.0001807654351642977}
+/home/cad03/ese566_projects/nano_matrix_project/eigen 64 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/eigen_n64_kappa1e6/out_float32 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/eigen_n64_kappa1e6/in_float32
+OK {'max_abs_err': 9.893812297434579e-06, 'rel_err': 9.893812291906557e-06, 'smallest_eig_rel_err': 0.020946005718069028}
+/home/cad03/ese566_projects/nano_matrix_project/eigen_double 64 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/eigen_n64_kappa1e6/out_float64 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/eigen_n64_kappa1e6/in_float64
+OK {'max_abs_err': 1.4876988529977098e-14, 'rel_err': 1.48769885216648e-14, 'smallest_eig_rel_err': 9.69246530418281e-12}
+/home/cad03/ese566_projects/nano_matrix_project/eigen_fast 64 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/eigen_n64_kappa1e6/out_fast32 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/eigen_n64_kappa1e6/in_float32
+OK {'max_abs_err': 1.9074045063405265e-05, 'rel_err': 1.9074045052747924e-05, 'smallest_eig_rel_err': 0.0035243935037355912}
+/home/cad03/ese566_projects/nano_matrix_project/eigen 128 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/eigen_n128_diagdom/out_float32 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/eigen_n128_diagdom/in_float32
+OK {'max_abs_err': 0.0006370140467026886, 'rel_err': 2.2830504462636272e-05, 'smallest_eig_rel_err': 2.1610483289001603e-05}
+/home/cad03/ese566_projects/nano_matrix_project/eigen_double 128 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/eigen_n128_diagdom/out_float64 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/eigen_n128_diagdom/in_float64
+OK {'max_abs_err': 7.851497230149107e-13, 'rel_err': 2.813966873715706e-14, 'smallest_eig_rel_err': 1.8135996150968985e-14}
+/home/cad03/ese566_projects/nano_matrix_project/eigen_fast 128 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/eigen_n128_diagdom/out_fast32 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/eigen_n128_diagdom/in_float32
+OK {'max_abs_err': 0.0013733314122816864, 'rel_err': 4.922002756308024e-05, 'smallest_eig_rel_err': 4.2060897361276365e-05}
+/home/cad03/ese566_projects/nano_matrix_project/eigen 128 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/eigen_n128_kappa1e2/out_float32 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/eigen_n128_kappa1e2/in_float32
+OK {'max_abs_err': 2.14583414035463e-05, 'rel_err': 2.145834141790803e-05, 'smallest_eig_rel_err': 2.3687308406750396e-05}
+/home/cad03/ese566_projects/nano_matrix_project/eigen_double 128 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/eigen_n128_kappa1e2/out_float64 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/eigen_n128_kappa1e2/in_float64
+OK {'max_abs_err': 2.609024107869118e-14, 'rel_err': 2.609024109615297e-14, 'smallest_eig_rel_err': 2.8622944232442866e-14}
+/home/cad03/ese566_projects/nano_matrix_project/eigen_fast 128 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/eigen_n128_kappa1e2/out_fast32 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/eigen_n128_kappa1e2/in_float32
+OK {'max_abs_err': 4.948116426684024e-05, 'rel_err': 4.948116429995721e-05, 'smallest_eig_rel_err': 5.603392313938542e-05}
+/home/cad03/ese566_projects/nano_matrix_project/eigen 128 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/eigen_n128_kappa1e4/out_float32 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/eigen_n128_kappa1e4/in_float32
+OK {'max_abs_err': 1.681889037852269e-05, 'rel_err': 1.6818890357040124e-05, 'smallest_eig_rel_err': 0.000280165067553256}
+/home/cad03/ese566_projects/nano_matrix_project/eigen_double 128 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/eigen_n128_kappa1e4/out_float64 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/eigen_n128_kappa1e4/in_float64
+OK {'max_abs_err': 2.9976021664879227e-14, 'rel_err': 2.997602162659122e-14, 'smallest_eig_rel_err': 3.4518422017399674e-13}
+/home/cad03/ese566_projects/nano_matrix_project/eigen_fast 128 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/eigen_n128_kappa1e4/out_fast32 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/eigen_n128_kappa1e4/in_float32
+OK {'max_abs_err': 3.9454682397299656e-05, 'rel_err': 3.945468234690467e-05, 'smallest_eig_rel_err': 0.00018295145052519502}
+/home/cad03/ese566_projects/nano_matrix_project/eigen 128 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/eigen_n128_kappa1e6/out_float32 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/eigen_n128_kappa1e6/in_float32
+OK {'max_abs_err': 1.8000780892979407e-05, 'rel_err': 1.800078089618662e-05, 'smallest_eig_rel_err': 0.0192156835637808}
+/home/cad03/ese566_projects/nano_matrix_project/eigen_double 128 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/eigen_n128_kappa1e6/out_float64 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/eigen_n128_kappa1e6/in_float64
+OK {'max_abs_err': 2.609024107869118e-14, 'rel_err': 2.60902410833397e-14, 'smallest_eig_rel_err': 2.673589692740732e-11}
+/home/cad03/ese566_projects/nano_matrix_project/eigen_fast 128 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/eigen_n128_kappa1e6/out_fast32 /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/eigen_n128_kappa1e6/in_float32
+OK {'max_abs_err': 3.98157245391495e-05, 'rel_err': 3.98157245462435e-05, 'smallest_eig_rel_err': 0.1846454998482285}
+| Operation | N | Input | Variant | Status | Median ms | Max abs err | Rel err | Residual max | Smallest-eig rel err | Note |
+|---|---:|---|---|---|---:|---:|---:|---:|---:|---|
+| add | 4096 | random | float32 | OK | 6.756 | 2.98e-08 | 2.76e-08 |  |  |  |
+| add | 4096 | random | float64 | OK | 12.965 | 0.00e+00 | 0.00e+00 |  |  |  |
+| add | 4096 | random | fast32 | OK | 6.755 | 2.98e-08 | 2.76e-08 |  |  |  |
+| trace | 4096 | random | float32 | OK | 0.062 | 1.71e-06 | 2.96e-07 |  |  |  |
+| trace | 4096 | random | float64 | OK | 0.093 | 0.00e+00 | 0.00e+00 |  |  |  |
+| trace | 4096 | random | fast32 | OK | 0.063 | 1.71e-06 | 2.96e-07 |  |  |  |
+| matmul | 1024 | random | float32 | OK | 18.992 | 1.81e-05 | 5.73e-07 |  |  |  |
+| matmul | 1024 | random | float64 | OK | 70.945 | 3.38e-14 | 7.98e-16 |  |  |  |
+| matmul | 1024 | random | fast32 | OK | 22.025 | 1.81e-05 | 5.73e-07 |  |  |  |
+| matmul | 2048 | random | float32 | OK | 109.665 | 4.60e-05 | 8.09e-07 |  |  |  |
+| matmul | 2048 | random | float64 | OK | 546.412 | 7.82e-14 | 1.22e-15 |  |  |  |
+| matmul | 2048 | random | fast32 | OK | 114.446 | 4.60e-05 | 8.09e-07 |  |  |  |
+| inverse | 128 | diagdom (cond=1.60e+00) | float32 | OK | 8.037 | 4.13e-08 | 2.75e-07 | 9.78e-07 |  |  |
+| inverse | 128 | diagdom (cond=1.60e+00) | float64 | OK | 8.574 | 6.94e-17 | 5.38e-16 | 2.33e-15 |  |  |
+| inverse | 128 | diagdom (cond=1.60e+00) | fast32 | OK | 8.664 | 4.13e-08 | 2.75e-07 | 9.78e-07 |  |  |
+| inverse | 128 | kappa1e2 (cond=1.00e+02) | float32 | OK | 9.116 | 4.81e-05 | 1.41e-06 | 2.84e-06 |  |  |
+| inverse | 128 | kappa1e2 (cond=1.00e+02) | float64 | OK | 9.225 | 9.95e-14 | 3.03e-15 | 6.88e-15 |  |  |
+| inverse | 128 | kappa1e2 (cond=1.00e+02) | fast32 | OK | 8.057 | 4.05e-05 | 1.36e-06 | 2.28e-06 |  |  |
+| inverse | 128 | kappa1e4 (cond=1.00e+04) | float32 | OK | 8.710 | 5.60e-02 | 5.36e-05 | 8.60e-05 |  |  |
+| inverse | 128 | kappa1e4 (cond=1.00e+04) | float64 | OK | 10.637 | 1.58e-10 | 1.28e-13 | 1.85e-13 |  |  |
+| inverse | 128 | kappa1e4 (cond=1.00e+04) | fast32 | OK | 8.628 | 5.72e-02 | 5.07e-05 | 9.30e-05 |  |  |
+| inverse | 128 | kappa1e6 (cond=9.99e+05) | float32 | OK | 9.459 | 3.28e+02 | 2.84e-03 | 1.10e-02 |  |  |
+| inverse | 128 | kappa1e6 (cond=9.99e+05) | float64 | OK | 12.137 | 1.07e-06 | 1.12e-11 | 2.54e-11 |  |  |
+| inverse | 128 | kappa1e6 (cond=9.99e+05) | fast32 | OK | 8.737 | 2.62e+02 | 3.16e-03 | 1.05e-02 |  |  |
+| inverse | 256 | diagdom (cond=1.41e+00) | float32 | OK | 22.972 | 2.61e-08 | 4.01e-07 | 1.04e-06 |  |  |
+| inverse | 256 | diagdom (cond=1.41e+00) | float64 | OK | 34.459 | 6.94e-17 | 7.28e-16 | 2.66e-15 |  |  |
+| inverse | 256 | diagdom (cond=1.41e+00) | fast32 | OK | 18.101 | 2.61e-08 | 3.99e-07 | 1.04e-06 |  |  |
+| inverse | 256 | kappa1e2 (cond=1.00e+02) | float32 | OK | 24.493 | 5.42e-05 | 2.04e-06 | 3.57e-06 |  |  |
+| inverse | 256 | kappa1e2 (cond=1.00e+02) | float64 | OK | 32.242 | 1.21e-13 | 4.25e-15 | 8.66e-15 |  |  |
+| inverse | 256 | kappa1e2 (cond=1.00e+02) | fast32 | OK | 23.517 | 6.75e-05 | 1.99e-06 | 3.83e-06 |  |  |
+| inverse | 256 | kappa1e4 (cond=1.00e+04) | float32 | OK | 23.393 | 7.66e-02 | 7.74e-05 | 1.10e-04 |  |  |
+| inverse | 256 | kappa1e4 (cond=1.00e+04) | float64 | OK | 32.600 | 1.63e-10 | 1.99e-13 | 3.27e-13 |  |  |
+| inverse | 256 | kappa1e4 (cond=1.00e+04) | fast32 | OK | 23.536 | 1.11e-01 | 7.64e-05 | 8.86e-05 |  |  |
+| inverse | 256 | kappa1e6 (cond=1.00e+06) | float32 | OK | 27.720 | 4.85e+02 | 4.11e-03 | 6.73e-03 |  |  |
+| inverse | 256 | kappa1e6 (cond=1.00e+06) | float64 | OK | 30.341 | 1.06e-06 | 1.45e-11 | 1.82e-11 |  |  |
+| inverse | 256 | kappa1e6 (cond=1.00e+06) | fast32 | OK | 23.473 | 5.04e+02 | 4.08e-03 | 7.33e-03 |  |  |
+| eigen | 64 | diagdom (cond=1.83e+00) | float32 | OK | 10.100 | 1.34e-04 | 8.88e-06 |  | 5.42e-06 |  |
+| eigen | 64 | diagdom (cond=1.83e+00) | float64 | OK | 14.698 | 1.72e-13 | 1.15e-14 |  | 5.83e-15 |  |
+| eigen | 64 | diagdom (cond=1.83e+00) | fast32 | OK | 11.992 | 2.95e-04 | 1.96e-05 |  | 1.77e-05 |  |
+| eigen | 64 | kappa1e2 (cond=1.00e+02) | float32 | OK | 14.117 | 8.38e-06 | 8.38e-06 |  | 1.32e-05 |  |
+| eigen | 64 | kappa1e2 (cond=1.00e+02) | float64 | OK | 21.194 | 1.34e-14 | 1.34e-14 |  | 1.58e-14 |  |
+| eigen | 64 | kappa1e2 (cond=1.00e+02) | fast32 | OK | 14.558 | 1.94e-05 | 1.94e-05 |  | 2.30e-05 |  |
+| eigen | 64 | kappa1e4 (cond=1.00e+04) | float32 | OK | 17.489 | 7.88e-06 | 7.88e-06 |  | 1.55e-05 |  |
+| eigen | 64 | kappa1e4 (cond=1.00e+04) | float64 | OK | 23.856 | 1.40e-14 | 1.40e-14 |  | 7.36e-14 |  |
+| eigen | 64 | kappa1e4 (cond=1.00e+04) | fast32 | OK | 20.592 | 1.77e-05 | 1.77e-05 |  | 1.81e-04 |  |
+| eigen | 64 | kappa1e6 (cond=1.00e+06) | float32 | OK | 15.693 | 9.89e-06 | 9.89e-06 |  | 2.09e-02 |  |
+| eigen | 64 | kappa1e6 (cond=1.00e+06) | float64 | OK | 21.034 | 1.49e-14 | 1.49e-14 |  | 9.69e-12 |  |
+| eigen | 64 | kappa1e6 (cond=1.00e+06) | fast32 | OK | 14.402 | 1.91e-05 | 1.91e-05 |  | 3.52e-03 |  |
+| eigen | 128 | diagdom (cond=1.60e+00) | float32 | OK | 25.226 | 6.37e-04 | 2.28e-05 |  | 2.16e-05 |  |
+| eigen | 128 | diagdom (cond=1.60e+00) | float64 | OK | 27.792 | 7.85e-13 | 2.81e-14 |  | 1.81e-14 |  |
+| eigen | 128 | diagdom (cond=1.60e+00) | fast32 | OK | 24.892 | 1.37e-03 | 4.92e-05 |  | 4.21e-05 |  |
+| eigen | 128 | kappa1e2 (cond=1.00e+02) | float32 | OK | 28.688 | 2.15e-05 | 2.15e-05 |  | 2.37e-05 |  |
+| eigen | 128 | kappa1e2 (cond=1.00e+02) | float64 | OK | 38.893 | 2.61e-14 | 2.61e-14 |  | 2.86e-14 |  |
+| eigen | 128 | kappa1e2 (cond=1.00e+02) | fast32 | OK | 29.149 | 4.95e-05 | 4.95e-05 |  | 5.60e-05 |  |
+| eigen | 128 | kappa1e4 (cond=1.00e+04) | float32 | OK | 36.227 | 1.68e-05 | 1.68e-05 |  | 2.80e-04 |  |
+| eigen | 128 | kappa1e4 (cond=1.00e+04) | float64 | OK | 52.402 | 3.00e-14 | 3.00e-14 |  | 3.45e-13 |  |
+| eigen | 128 | kappa1e4 (cond=1.00e+04) | fast32 | OK | 26.434 | 3.95e-05 | 3.95e-05 |  | 1.83e-04 |  |
+| eigen | 128 | kappa1e6 (cond=9.99e+05) | float32 | OK | 32.557 | 1.80e-05 | 1.80e-05 |  | 1.92e-02 |  |
+| eigen | 128 | kappa1e6 (cond=9.99e+05) | float64 | OK | 62.393 | 2.61e-14 | 2.61e-14 |  | 2.67e-11 |  |
+| eigen | 128 | kappa1e6 (cond=9.99e+05) | fast32 | OK | 26.518 | 3.98e-05 | 3.98e-05 |  | 1.85e-01 |  |
+Saved /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision/runs/precision.csv
+2026-10-23T17:35:30-04:00
+Saved stage: /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/precision

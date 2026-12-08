@@ -1,0 +1,8 @@
+mode,n,status,exit_code,timeout_s,whole_process_s,estimated_buffer_bytes,min_observed_available_bytes,max_observed_system_swap_used_bytes,system_swapin_pages_delta,system_swapout_pages_delta,solve_wall_ms,device_timeline_ms,solve_with_output_ms,log
+memory,20736,MEMORY_OK,0,45,1.472,3439854224,1750659072,1528815616,105,0,,,,memory_n20736.log
+memory,26112,MEMORY_ERROR,3,45,1.758,5454693176,1668919296,1528553472,8,0,,,,memory_n26112.log
+memory,23296,MEMORY_OK,0,45,2.009,4341629664,775127040,1528553472,2718,0,,,,memory_n23296.log
+memory,24576,MEMORY_ERROR,3,45,1.471,4831838984,1931276288,1517281280,151,0,,,,memory_n24576.log
+memory,23808,MEMORY_ERROR,3,45,1.321,4534567664,2375487488,1515970560,4,0,,,,memory_n23808.log
+memory,23552,MEMORY_ERROR,3,45,1.272,4437574376,2367819776,1515970560,16,0,,,,memory_n23552.log
+full,23296,MEMORY_ERROR,1,120,14.974,4341629664,2021031936,1515970560,395,0,,,,full_n23296.log

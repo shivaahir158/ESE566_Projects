@@ -1,0 +1,26 @@
+fnn mode=train precision_build=float32
+device name="Orin" cc=8.7 sms=8 mem_total_mib=7546 mem_free_mib=3513
+normalize channel=0 mean=0.4915 std=0.2472
+normalize channel=1 mean=0.4821 std=0.2437
+normalize channel=2 mean=0.4464 std=0.2617
+data dataset=cifar10 train_pool=45000 val=5000 test=10000 dim=3072 classes=10 load_ms=1431 mode=gpu
+loaded checkpoint /home/CAD04/ese566/fnn_project_v1/fnn_project/result-FNN_Fri Nov 13 02:46:02 PM EST 2026/checkpoints/inc_base.ckpt
+network params=4206602 device_bytes=55214208 dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu
+pool base=1999 replay=0 range=35000:45000 classes=3,5
+EPOCH epoch=1 lr=0.00200 steps=15 train_loss=1.3782 train_acc=0.6021 val_loss=8.7895 val_acc=0.1942 epoch_ms=105.3 step_ms=7.021 images_per_s=18231
+EPOCH epoch=2 lr=0.00200 steps=15 train_loss=0.6244 train_acc=0.7578 val_loss=11.7993 val_acc=0.1568 epoch_ms=93.5 step_ms=6.234 images_per_s=20533
+EPOCH epoch=3 lr=0.00200 steps=15 train_loss=0.3240 train_acc=0.8771 val_loss=12.0039 val_acc=0.1550 epoch_ms=93.0 step_ms=6.200 images_per_s=20646
+EPOCH epoch=4 lr=0.00200 steps=15 train_loss=0.1729 train_acc=0.9474 val_loss=11.8979 val_acc=0.1534 epoch_ms=96.5 step_ms=6.434 images_per_s=19895
+EPOCH epoch=5 lr=0.00200 steps=15 train_loss=0.1123 train_acc=0.9839 val_loss=11.8203 val_acc=0.1546 epoch_ms=92.9 step_ms=6.196 images_per_s=20658
+RESULT exp=inc_skew_new dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu epochs=5 lr=0.002 | train_s=0.481 step_ms=6.4169 images_per_s=19947 val_acc=0.1546 best_val_acc=0.1942 test_loss=12.1115 test_acc=0.1440 test_eval_ms=184.7
+CONFUSION class=airplane 62 2 0 586 0 341 0 0 6 3 | class_acc=0.0620
+CONFUSION class=automobile 3 31 0 616 0 349 0 0 1 0 | class_acc=0.0310
+CONFUSION class=bird 6 0 0 541 0 453 0 0 0 0 | class_acc=0.0000
+CONFUSION class=cat 0 0 0 633 0 367 0 0 0 0 | class_acc=0.6330
+CONFUSION class=deer 0 0 0 534 1 465 0 0 0 0 | class_acc=0.0010
+CONFUSION class=dog 0 0 0 337 0 663 0 0 0 0 | class_acc=0.6630
+CONFUSION class=frog 0 0 0 667 0 331 2 0 0 0 | class_acc=0.0020
+CONFUSION class=horse 0 0 0 401 0 593 0 6 0 0 | class_acc=0.0060
+CONFUSION class=ship 5 1 0 627 0 334 0 0 32 1 | class_acc=0.0320
+CONFUSION class=truck 1 4 0 617 0 368 0 0 0 10 | class_acc=0.0100
+exit_code=0

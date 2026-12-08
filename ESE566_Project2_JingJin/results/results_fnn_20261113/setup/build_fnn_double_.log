@@ -1,0 +1,117 @@
+nvcc -O3 -std=c++17 -arch=sm_87 -Xptxas=-v -Xcompiler -fopenmp -DTILE=16 -DUSE_DOUBLE  fnn.cu -o fnn_double -lgomp
+fnn.cu(213): warning #177-D: variable "tc" was declared but never referenced
+          bool tc = false;
+               ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+fnn.cu(72): warning #177-D: function "pad4" was declared but never referenced
+  static int pad4(int x) { return (x + 3) / 4 * 4; }
+             ^
+
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_ZN3gpu9k_to_halfEPKdP6__halfmd' for 'sm_87'
+ptxas info    : Function properties for _ZN3gpu9k_to_halfEPKdP6__halfmd
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 12 registers, used 0 barriers, 384 bytes cmem[0]
+ptxas info    : Compile time = 5.702 ms
+ptxas info    : Compiling entry function '_ZN3gpu15k_gather_labelsEPKiS1_Pii' for 'sm_87'
+ptxas info    : Function properties for _ZN3gpu15k_gather_labelsEPKiS1_Pii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 10 registers, used 0 barriers, 380 bytes cmem[0]
+ptxas info    : Compile time = 2.594 ms
+ptxas info    : Compiling entry function '_ZN3gpu8k_gatherEPKdPKiPdii' for 'sm_87'
+ptxas info    : Function properties for _ZN3gpu8k_gatherEPKdPKiPdii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 16 registers, used 0 barriers, 384 bytes cmem[0]
+ptxas info    : Compile time = 13.246 ms
+ptxas info    : Compiling entry function '_ZN3gpu5k_sgdEPdPKdS0_mdddd' for 'sm_87'
+ptxas info    : Function properties for _ZN3gpu5k_sgdEPdPKdS0_mdddd
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 18 registers, used 0 barriers, 416 bytes cmem[0]
+ptxas info    : Compile time = 4.335 ms
+ptxas info    : Compiling entry function '_ZN3gpu8k_colsumEPKdPdii' for 'sm_87'
+ptxas info    : Function properties for _ZN3gpu8k_colsumEPKdPdii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 0 barriers, 376 bytes cmem[0]
+ptxas info    : Compile time = 13.665 ms
+ptxas info    : Compiling entry function '_ZN3gpu16k_softmax_threadEPKdPKiPdiidS4_PiS5_i' for 'sm_87'
+ptxas info    : Function properties for _ZN3gpu16k_softmax_threadEPKdPKiPdiidS4_PiS5_i
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 0 barriers, 420 bytes cmem[0], 168 bytes cmem[2]
+ptxas info    : Compile time = 60.368 ms
+ptxas info    : Compiling entry function '_ZN3gpu14k_softmax_warpEPKdPKiPdiidS4_PiS5_i' for 'sm_87'
+ptxas info    : Function properties for _ZN3gpu14k_softmax_warpEPKdPKiPdiidS4_PiS5_i
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 36 registers, used 0 barriers, 420 bytes cmem[0], 168 bytes cmem[2]
+ptxas info    : Compile time = 86.007 ms
+ptxas info    : Compiling entry function '_ZN3gpu14k_act_backwardEPKdS1_PdP6__halfmi' for 'sm_87'
+ptxas info    : Function properties for _ZN3gpu14k_act_backwardEPKdS1_PdP6__halfmi
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 17 registers, used 0 barriers, 396 bytes cmem[0]
+ptxas info    : Compile time = 12.385 ms
+ptxas info    : Compiling entry function '_ZN3gpu10k_bias_actEPKdS1_PdP6__halfmiii' for 'sm_87'
+ptxas info    : Function properties for _ZN3gpu10k_bias_actEPKdS1_PdP6__halfmiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 22 registers, used 0 barriers, 404 bytes cmem[0], 256 bytes cmem[2]
+ptxas info    : Compile time = 32.439 ms
+ptxas info    : Compiling entry function '_ZN3gpu10k_gemm_regILb1ELb1EEEviiiPKdiS2_iPdiiS2_S3_ii' for 'sm_87'
+ptxas info    : Function properties for _ZN3gpu10k_gemm_regILb1ELb1EEEviiiPKdiS2_iPdiiS2_S3_ii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 80 registers, used 1 barriers, 17024 bytes smem, 440 bytes cmem[0], 256 bytes cmem[2]
+ptxas info    : Compile time = 316.283 ms
+ptxas info    : Compiling entry function '_ZN3gpu10k_gemm_regILb0ELb1EEEviiiPKdiS2_iPdiiS2_S3_ii' for 'sm_87'
+ptxas info    : Function properties for _ZN3gpu10k_gemm_regILb0ELb1EEEviiiPKdiS2_iPdiiS2_S3_ii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 17024 bytes smem, 440 bytes cmem[0], 256 bytes cmem[2]
+ptxas info    : Compile time = 309.357 ms
+ptxas info    : Compiling entry function '_ZN3gpu10k_gemm_regILb1ELb0EEEviiiPKdiS2_iPdiiS2_S3_ii' for 'sm_87'
+ptxas info    : Function properties for _ZN3gpu10k_gemm_regILb1ELb0EEEviiiPKdiS2_iPdiiS2_S3_ii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 17024 bytes smem, 440 bytes cmem[0], 256 bytes cmem[2]
+ptxas info    : Compile time = 315.187 ms
+ptxas info    : Compiling entry function '_ZN3gpu10k_gemm_regILb0ELb0EEEviiiPKdiS2_iPdiiS2_S3_ii' for 'sm_87'
+ptxas info    : Function properties for _ZN3gpu10k_gemm_regILb0ELb0EEEviiiPKdiS2_iPdiiS2_S3_ii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 80 registers, used 1 barriers, 17024 bytes smem, 440 bytes cmem[0], 256 bytes cmem[2]
+ptxas info    : Compile time = 315.289 ms
+ptxas info    : Compiling entry function '_ZN3gpu12k_gemm_tiledILb1ELb1EEEviiiPKdiS2_iPdiiS2_S3_ii' for 'sm_87'
+ptxas info    : Function properties for _ZN3gpu12k_gemm_tiledILb1ELb1EEEviiiPKdiS2_iPdiiS2_S3_ii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 27 registers, used 1 barriers, 4352 bytes smem, 440 bytes cmem[0], 256 bytes cmem[2]
+ptxas info    : Compile time = 23.528 ms
+ptxas info    : Compiling entry function '_ZN3gpu12k_gemm_tiledILb0ELb1EEEviiiPKdiS2_iPdiiS2_S3_ii' for 'sm_87'
+ptxas info    : Function properties for _ZN3gpu12k_gemm_tiledILb0ELb1EEEviiiPKdiS2_iPdiiS2_S3_ii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 26 registers, used 1 barriers, 4352 bytes smem, 440 bytes cmem[0], 256 bytes cmem[2]
+ptxas info    : Compile time = 21.629 ms
+ptxas info    : Compiling entry function '_ZN3gpu12k_gemm_tiledILb1ELb0EEEviiiPKdiS2_iPdiiS2_S3_ii' for 'sm_87'
+ptxas info    : Function properties for _ZN3gpu12k_gemm_tiledILb1ELb0EEEviiiPKdiS2_iPdiiS2_S3_ii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 29 registers, used 1 barriers, 4352 bytes smem, 440 bytes cmem[0], 256 bytes cmem[2]
+ptxas info    : Compile time = 22.360 ms
+ptxas info    : Compiling entry function '_ZN3gpu12k_gemm_tiledILb0ELb0EEEviiiPKdiS2_iPdiiS2_S3_ii' for 'sm_87'
+ptxas info    : Function properties for _ZN3gpu12k_gemm_tiledILb0ELb0EEEviiiPKdiS2_iPdiiS2_S3_ii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 26 registers, used 1 barriers, 4352 bytes smem, 440 bytes cmem[0], 256 bytes cmem[2]
+ptxas info    : Compile time = 21.660 ms
+ptxas info    : Compiling entry function '_ZN3gpu12k_gemm_naiveILb1ELb1EEEviiiPKdiS2_iPdiiS2_S3_ii' for 'sm_87'
+ptxas info    : Function properties for _ZN3gpu12k_gemm_naiveILb1ELb1EEEviiiPKdiS2_iPdiiS2_S3_ii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 0 barriers, 440 bytes cmem[0], 256 bytes cmem[2]
+ptxas info    : Compile time = 35.992 ms
+ptxas info    : Compiling entry function '_ZN3gpu12k_gemm_naiveILb0ELb1EEEviiiPKdiS2_iPdiiS2_S3_ii' for 'sm_87'
+ptxas info    : Function properties for _ZN3gpu12k_gemm_naiveILb0ELb1EEEviiiPKdiS2_iPdiiS2_S3_ii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 36 registers, used 0 barriers, 440 bytes cmem[0], 256 bytes cmem[2]
+ptxas info    : Compile time = 31.911 ms
+ptxas info    : Compiling entry function '_ZN3gpu12k_gemm_naiveILb1ELb0EEEviiiPKdiS2_iPdiiS2_S3_ii' for 'sm_87'
+ptxas info    : Function properties for _ZN3gpu12k_gemm_naiveILb1ELb0EEEviiiPKdiS2_iPdiiS2_S3_ii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 0 barriers, 440 bytes cmem[0], 256 bytes cmem[2]
+ptxas info    : Compile time = 38.850 ms
+ptxas info    : Compiling entry function '_ZN3gpu12k_gemm_naiveILb0ELb0EEEviiiPKdiS2_iPdiiS2_S3_ii' for 'sm_87'
+ptxas info    : Function properties for _ZN3gpu12k_gemm_naiveILb0ELb0EEEviiiPKdiS2_iPdiiS2_S3_ii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 40 registers, used 0 barriers, 440 bytes cmem[0], 256 bytes cmem[2]
+ptxas info    : Compile time = 36.372 ms

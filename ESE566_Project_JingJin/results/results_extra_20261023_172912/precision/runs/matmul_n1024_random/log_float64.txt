@@ -1,0 +1,7 @@
+operation=matmul N=1024 precision=float64 device=Orin
+tile=16 grid=64,64
+run=1 solve_wall_ms=104.306035 device_timeline_ms=104.287102 solve_with_output_ms=105.807428
+run=2 solve_wall_ms=70.945323 device_timeline_ms=70.928032 solve_with_output_ms=72.451068
+run=3 solve_wall_ms=68.095716 device_timeline_ms=68.079102 solve_with_output_ms=69.622292
+best_solve_wall_ms=68.095716
+output_first=3.1954305666874094 output_last=0.015709961718036514

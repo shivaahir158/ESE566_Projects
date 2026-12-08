@@ -1,0 +1,39 @@
+Stage: shared
+Architecture: sm_87
+Repeats: 3
+Extra flags: -Xptxas=-v
+2026-10-23T16:13:46-04:00
+2026-10-23T16:13:46-04:00
+make -B matmul ARCH=sm_87 TILE=16 THREADS=256 BLOCKS=0 REPEATS=3
+/home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/matmul 512
+OK
+/home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/matmul 1024
+OK
+/home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/matmul 2048
+OK
+make -B matmul_naive ARCH=sm_87 TILE=16 THREADS=256 BLOCKS=0 REPEATS=3
+/home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/matmul_naive 512
+OK
+/home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/matmul_naive 1024
+OK
+/home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/matmul_naive 2048
+OK
+Saved /home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/results_20261023_160950/shared/matmul/timings.csv
+2026-10-23T16:13:52-04:00
+make -B transpose ARCH=sm_87 TILE=16 THREADS=256 BLOCKS=0 REPEATS=3
+/home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/transpose 512
+OK
+/home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/transpose 1024
+OK
+/home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/transpose 2048
+OK
+make -B transpose_naive ARCH=sm_87 TILE=16 THREADS=256 BLOCKS=0 REPEATS=3
+/home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/transpose_naive 512
+OK
+/home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/transpose_naive 1024
+OK
+/home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/transpose_naive 2048
+OK
+Saved /home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/results_20261023_160950/shared/transpose/timings.csv
+2026-10-23T16:13:56-04:00
+Saved stage: /home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/results_20261023_160950/shared

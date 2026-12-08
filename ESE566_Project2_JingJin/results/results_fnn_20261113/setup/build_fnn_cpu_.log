@@ -1,0 +1,1 @@
+g++ -O3 -std=c++17 -fopenmp -DCPU_ONLY -x c++ fnn.cu -o fnn_cpu

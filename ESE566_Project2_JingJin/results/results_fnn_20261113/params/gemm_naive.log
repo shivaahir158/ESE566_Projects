@@ -1,0 +1,11 @@
+fnn mode=train precision_build=float32
+device name="Orin" cc=8.7 sms=8 mem_total_mib=7546 mem_free_mib=5107
+normalize channel=0 mean=0.4915 std=0.2472
+normalize channel=1 mean=0.4821 std=0.2437
+normalize channel=2 mean=0.4464 std=0.2617
+data dataset=cifar10 train_pool=45000 val=5000 test=10000 dim=3072 classes=10 load_ms=1400 mode=gpu
+network params=4206602 device_bytes=55214208 dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=naive tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu
+pool base=45000 replay=0 range=0:45000 classes=all
+EPOCH epoch=1 lr=0.01000 steps=300 train_loss=1.7012 train_acc=0.4111 val_loss=1.5013 val_acc=0.4720 epoch_ms=7716.6 step_ms=25.722 images_per_s=4976
+RESULT exp=gemm dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=naive tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu epochs=1 lr=0.01 | train_s=7.717 step_ms=25.7218 images_per_s=4976 val_acc=0.4720 best_val_acc=0.4720 test_loss=1.4946 test_acc=0.4755 test_eval_ms=605.9
+exit_code=0

@@ -1,0 +1,8 @@
+fnn mode=eval precision_build=float32
+device name="Orin" cc=8.7 sms=8 mem_total_mib=7546 mem_free_mib=3522
+normalize channel=0 mean=0.2858 std=0.3529
+data dataset=fashion train_pool=55000 val=5000 test=10000 dim=784 classes=10 load_ms=379 mode=gpu
+RESULT exp=infer_fashion dataset=fashion hidden=1024x1024 batch=256 precision=eval gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu infer=fp32 | test_acc=0.8900 test_loss=0.3148 eval_ms=78.44 images_per_s=127484
+RESULT exp=infer_fashion dataset=fashion hidden=1024x1024 batch=256 precision=eval gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu infer=fp16 | test_acc=0.8900 test_loss=0.3148 eval_ms=47.79 images_per_s=209270
+RESULT exp=infer_fashion dataset=fashion hidden=1024x1024 batch=256 precision=eval gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu infer=int8 | test_acc=0.8908 test_loss=0.3147 eval_ms=60.06 images_per_s=166489
+exit_code=0

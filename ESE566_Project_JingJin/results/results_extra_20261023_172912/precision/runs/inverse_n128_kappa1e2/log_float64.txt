@@ -1,0 +1,7 @@
+operation=inverse N=128 precision=float64 device=Orin
+threads=256 blocks=64
+run=1 solve_wall_ms=7.155873 device_timeline_ms=7.146016 solve_with_output_ms=7.259294
+run=2 solve_wall_ms=9.224898 device_timeline_ms=9.215840 solve_with_output_ms=9.271072
+run=3 solve_wall_ms=9.268608 device_timeline_ms=9.259328 solve_with_output_ms=9.314079
+best_solve_wall_ms=7.155873
+output_first=16.539341897567947 output_last=20.465297130410161

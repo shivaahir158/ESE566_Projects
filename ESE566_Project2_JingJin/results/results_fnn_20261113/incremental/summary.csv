@@ -1,0 +1,7 @@
+exp,dataset,hidden,batch,precision,gemm,tile,fused,fast_math,act,softmax,data,threads,blocks,build,epochs,lr,train_s,step_ms,images_per_s,val_acc,best_val_acc,test_loss,test_acc,test_eval_ms
+inc_base,cifar10,1024x1024,128,fp32,reg,16,1,1,relu,warp,gpu,256,0,gpu,20,0.01,28.38,5.198,2.462e+04,0.5468,0.5498,1.916,0.5452,169
+inc_finetune_new,cifar10,1024x1024,128,fp32,reg,16,1,1,relu,warp,gpu,256,0,gpu,5,0.002,2.083,5.341,2.397e+04,0.5392,0.5392,1.634,0.529,172.7
+inc_finetune_replay,cifar10,1024x1024,128,fp32,reg,16,1,1,relu,warp,gpu,256,0,gpu,5,0.002,4.101,5.258,2.434e+04,0.5456,0.5468,1.637,0.5365,173
+inc_scratch,cifar10,1024x1024,128,fp32,reg,16,1,1,relu,warp,gpu,256,0,gpu,20,0.01,36.48,5.197,2.463e+04,0.5688,0.5688,1.842,0.5669,173.3
+inc_skew_new,cifar10,1024x1024,128,fp32,reg,16,1,1,relu,warp,gpu,256,0,gpu,5,0.002,0.481,6.417,1.995e+04,0.1546,0.1942,12.11,0.144,184.7
+inc_skew_replay,cifar10,1024x1024,128,fp32,reg,16,1,1,relu,warp,gpu,256,0,gpu,5,0.002,1.489,5.514,2.321e+04,0.5342,0.5346,1.99,0.5213,195.4

@@ -1,0 +1,9 @@
+fnn mode=memory precision_build=float32
+NvMapMemAllocInternalTagged failed: error 12
+Failed ioctlCmd: 1075858947
+NvMapMemHandleAlloc failed: error 12
+NvMapMemAllocInternalTagged failed: error 12
+Failed ioctlCmd: 1075858947
+NvMapMemHandleAlloc failed: error 12
+device name="Orin" cc=8.7 sms=8 mem_total_mib=7546 mem_free_mib=4113
+ALLOC_FAILED bytes=1677721600 where=momentum

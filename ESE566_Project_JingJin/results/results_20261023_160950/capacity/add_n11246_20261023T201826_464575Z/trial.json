@@ -1,0 +1,30 @@
+{
+  "op": "add",
+  "size": 11246,
+  "tile": 16,
+  "threads": 256,
+  "blocks": 0,
+  "repeats": 1,
+  "arch": "sm_87",
+  "timeout": 900,
+  "reserve_mib": 768,
+  "dry_run": false,
+  "output": "/home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/results_20261023_160950/capacity",
+  "timestamp_utc": "20261023T201826_464575Z",
+  "estimated_buffer_bytes": 3035340384,
+  "verification": "NOT_PERFORMED",
+  "status": "NOT_ATTEMPTED_MEMORY_BUDGET",
+  "build_command": [
+    "make",
+    "-B",
+    "add",
+    "ARCH=sm_87",
+    "TILE=16",
+    "THREADS=256",
+    "BLOCKS=0",
+    "REPEATS=1"
+  ],
+  "extra_flags": "",
+  "available_before_bytes": 3320795136,
+  "estimated_budget_bytes": 2515488768
+}

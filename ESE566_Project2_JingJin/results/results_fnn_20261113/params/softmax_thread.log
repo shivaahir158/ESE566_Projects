@@ -1,0 +1,18 @@
+fnn mode=train precision_build=float32
+device name="Orin" cc=8.7 sms=8 mem_total_mib=7546 mem_free_mib=5047
+normalize channel=0 mean=0.4915 std=0.2472
+normalize channel=1 mean=0.4821 std=0.2437
+normalize channel=2 mean=0.4464 std=0.2617
+data dataset=cifar10 train_pool=45000 val=5000 test=10000 dim=3072 classes=10 load_ms=1309 mode=gpu
+network params=4206602 device_bytes=55214208 dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=thread data=gpu threads=256 blocks=0 build=gpu
+pool base=45000 replay=0 range=0:45000 classes=all
+EPOCH epoch=1 lr=0.01000 steps=300 train_loss=1.7009 train_acc=0.4115 val_loss=1.5080 val_acc=0.4734 epoch_ms=2085.9 step_ms=6.953 images_per_s=18410
+RESULT exp=softmax dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=thread data=gpu threads=256 blocks=0 build=gpu epochs=1 lr=0.01 | train_s=2.086 step_ms=6.9529 images_per_s=18410 val_acc=0.4734 best_val_acc=0.4734 test_loss=1.4944 test_acc=0.4744 test_eval_ms=204.1
+RESULT exp=profile dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=thread data=gpu threads=256 blocks=0 build=gpu phase=data | ms_per_step=0.1783 share=0.023
+RESULT exp=profile dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=thread data=gpu threads=256 blocks=0 build=gpu phase=fwd_gemm | ms_per_step=3.2212 share=0.412
+RESULT exp=profile dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=thread data=gpu threads=256 blocks=0 build=gpu phase=fwd_elementwise | ms_per_step=0.0000 share=0.000
+RESULT exp=profile dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=thread data=gpu threads=256 blocks=0 build=gpu phase=softmax_loss | ms_per_step=0.1068 share=0.014
+RESULT exp=profile dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=thread data=gpu threads=256 blocks=0 build=gpu phase=bwd_gemm | ms_per_step=2.6461 share=0.339
+RESULT exp=profile dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=thread data=gpu threads=256 blocks=0 build=gpu phase=bwd_elementwise | ms_per_step=0.5089 share=0.065
+RESULT exp=profile dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=thread data=gpu threads=256 blocks=0 build=gpu phase=update | ms_per_step=1.1540 share=0.148
+exit_code=0

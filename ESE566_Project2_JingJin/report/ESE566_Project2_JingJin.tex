@@ -1,0 +1,744 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage[scaled=0.92]{helvet}
+\usepackage{courier}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\x}{$\times$}
+\captionsetup{font=small,labelfont=bf}
+\setlength{\tabcolsep}{5pt}
+
+\title{A Feedforward Neural Network in CUDA C on the Jetson Orin Nano Super}
+\author{Jing Jin \\ ESE 566, Project 2}
+\date{November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A multilayer feedforward neural network (FNN) for image classification was implemented in CUDA C
+on a Jetson Orin Nano Super, using the matrix kernels of Project~1 for all matrix work. The network is
+trained with backpropagation and mini-batch stochastic gradient descent, validated on held-out
+images, tested on the CIFAR-10 and Fashion-MNIST benchmarks, and retrained incrementally when new
+data arrives. A $3072$--$1024$--$1024$--$10$ network reaches 56.4\% test accuracy on CIFAR-10 and
+89.0\% on Fashion-MNIST, training 30 CIFAR-10 epochs in 54~s. Classifying a single image takes
+1.30~ms in FP32 and 0.30~ms with INT8 weights and activations, with unchanged accuracy. The
+register-tiled GEMM from Project~1 is 3.5\x\ faster than a shared-memory tiled GEMM in training,
+mixed-precision training on Tensor Cores is 1.5\x\ faster than FP32 at a 0.4-point accuracy cost,
+and the largest trainable network has two hidden layers of 18\,944 units (417 million parameters).
+\end{abstract}
+
+% =====================================================================
+\section{Objective and platform}
+
+The project implements, trains, and evaluates an FNN in CUDA C that (1) classifies images of
+objects, animals, and vehicles, (2) is trained with backpropagation, (3) uses image benchmarks,
+(4) is validated, and (5) is retrained incrementally when new training data becomes available. Its
+execution time is studied for increasing matrix sizes, the largest usable size, the launch and
+memory parameters of the kernels, and the additional techniques (a)--(f) of the assignment.
+
+\begin{table}[H]
+\centering\small
+\caption{Platform used for all measurements in this report.}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Component & Configuration \\
+\midrule
+Board & NVIDIA Jetson Orin Nano Super developer kit (lab board CAD04) \\
+GPU & Ampere, compute capability 8.7, 8 SMs, 1024 CUDA cores, 32 Tensor Cores \\
+Memory & 7.4 GiB LPDDR5 shared by CPU and GPU \\
+Power mode & 25~W (\code{nvpmodel -q}); CPU cores at 1.344~GHz (tegrastats) \\
+Software & CUDA 12.6, \code{-arch=sm_87 -O3}; host code with GCC and OpenMP \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+This board ran in the 25~W power mode, not MAXN\_SUPER as in Project~1, so absolute times are not
+directly comparable with Project~1. In this mode the GPU clock is limited to 918~MHz (as reported by
+\code{jetson_clocks --show} on a lab board in the same mode). At 918~MHz, the FP32 peak is about
+$2\times1024\times0.918\times10^9 \approx 1.88$~TFLOP/s. All comparisons below are made within this
+configuration.
+
+% =====================================================================
+\section{Design}
+
+\subsection{Network and training}
+
+Each image is flattened to a row of $D$ values ($D=3072$ for $32\times32$ RGB CIFAR-10 images,
+784 for $28\times28$ Fashion-MNIST) and standardized per color channel with the mean and standard
+deviation of the training images. For a mini-batch $X$ of $B$ images and layers $l=1,\dots,L$:
+\begin{align*}
+\text{forward:}\quad & Z_l = A_{l-1}W_l + b_l,\quad A_l=\mathrm{act}(Z_l),\quad A_0=X,\quad
+P=\mathrm{softmax}(Z_L)\\
+\text{loss:}\quad & \mathcal{L} = -\tfrac{1}{B}\textstyle\sum_i \log P_{i,y_i}\\
+\text{backward:}\quad & dZ_L = (P-Y)/B,\quad dW_l = A_{l-1}^{T} dZ_l,\quad db_l=\textstyle\sum_i (dZ_l)_{i,:},\\
+& dA_{l-1} = dZ_l\,W_l^{T},\quad dZ_{l-1} = dA_{l-1}\odot \mathrm{act}'(A_{l-1})\\
+\text{update:}\quad & V \leftarrow \mu V + dW + \lambda W,\quad W\leftarrow W - \eta V
+\end{align*}
+The default network has two hidden layers of 1024 ReLU units and 10 softmax outputs
+(4.2 million parameters). Training uses batch $B=128$ (the last partial batch of each shuffled epoch
+is dropped), learning rate $\eta=0.01$ halved every 10 epochs, momentum $\mu=0.9$, weight decay
+$\lambda=5\times10^{-4}$, and He initialization. The last 5000 training images form the validation set;
+the official test set is evaluated once, after training.
+
+\subsection{Mapping to the Project~1 kernels}
+
+Every matrix product in training is one of three GEMM forms, which the same kernels compute without
+transposing memory: transposed operands are read in a different order while they are loaded into
+shared memory.
+
+\begin{table}[H]
+\centering\small
+\caption{GEMMs per layer ($M\times K$ times $K\times N$), for the $l$-th layer with $n_{in}$ inputs
+and $n_{out}$ outputs.}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Operation & Form & $M\times N\times K$ & Used for \\
+\midrule
+$Z_l = A_{l-1} W_l$ & $A\,B$ & $B\times n_{out}\times n_{in}$ & forward pass \\
+$dW_l = A_{l-1}^T dZ_l$ & $A^T B$ & $n_{in}\times n_{out}\times B$ & weight gradient \\
+$dA_{l-1} = dZ_l W_l^T$ & $A\,B^T$ & $B\times n_{in}\times n_{out}$ & input gradient (not needed for $l=1$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{Kernels and their origin.}
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+Kernel & Description \\
+\midrule
+GEMM, three versions & naive (global memory), shared-memory tiled ($8/16/32$ tiles, optional
+unrolling), and register-tiled ($64\times64$ block tile, $4\times4$ outputs per thread), from
+Project~1, extended to transposed operands and a fused epilogue that adds the bias and applies the
+activation \\
+Softmax + cross-entropy & one warp per row with shuffle reductions (or one thread per row), loss
+and correct-prediction counts accumulated on the device \\
+Bias gradient, update, gather & column sums; SGD with momentum; batch gather from the device-resident
+dataset (grid-stride loops from Project~1) \\
+Tensor Core GEMM & WMMA $16\times16\times16$ FP16 fragments with FP32 accumulation (mixed precision,
+FP16 inference) \\
+INT8 GEMM & \code{__dp4a} on packed int8 operands with int32 accumulation, fused dequantization,
+bias, ReLU and requantization (INT8 inference) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The same network code also compiles for the CPU (OpenMP), which provides the reference for testing
+the GPU kernels and the CPU baseline for speedups.
+
+% =====================================================================
+\section{Correctness}
+
+\begin{itemize}
+\item \textbf{Kernel self-test.} 254 checks compare every GPU kernel with the CPU implementation:
+  all GEMM versions and transpose combinations at odd sizes (e.g.\ $130\times70\times129$) with all
+  epilogues, the three activations, both softmax mappings, reductions, the update, the Tensor Core
+  GEMM and the INT8 kernels. All 254 pass.
+\item \textbf{Gradient check.} Backpropagation gradients of a small network are compared with
+  central finite differences of the loss for every weight and bias (107 parameters).
+\end{itemize}
+
+\begin{table}[H]
+\centering\small
+\caption{Gradient check on the GPU: analytic gradients against central differences.}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Activation & float64 max abs.\ error & float64 max rel.\ error & float32 max abs.\ error & Result \\
+\midrule
+tanh    & $2.3\times10^{-10}$ & $3.8\times10^{-6}$ & $1.2\times10^{-5}$ & pass \\
+sigmoid & $2.3\times10^{-10}$ & $7.3\times10^{-6}$ & $8.8\times10^{-6}$ & pass \\
+ReLU    & $2.1\times10^{-10}$ & $1.7\times10^{-7}$ & $9.5\times10^{-6}$ & pass \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In float64, the analytic and numerical gradients agree to $2\times10^{-10}$, the round-off level of a
+central difference with step $10^{-6}$. This confirms that the backward pass is the exact derivative of
+the forward pass.
+
+% =====================================================================
+\section{Classification, benchmarks, and validation (items 1--4)}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=0.48\textwidth, height=5.4cm, xlabel={Epoch}, ylabel={Accuracy (\%)},
+  ymin=40, ymax=101, legend pos=south east, legend style={font=\scriptsize}, grid=major,
+  grid style={gray!25}, tick label style={font=\scriptsize}, label style={font=\small}]
+\addplot+[mark=none, thick] coordinates {(1,41.9) (2,53.1) (3,58.7) (4,63.6) (5,67.5) (6,71.6) (7,75.3) (8,78.7) (9,82.1) (10,84.5) (11,93.8) (12,96.3) (13,97.5) (14,98.3) (15,98.8) (16,99.3) (17,99.5) (18,99.7) (19,99.8) (20,99.9) (21,100.0) (22,100.0) (23,100.0) (24,100.0) (25,100.0) (26,100.0) (27,100.0) (28,100.0) (29,100.0) (30,100.0)};
+\addlegendentry{training}
+\addplot+[mark=none, thick] coordinates {(1,46.8) (2,48.5) (3,51.8) (4,51.7) (5,53.3) (6,53.3) (7,52.6) (8,52.5) (9,52.7) (10,53.8) (11,55.4) (12,55.9) (13,56.2) (14,55.9) (15,56.6) (16,56.2) (17,56.6) (18,56.1) (19,55.8) (20,56.9) (21,56.9) (22,56.9) (23,56.7) (24,56.8) (25,56.7) (26,56.6) (27,56.8) (28,56.5) (29,56.6) (30,56.8)};
+\addlegendentry{validation}
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[width=0.48\textwidth, height=5.4cm, xlabel={Epoch}, ylabel={Cross-entropy loss},
+  ymin=0, legend pos=north east, legend style={font=\scriptsize}, grid=major, grid style={gray!25},
+  tick label style={font=\scriptsize}, label style={font=\small}]
+\addplot+[mark=none, thick] coordinates {(1,1.675) (2,1.344) (3,1.187) (4,1.057) (5,0.938) (6,0.832) (7,0.730) (8,0.623) (9,0.541) (10,0.471) (11,0.242) (12,0.168) (13,0.132) (14,0.108) (15,0.089) (16,0.072) (17,0.061) (18,0.052) (19,0.046) (20,0.040) (21,0.032) (22,0.030) (23,0.029) (24,0.028) (25,0.027) (26,0.027) (27,0.026) (28,0.026) (29,0.025) (30,0.025)};
+\addlegendentry{training}
+\addplot+[mark=none, thick] coordinates {(1,1.505) (2,1.474) (3,1.390) (4,1.422) (5,1.413) (6,1.434) (7,1.503) (8,1.561) (9,1.589) (10,1.638) (11,1.612) (12,1.641) (13,1.671) (14,1.701) (15,1.738) (16,1.752) (17,1.767) (18,1.788) (19,1.796) (20,1.813) (21,1.815) (22,1.819) (23,1.826) (24,1.824) (25,1.827) (26,1.826) (27,1.821) (28,1.826) (29,1.831) (30,1.826)};
+\addlegendentry{validation}
+\end{axis}
+\end{tikzpicture}
+\caption{CIFAR-10 learning curves ($1024\times1024$ hidden units). The learning rate halves at epochs
+11 and 21.}
+\label{fig:curves}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{Training and test results (FP32, 25~W mode).}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Benchmark & Epochs & Training time & Images/s & Best val.\ acc. & Test acc. & Test loss \\
+\midrule
+CIFAR-10 (50k train / 10k test)      & 30 & 54.3 s & 24\,825 & 56.9\% & \textbf{56.4\%} & 1.856 \\
+Fashion-MNIST (60k / 10k) & 15 & 17.9 s & 46\,123 & 89.5\% & \textbf{89.0\%} & 0.315 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The CIFAR-10 result is typical for a fully connected network. Such networks have no notion of
+spatial locality, so convolutional networks are needed for higher accuracy. Figure~\ref{fig:curves}
+shows the model fitting the training set completely (100\% training accuracy from epoch 21) while
+the validation loss rises after epoch 3. This is overfitting. Validation accuracy still improves when
+the learning rate drops and then levels off at about 56.8\%, so the validation set confirms that the
+reported model is not over-tuned to the test set: validation and test accuracy differ by 0.4 points.
+
+\begin{table}[H]
+\centering\small
+\caption{CIFAR-10 test accuracy per class, and the most frequent confusion.}
+\begin{tabular}{@{}lrl|lrl@{}}
+\toprule
+Class & Acc. & Most often predicted as & Class & Acc. & Most often predicted as \\
+\midrule
+airplane   & 64.2\% & ship (113)       & dog   & 48.6\% & cat (200) \\
+automobile & 64.8\% & truck (144)      & frog  & 63.9\% & cat (85) \\
+bird       & 43.3\% & deer (118)       & horse & 60.4\% & deer (78) \\
+cat        & 38.0\% & dog (207)        & ship  & 69.9\% & airplane (96) \\
+deer       & 49.0\% & bird (114)       & truck & 61.7\% & automobile (140) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The errors follow visual similarity: cat and dog are confused about 200 times in each direction,
+automobile and truck about 140 times, and airplane and ship (113 and 96), plausibly because both
+often appear against uniform sky or sea backgrounds. Vehicles and
+ships are recognized best and animals worst. On Fashion-MNIST, the shirt class is the weakest
+(65.1\%), being confused with T-shirts, pullovers, and coats.
+
+% =====================================================================
+\section{Incremental retraining (item 5)}
+
+To simulate new data arriving after deployment, a model was trained on the first 35\,000 training
+images (20 epochs), saved, and updated with the next 10\,000 images in four ways. Checkpoints contain
+the weights and the momentum buffers.
+
+\begin{table}[H]
+\centering\small
+\caption{Incremental retraining on CIFAR-10. Update time excludes the initial 28.4~s training.}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Strategy & Training data for the update & Update time & Test acc. \\
+\midrule
+Initial model                                   & 35k images, 20 epochs                     & --      & 54.5\% \\
+A.\ Fine-tune on new data                       & 10k new, 5 epochs, $\eta=0.002$           & 2.1 s   & 52.9\% \\
+B.\ Fine-tune with replay                        & 10k new + 10k random old, 5 epochs        & 4.1 s   & 53.7\% \\
+C.\ Retrain from scratch                         & all 45k, 20 epochs                        & 36.5 s  & \textbf{56.7\%} \\
+\midrule
+A$'$.\ Fine-tune, new data only cats and dogs    & 2k new, 5 epochs                          & 0.5 s   & \textbf{14.4\%} \\
+B$'$.\ Same, with replay                         & 2k new + 5k random old, 5 epochs          & 1.5 s   & 52.1\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Retraining from scratch gives the best model (+2.2 points) but costs 9--18\x\ more time than
+fine-tuning. Fine-tuning only on the new images slightly lowers accuracy, because the already
+overfitted model moves toward the 10k new images; mixing in old images (replay) halves that loss.
+When the new data contains only two classes, fine-tuning on it alone causes \emph{catastrophic
+forgetting}: the model predicts almost only cat or dog (63--66\% correct for those classes, 0--6\%
+for every other class) and test accuracy collapses to 14.4\%. Replaying 5000 old images restores
+52.1\% at 1.5~s. For a deployed real-time system, fine-tuning with replay is therefore the practical
+update, with periodic retraining from scratch when time allows.
+
+% =====================================================================
+\section{Real-time inference}
+
+One inference copies a batch of images from pinned host memory, runs the forward pass and the
+argmax, and copies the predicted classes back. Times are over 500 repetitions after 20 warm-up runs.
+
+\begin{table}[H]
+\centering\small
+\caption{End-to-end inference latency (ms) and throughput, $1024\times1024$ CIFAR-10 model.}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{Batch 1} & \multicolumn{2}{c}{Batch 32} & \multicolumn{2}{c}{Batch 512} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+Precision & p50 & p99 & images/s & p50 & images/s & p50 & images/s \\
+\midrule
+CPU, FP32 (6 cores)        & 2.250 & 4.105 & 381   & 20.49 & 1\,562 & --    & -- \\
+GPU, FP32                  & 1.302 & 1.514 & 762   & 1.323 & 24\,010 & 6.957 & 72\,840 \\
+GPU, FP32, CUDA Graph      & 1.283 & 1.305 & 776   & 1.317 & 24\,110 & 6.949 & 73\,030 \\
+GPU, FP16 Tensor Cores     & 0.849 & 0.921 & 1\,237 & 0.890 & 35\,680 & 3.789 & 134\,440 \\
+GPU, INT8, CUDA Graph      & \textbf{0.303} & 0.520 & \textbf{2\,902} & 0.525 & 60\,760 & 6.775 & 75\,110 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A single image is classified in 1.3~ms in FP32, under the 33~ms frame time of a 30~frame/s camera,
+with a tight tail (p99 1.5~ms). INT8 inference with a CUDA Graph reduces this to 0.30~ms (4.3\x;
+0.33~ms without the graph) with the same test accuracy (Section~\ref{sec:prec}). At batch 1, each layer
+is a matrix--vector product over 16.8~MB of FP32 weights, computed by few thread blocks (16 for a
+1024-wide layer) that each walk the whole input dimension; INT8 weights are 4\x\ smaller and
+\code{__dp4a} processes four of them per instruction. Latency is
+nearly flat from 1 to 32 images, so batching up to 32 frames costs no extra latency. At large batches,
+FP16 Tensor Cores give the highest throughput (134k images/s); the INT8 kernel is a simple
+$16\times16$ tiled kernel without register tiling, so it loses its advantage once computation, not weight
+traffic, dominates.
+
+% =====================================================================
+\section{Execution time for increasing matrix sizes}\label{sec:sizes}
+
+Training time was measured for networks of increasing width (two hidden layers of $H$ units,
+$B=128$) and batch size ($H=1024$). Throughput counts the GEMM operations per step
+($4Bn_{in}n_{out}$ for the first layer and $6Bn_{in}n_{out}$ for the others) divided by the total step
+time, which also includes the update and elementwise kernels.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{semilogxaxis}[width=0.48\textwidth, height=5.4cm, xlabel={Hidden width $H$ ($B=128$)},
+  ylabel={GFLOP/s}, log basis x=2, ymin=0, ymax=700, xtick={128,512,2048,8192,18944},
+  xticklabels={128,512,2048,8192,18944}, grid=major, grid style={gray!25},
+  tick label style={font=\scriptsize}, label style={font=\small}]
+\addplot+[mark=*, thick] coordinates {(128,96.7) (256,152.5) (512,277.2) (1024,375.3) (2048,465.0) (4096,473.0) (8192,531.8) (12288,532.9) (16384,488.8) (18944,490.6)};
+\end{semilogxaxis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{semilogxaxis}[width=0.48\textwidth, height=5.4cm, xlabel={Batch size $B$ ($H=1024$)},
+  ylabel={GFLOP/s}, log basis x=2, ymin=0, ymax=700, xtick={16,64,256,1024,4096},
+  xticklabels={16,64,256,1024,4096}, grid=major, grid style={gray!25},
+  tick label style={font=\scriptsize}, label style={font=\small}]
+\addplot+[mark=square*, thick] coordinates {(16,73.6) (32,148.3) (64,237.1) (128,402.9) (256,482.2) (512,561.5) (1024,607.2) (2048,622.4) (4096,633.6)};
+\end{semilogxaxis}
+\end{tikzpicture}
+\caption{Training throughput against network width and batch size.}
+\label{fig:sizes}
+\end{figure}
+
+\begin{table}[H]
+\centering\small
+\caption{Training step time for increasing matrix sizes.}
+\begin{tabular}{@{}rrrr|rrr@{}}
+\toprule
+$H$ ($B=128$) & Parameters & Step (ms) & GFLOP/s & $B$ ($H=1024$) & Step (ms) & GFLOP/s \\
+\midrule
+128   & 0.41 M  & 2.22   & 97  & 16   & 4.12   & 74 \\
+512   & 1.84 M  & 3.65   & 277 & 64   & 5.11   & 237 \\
+1024  & 4.21 M  & 6.46   & 375 & 128  & 6.02   & 403 \\
+2048  & 10.5 M  & 13.89  & 465 & 512  & 17.27  & 562 \\
+4096  & 29.4 M  & 40.93  & 473 & 1024 & 31.94  & 607 \\
+8192  & 92.4 M  & 121.3  & 532 & 4096 & 122.4  & 634 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Small matrices cannot fill the GPU. With $H=128$ the forward GEMM of a hidden layer has only
+$2\times2=4$ blocks of $64\times64$ outputs for 8 SMs, and the step time is dominated by about 20 kernel
+launches, which take a few microseconds each. Growing either dimension adds blocks and raises
+throughput to 530~GFLOP/s ($H=8192$) or 634~GFLOP/s ($B=4096$), about a third of the FP32 peak. Batch
+size helps most because it is the $M$ dimension of the forward GEMM and the $K$ dimension of the
+weight-gradient GEMM. At $B=128$, the forward GEMMs reach 378~GFLOP/s and the backward GEMMs
+580~GFLOP/s, because the weight-gradient GEMMs ($3072\times1024$ outputs) contain many more blocks.
+
+\subsection{Maximum matrix size}
+
+Starting from $H=4096$, the width was increased in steps of 4096 until allocation failed and then
+bisected to 256. Each candidate allocates all training buffers (weights, gradients, momentum,
+activations) and runs real training steps.
+
+\begin{table}[H]
+\centering\small
+\caption{Largest networks that train on the Jetson (one run per size; 3.4~GiB reported available
+beforehand, more after the page cache was released).}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Configuration & Largest passing & First failing & Parameters & Device memory & Step time \\
+\midrule
+FP32, $B=128$, width $H$                  & $H=18\,944$ & 19\,200 & 417 M & 4.83 GB & 623 ms \\
+Mixed precision (FP16 copies), width $H$  & $H=17\,920$ & 18\,176 & 376 M & --  & -- \\
+FP32, $H=1024$, batch $B$                 & $B=131\,072$ & 262\,144 & 4.2 M & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Training memory is about $12P$ bytes for $P$ parameters (weights, gradients, and momentum in FP32),
+dominated by the $H\times H$ layer: at $H=18\,944$, that layer alone has 359 million parameters. The
+largest matrix used is therefore $18\,944\times18\,944$, and each training step at that size performs
+306 GFLOP at 491~GFLOP/s. Mixed precision needs extra FP16 copies of weights and activations, so its
+limit is 5\% smaller. The batch limit (131\,072 images, 1.6~GB of input alone) is far beyond any
+useful batch size.
+
+\subsection{Accuracy against network size}
+
+\begin{table}[H]
+\centering\small
+\caption{CIFAR-10 accuracy and training time for different network sizes (15 epochs each).}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Hidden layers & Parameters & Training time & Images/s & Test acc. \\
+\midrule
+$128\times128$                     & 0.41 M & 7.2 s   & 93\,670 & 51.7\% \\
+$256\times256$                     & 0.86 M & 9.3 s   & 72\,820 & 53.7\% \\
+$512\times512$                     & 1.84 M & 12.8 s  & 52\,500 & 54.3\% \\
+$1024\times1024$                   & 4.21 M & 27.4 s  & 24\,640 & 55.8\% \\
+$2048\times2048$                   & 10.5 M & 66.6 s  & 10\,120 & 57.1\% \\
+$4096\times4096$                   & 29.4 M & 195.7 s & 3\,444  & \textbf{57.5\%} \\
+\midrule
+1024                               & 3.16 M & 19.1 s  & 35\,270 & 54.3\% \\
+$1024\times1024\times1024$         & 5.25 M & 35.7 s  & 18\,900 & 55.8\% \\
+$1024\times1024\times1024\times1024$ & 6.30 M & 43.9 s & 15\,340 & 55.9\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Accuracy grows slowly with size: each doubling of the width adds about one point, while training
+time grows 2--3\x. Going from $128\times128$ to $4096\times4096$ gains 5.8 points for 27\x\ the time.
+Additional layers beyond two add almost nothing. This is the main time--accuracy tradeoff available
+to a real-time application: a $512\times512$ network reaches 54.3\%, 3.2 points below the largest
+network, at 6.5\% of its training time.
+
+% =====================================================================
+\section{Launch configuration, registers, shared memory, divergence, and synchronization}
+
+These experiments train the $1024\times1024$ CIFAR-10 network for 300 steps per configuration. Training
+is deterministic, so configurations that do not change the network or the summation order reach the
+same accuracy (47.6\% after 300 steps) and only time differs.
+
+\subsection{GEMM implementation: shared memory, registers, and unrolling}
+
+\begin{table}[H]
+\centering\small
+\caption{Training step time with each GEMM implementation.}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+GEMM & Shared memory per block & Registers/thread & Step (ms) & Speedup vs.\ naive \\
+\midrule
+Naive (global memory only)                 & 0       & 38--40 & 25.72 & 1.00\x \\
+Tiled $8\times8$                           & 576 B   & --     & 32.96 & 0.78\x \\
+Tiled $16\times16$                         & 2.1 KB  & 22--26 & 18.29 & 1.41\x \\
+Tiled $32\times32$                         & 8.4 KB  & --     & 20.00 & 1.29\x \\
+Tiled $16\times16$, unrolled               & 2.1 KB  & --     & 15.96 & 1.61\x \\
+Register-tiled $64\times64$, $4\times4$/thread & 8.5 KB & 40--64 & \textbf{5.29} & \textbf{4.86\x} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As in Project~1, the $16\times16$ tile partitions shared memory best among the plain tiled kernels: an
+$8\times8$ tile has too little reuse (each global value is used 8 times) and only 64 threads per block,
+while a $32\times32$ tile uses 1024 threads and 8.4~KB per block, which limits how many blocks can be
+resident. Unrolling the inner loop of the $16\times16$ kernel gives 1.15\x\ (item e). The register-tiled
+kernel is 3.5\x\ faster than the best plain tiled kernel because each thread keeps 16 accumulators in
+registers, performs 16 multiply--adds per 8 shared-memory loads instead of 1 per 2, and reuses each
+global value 64 times (items c and d).
+
+\subsection{Register file partitioning}
+
+\begin{table}[H]
+\centering\small
+\caption{Register limit (\code{-maxrregcount}) on the register-tiled GEMM. Registers for the four
+transpose variants as reported by \code{ptxas}.}
+\begin{tabular}{@{}lllr@{}}
+\toprule
+Limit & Registers/thread & Spills & Step (ms) \\
+\midrule
+Default & 40--64 & none                         & 5.29 \\
+32      & 40--48 & 4--8 bytes in two variants   & 5.26 \\
+64      & 48--64 & none                         & 5.11 \\
+96      & 62--64 & none                         & 5.13 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The kernel is declared with \code{__launch_bounds__(256)}, so the compiler keeps enough registers for
+its 16 accumulators even under a 32-register limit, adding small spills instead. All four settings are
+within 3.5\% of each other. With at most 64 registers per thread, a 256-thread block uses 16\,384 of the
+SM's 65\,536 registers, so registers never limit residency below 4 blocks per SM. Register partitioning
+is not a bottleneck for this design.
+
+\subsection{Threads per block and blocks per grid}
+
+\begin{table}[H]
+\centering\small
+\caption{Elementwise kernels (activation gradient, update, gather): launch configuration.}
+\begin{tabular}{@{}lrrrrrr|lrrrrr@{}}
+\toprule
+Threads/block & 32 & 64 & 128 & 256 & 512 & 1024 & Blocks/grid & 8 & 16 & 32 & 128 & auto \\
+\midrule
+Step (ms) & 6.23 & 5.65 & 5.35 & 5.36 & 5.34 & 5.82 & Step (ms) & 6.58 & 5.68 & 5.30 & 5.28 & 5.27 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+These kernels account for about 20\% of a step (mostly the update, which reads and writes 4.2 million
+weights, gradients, and momentum values). Blocks of 128--512 threads are best. 32 threads gives a
+single warp per block, so the SM's block limit caps occupancy; 1024 threads limits each SM to one
+block, which cannot overlap a block's tail with the next block. A grid-stride grid of at least 32 blocks
+(4 per SM) is enough; 8 blocks (one per SM) leaves the memory system underused and costs 25\%.
+
+\subsection{Warp divergence}
+
+\begin{table}[H]
+\centering\small
+\caption{Divergence-related variants.}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Variant & Measured & Time \\
+\midrule
+Softmax, one warp per row (10 of 32 lanes active) & softmax phase & 0.046 ms/step \\
+Softmax, one thread per row (no idle lanes, uncoalesced) & softmax phase & 0.107 ms/step \\
+\midrule
+Hidden width 1000 (partial $64\times64$ tiles)  & step & 5.24 ms \\
+Hidden width 1024 (aligned)                     & step & 5.30 ms \\
+Hidden width 1040 (one extra, mostly idle tile column) & step & 5.84 ms \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+With 10 classes, the warp-per-row softmax leaves 22 of 32 lanes idle, but it is still 2.3\x\ faster
+than one thread per row: its loads are coalesced and its shuffle reductions are short, whereas the
+thread-per-row version serializes 10 values per thread with strided accesses. Divergence that only
+idles lanes costs less than poor memory access. In the GEMMs, a width that is not a multiple of 64
+creates partially filled tiles whose threads skip their boundary work. Width 1040 needs 17 instead of
+16 tile columns, the 17th only one-quarter full, so the step is 10\% slower for 3\% more arithmetic.
+Choosing widths that are multiples of the tile size avoids this.
+
+\subsection{Synchronizations}
+
+The kernels of a step are queued on one CUDA stream with no host synchronization; the loss and
+accuracy are accumulated on the device and read once per epoch. Reading the loss after every step
+(which blocks the CPU until the GPU finishes) increased the step from 5.30 to 5.38~ms (+1.4\%). Fusing
+the bias and activation into the GEMM epilogue removes one kernel per hidden layer and one global
+write and read of each activation matrix: the step drops from 6.41 to 5.88~ms (8\%; with profiling
+synchronizations) and the separate elementwise phase (0.27~ms) disappears. Inside kernels, the
+register-tiled GEMM needs 2 barriers per 16-element step of $K$, against 2 per 16 for the
+$16\times16$ tiled kernel, but does 16\x\ more work per thread between them.
+
+% =====================================================================
+\section{Additional performance techniques}
+
+\subsection*{(a) Parallelism between CPU and GPU}
+
+\begin{table}[H]
+\centering\small
+\caption{Data pipeline options (2 training epochs, second epoch shown) and CPU baseline.}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Mode & Step (ms) \\
+\midrule
+Dataset resident on the GPU, batches gathered by a kernel   & 5.15 \\
+Host gathers each batch, blocking copy                       & 5.28 \\
+Host gathers batch $k{+}1$ while the GPU trains on batch $k$ (double buffering, 2 streams) & \textbf{5.06} \\
+GPU reads batches directly from mapped host memory (zero-copy) & 5.14 \\
+\midrule
+CPU only, 6 cores (OpenMP), same network                     & 164.6 \\
+GPU, same 30 steps                                           & 6.23 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A training batch is only 1.5~MB, so moving it costs little compared with the 5~ms of computation, and
+all four pipelines are within 5\%. Double buffering is fastest: the CPU prepares and uploads the next
+batch while the GPU computes, so the copy is hidden and the GPU no longer runs a gather kernel, whereas
+the blocking copy adds its full time to every step. The CPU also keeps the kernels queued ahead of the GPU in every mode, because launches are
+asynchronous. The GPU is 26\x\ faster than the 6-core CPU for training and 1.7\x\ faster for single-image
+inference, where the CPU avoids transfers and launches.
+
+\subsection*{(b) Special Function Units}
+
+\begin{table}[H]
+\centering\small
+\caption{Precise math against SFU intrinsics (\code{__expf}, \code{__logf}, \code{__fdividef}) in
+softmax and activations, CIFAR-10, 15 epochs.}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Activation & Precise: step (ms) & SFU: step (ms) & Precise: test acc. & SFU: test acc. \\
+\midrule
+ReLU    & 5.156 & 5.155 & 55.70\% & 55.80\% \\
+Sigmoid & 5.162 & 5.163 & 45.56\% & 45.56\% \\
+tanh    & 5.162 & 5.163 & 47.90\% & 47.90\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Special functions have no measurable effect here, for two reasons. First, they are applied once per
+activation, $O(BH)$ operations, inside the epilogue of a GEMM that performs $O(BHn_{in})$
+multiply--adds, so they are under 1\% of the work; the forward GEMM phase takes 3.42, 3.43, and 3.56~ms
+for ReLU, sigmoid, and tanh. Second, on this GPU the precise \code{expf} itself is compiled to the SFU
+instruction \code{MUFU.EX2} with a few range-scaling instructions, so the two versions give nearly
+identical values; training is deterministic, and the sigmoid and tanh runs produced identical
+accuracy. The choice of activation matters far more: ReLU reaches 55.8\%, while sigmoid (45.6\%) and
+tanh (47.9\%) learn more slowly with the same learning rate. In Project~1 the SFU intrinsics were
+1.3--5\x\ faster, but there the kernels consisted of nothing except special functions.
+
+\subsection*{(c) Latency hiding}
+
+Latency is hidden at three levels: (1) inside the GEMM, register tiling gives each thread 16
+independent accumulators, so arithmetic continues while loads are pending (3.5\x\ over the tiled
+kernel); (2) between CPU and GPU, asynchronous launches and the double-buffered data pipeline keep the
+GPU busy while the CPU prepares data (Section (a)); and (3) for inference, CUDA Graphs replay the
+recorded launch sequence. Graphs reduced single-image latency only from 1.302 to 1.283~ms and the p99
+from 1.51 to 1.31~ms, because the forward pass has only 6 kernels and their launch overhead is small
+compared with reading 16.8~MB of weights.
+
+\subsection*{(d) Reducing global memory traffic with shared memory}
+
+Shared-memory tiling reduces global traffic by the tile reuse factor: $16\times16$ tiles make
+each global load serve 16 multiply--adds and give 1.41\x\ over the naive kernel, and the register-tiled
+kernel's $64\times64$ block tiles serve 64, giving 4.86\x. Fusion removes another source of traffic:
+writing $Z$ and reading it back for the activation costs two passes over each $B\times H$ matrix, which
+the fused epilogue avoids (8\% per step). The remaining memory-bound phase is the weight update
+(1.0~ms, 15--19\% of a step).
+
+\subsection*{(e) Loop unrolling}
+
+Unrolling the 16-iteration inner loop of the tiled GEMM reduced the step from 18.29 to 15.96~ms
+(1.15\x), smaller than the 1.50\x\ of Project~1 because the training step also contains other kernels.
+The register-tiled kernel is fully unrolled over its $4\times4$ outputs and 16-element $K$ step.
+
+\subsection*{(f) Execution time against classification accuracy}\label{sec:prec}
+
+\begin{table}[H]
+\centering\small
+\caption{Training precision (CIFAR-10, $1024\times1024$, 30 epochs unless noted).}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Training precision & Step (ms) & Training time & Test acc. \\
+\midrule
+FP32                                                        & 5.24 & 55.2 s & 56.38\% \\
+Mixed: FP16 Tensor Core GEMMs, FP32 weights, loss scale 1024 & \textbf{3.49} & \textbf{36.7 s} & 56.01\% \\
+Mixed, no loss scaling                                      & 3.49 & 36.7 s & 56.81\% \\
+FP64 (5 epochs)                                             & 90.17 & 158.2 s & 52.65\% \\
+FP32 (5 epochs, same schedule)                              & 5.21  & 9.1 s   & 52.91\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering\small
+\caption{Inference precision for the FP32-trained model (10\,000 test images).}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Inference precision & Test acc. & Test loss & Images/s (batch 128, incl.\ gather) \\
+\midrule
+FP32                                            & 56.38\% & 1.8563 & 63\,344 \\
+FP16 Tensor Cores                               & 56.39\% & 1.8563 & 107\,311 \\
+INT8, per-channel weights, calibrated activations & 56.38\% & 1.8578 & 74\,031 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{semilogxaxis}[width=0.62\textwidth, height=5.6cm, xlabel={Training time for 15 epochs (s)},
+  ylabel={Test accuracy (\%)}, grid=major, grid style={gray!25}, nodes near coords,
+  point meta=explicit symbolic, every node near coord/.append style={font=\scriptsize, anchor=south east},
+  tick label style={font=\scriptsize}, label style={font=\small}, xmin=5, xmax=300, ymin=50, ymax=59]
+\addplot+[mark=*, thick] coordinates {(7.2,51.7)[128] (9.3,53.7)[256] (12.8,54.3)[512] (27.4,55.8)[1024] (66.6,57.1)[2048] (195.7,57.5)[4096]};
+\end{semilogxaxis}
+\end{tikzpicture}
+\caption{Time--accuracy tradeoff over network width (labels: units per hidden layer).}
+\label{fig:tradeoff}
+\end{figure}
+
+Precision can be reduced far below FP32 without losing accuracy. Mixed-precision training is 1.50\x\
+faster with 0.4 points lower accuracy, which is within the variation between runs (the run without loss
+scaling scored 0.4 points higher than FP32). Its GEMMs are 1.4\x\ (forward) and 1.7\x\ (backward)
+faster, but the gain is diluted by the extra conversions to FP16 and by refreshing the FP16 weight copy
+after each update, which raises the update phase from 1.0 to 1.7~ms. Loss scaling was not needed here,
+because the scaled output gradients ($\approx 1/B = 0.008$) are far above FP16's smallest normal
+number ($6\times10^{-5}$). FP64 is 17\x\ slower and gains nothing in accuracy (52.7\% against 52.9\%
+after 5 epochs), since the Orin GPU has very few FP64 units and the limiting factor is the model, not
+arithmetic precision.
+
+For inference, FP16 and INT8 reproduce the FP32 accuracy to within 0.01 points. INT8 post-training
+quantization uses symmetric per-output-channel weight scales and per-layer activation scales from
+1000 calibration images, the same scheme used for integer-only transformer inference. It gives the
+lowest single-image latency (0.30~ms, 4.3\x\ faster than FP32). The larger time--accuracy tradeoff
+comes from the network size (Figure~\ref{fig:tradeoff}), not from arithmetic precision: for this FNN,
+the cheapest way to save time is to use a smaller network or lower precision, and the precision costs
+almost no accuracy.
+
+% =====================================================================
+\section{Conclusions}
+
+\begin{enumerate}
+\item The CUDA FNN classifies CIFAR-10 images with 56.4\% test accuracy (Fashion-MNIST: 89.0\%),
+  trains 30 epochs in 54~s on the 25~W Jetson, and its backpropagation matches finite differences to
+  $2\times10^{-10}$ in float64.
+\item Validation shows overfitting after a few epochs; the learning-rate schedule still improves
+  validation accuracy, and validation and test accuracy agree within 0.4 points.
+\item For incremental retraining, fine-tuning with replay of old data updates the model in seconds
+  and avoids catastrophic forgetting (14.4\% $\rightarrow$ 52.1\% for class-skewed new data);
+  retraining from scratch is 2 points better at about 9--18\x\ the cost.
+\item A single image is classified in 1.30~ms (FP32) or 0.30~ms (INT8), well within real-time
+  limits; batches up to 32 images cost almost no extra latency.
+\item Throughput grows with matrix size up to about 630~GFLOP/s; the largest trainable network has
+  $18\,944\times18\,944$ hidden layers (417 million parameters, 4.8~GB).
+\item The register-tiled GEMM from Project~1 is the decisive optimization (4.9\x\ over naive, 3.5\x\
+  over shared-memory tiling); fusion, unrolling, launch configuration, and double buffering add
+  1--15\% each. SFU intrinsics do not matter because special functions are a negligible part of the
+  work.
+\item Mixed precision trains 1.5\x\ faster and FP16/INT8 inference keeps the FP32 accuracy; network
+  size is the main lever for trading execution time against accuracy.
+\end{enumerate}
+
+\paragraph{Notes on method.} Measurements were made in the 25~W power mode on one board; each training
+configuration was run once, and repeated runs in this study varied by about 1--3\% in step time.
+Occupancy statements are derived from register and shared-memory usage reported by \code{ptxas}.
+The \code{memory} mode of the program originally counted one GEMM too many in its printed GFLOP/s;
+the values in this report are computed from the measured step times with the formula in
+Section~\ref{sec:sizes}, and the submitted code uses the corrected formula.
+
+% =====================================================================
+\appendix
+\section{Files and reproduction}
+
+\begin{table}[H]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+File & Contents \\
+\midrule
+\code{fnn.cu} & network, training, validation, checkpoints, incremental retraining, INT8 quantization,
+latency and memory modes, self-tests \\
+\code{ops_gpu.cuh}, \code{ops_cpu.h} & GPU kernels and the CPU reference implementation \\
+\code{data.h} & CIFAR-10 and Fashion-MNIST loaders \\
+\code{run_fnn.sh}, \code{summarize.py} & experiment stages and result tables \\
+\code{results/} & raw logs, per-stage summaries and learning curves for every number in this report \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Build with \code{make} and download the data with \code{bash get_data.sh}. The experiments run as
+\code{bash run_fnn.sh STAGE RESULT_DIR}, with the stages setup, baseline, incremental, latency,
+sizes, maxsize, params, cpugpu, sfu, and precision, as described in \code{README.md}.
+
+\end{document}

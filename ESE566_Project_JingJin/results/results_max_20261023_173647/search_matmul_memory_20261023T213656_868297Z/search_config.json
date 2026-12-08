@@ -1,0 +1,39 @@
+{
+  "op": "matmul",
+  "mode": "memory",
+  "start": 12288,
+  "max_size": 16384,
+  "step": 256,
+  "growth": 1.25,
+  "timeout": 45,
+  "confirm": true,
+  "confirm_timeout": 2400.0,
+  "tile": 16,
+  "threads": 256,
+  "blocks": 0,
+  "arch": "sm_87",
+  "output": "/home/cad03/ese566_projects/nano_matrix_project/results_max_20261023_173647",
+  "started_utc": "20261023T213656_868297Z",
+  "initial_memory": {
+    "MemTotal": 7976910848,
+    "MemAvailable": 4039311360,
+    "SwapTotal": 3988439040,
+    "SwapFree": 2919153664,
+    "pswpin": 518136,
+    "pswpout": 1185445
+  },
+  "extra_flags": "",
+  "verification": "NOT_PERFORMED",
+  "estimated_memory_gate": false,
+  "build_command": [
+    "make",
+    "-B",
+    "memory_probe",
+    "matmul_capacity",
+    "ARCH=sm_87",
+    "TILE=16",
+    "THREADS=256",
+    "BLOCKS=0",
+    "REPEATS=1"
+  ]
+}

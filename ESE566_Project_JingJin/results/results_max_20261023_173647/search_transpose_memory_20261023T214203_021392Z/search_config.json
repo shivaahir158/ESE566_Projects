@@ -1,0 +1,39 @@
+{
+  "op": "transpose",
+  "mode": "memory",
+  "start": 14592,
+  "max_size": 20480,
+  "step": 256,
+  "growth": 1.25,
+  "timeout": 45,
+  "confirm": true,
+  "confirm_timeout": 120,
+  "tile": 16,
+  "threads": 256,
+  "blocks": 0,
+  "arch": "sm_87",
+  "output": "/home/cad03/ese566_projects/nano_matrix_project/results_max_20261023_173647",
+  "started_utc": "20261023T214203_021392Z",
+  "initial_memory": {
+    "MemTotal": 7976910848,
+    "MemAvailable": 4258594816,
+    "SwapTotal": 3988439040,
+    "SwapFree": 2529091584,
+    "pswpin": 1061089,
+    "pswpout": 2195720
+  },
+  "extra_flags": "",
+  "verification": "NOT_PERFORMED",
+  "estimated_memory_gate": false,
+  "build_command": [
+    "make",
+    "-B",
+    "memory_probe",
+    "transpose_capacity",
+    "ARCH=sm_87",
+    "TILE=16",
+    "THREADS=256",
+    "BLOCKS=0",
+    "REPEATS=1"
+  ]
+}

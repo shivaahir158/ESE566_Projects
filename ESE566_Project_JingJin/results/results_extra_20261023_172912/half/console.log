@@ -1,0 +1,56 @@
+Stage: half
+Architecture: sm_87
+2026-10-23T17:33:28-04:00
+./matmul_half 1024 2048 4096 8192
+operation=matmul_half device=Orin cc=8.7
+RESULT exp=matmul_half n=1024 kernel=fp32 input_bytes=4 | run=1 ms=28.392096 gflops=75.637 max_abs_err=8.107e-06 err_rel_to_max=8.881e-07 fp16_input_err=0.000e+00
+RESULT exp=matmul_half n=1024 kernel=fp32 input_bytes=4 | run=2 ms=12.901344 gflops=166.454 max_abs_err=-1.000e+00 err_rel_to_max=-1.000e+00 fp16_input_err=0.000e+00
+RESULT exp=matmul_half n=1024 kernel=fp32 input_bytes=4 | run=3 ms=12.433312 gflops=172.720 max_abs_err=-1.000e+00 err_rel_to_max=-1.000e+00 fp16_input_err=0.000e+00
+RESULT exp=matmul_half n=1024 kernel=fp16_acc32 input_bytes=2 | run=1 ms=12.022688 gflops=178.619 max_abs_err=2.231e-03 err_rel_to_max=2.444e-04 fp16_input_err=2.233e-03
+RESULT exp=matmul_half n=1024 kernel=fp16_acc32 input_bytes=2 | run=2 ms=12.369152 gflops=173.616 max_abs_err=-1.000e+00 err_rel_to_max=-1.000e+00 fp16_input_err=2.233e-03
+RESULT exp=matmul_half n=1024 kernel=fp16_acc32 input_bytes=2 | run=3 ms=10.150720 gflops=211.560 max_abs_err=-1.000e+00 err_rel_to_max=-1.000e+00 fp16_input_err=2.233e-03
+RESULT exp=matmul_half n=1024 kernel=fp16_acc16 input_bytes=2 | run=1 ms=4.328832 gflops=496.088 max_abs_err=1.244e-01 err_rel_to_max=1.363e-02 fp16_input_err=2.233e-03
+RESULT exp=matmul_half n=1024 kernel=fp16_acc16 input_bytes=2 | run=2 ms=4.634592 gflops=463.360 max_abs_err=-1.000e+00 err_rel_to_max=-1.000e+00 fp16_input_err=2.233e-03
+RESULT exp=matmul_half n=1024 kernel=fp16_acc16 input_bytes=2 | run=3 ms=4.331808 gflops=495.748 max_abs_err=-1.000e+00 err_rel_to_max=-1.000e+00 fp16_input_err=2.233e-03
+RESULT exp=matmul_half n=1024 kernel=wmma_fp16 input_bytes=2 | run=1 ms=1.176768 gflops=1824.900 max_abs_err=2.231e-03 err_rel_to_max=2.444e-04 fp16_input_err=2.233e-03
+RESULT exp=matmul_half n=1024 kernel=wmma_fp16 input_bytes=2 | run=2 ms=1.540640 gflops=1393.891 max_abs_err=-1.000e+00 err_rel_to_max=-1.000e+00 fp16_input_err=2.233e-03
+RESULT exp=matmul_half n=1024 kernel=wmma_fp16 input_bytes=2 | run=3 ms=1.178048 gflops=1822.917 max_abs_err=-1.000e+00 err_rel_to_max=-1.000e+00 fp16_input_err=2.233e-03
+RESULT exp=matmul_half n=2048 kernel=fp32 input_bytes=4 | run=1 ms=72.700226 gflops=236.311 max_abs_err=1.582e-05 err_rel_to_max=1.212e-06 fp16_input_err=0.000e+00
+RESULT exp=matmul_half n=2048 kernel=fp32 input_bytes=4 | run=2 ms=96.857056 gflops=177.373 max_abs_err=-1.000e+00 err_rel_to_max=-1.000e+00 fp16_input_err=0.000e+00
+RESULT exp=matmul_half n=2048 kernel=fp32 input_bytes=4 | run=3 ms=72.425377 gflops=237.208 max_abs_err=-1.000e+00 err_rel_to_max=-1.000e+00 fp16_input_err=0.000e+00
+RESULT exp=matmul_half n=2048 kernel=fp16_acc32 input_bytes=2 | run=1 ms=71.097633 gflops=241.638 max_abs_err=2.969e-03 err_rel_to_max=2.274e-04 fp16_input_err=2.969e-03
+RESULT exp=matmul_half n=2048 kernel=fp16_acc32 input_bytes=2 | run=2 ms=71.068703 gflops=241.736 max_abs_err=-1.000e+00 err_rel_to_max=-1.000e+00 fp16_input_err=2.969e-03
+RESULT exp=matmul_half n=2048 kernel=fp16_acc32 input_bytes=2 | run=3 ms=75.652222 gflops=227.090 max_abs_err=-1.000e+00 err_rel_to_max=-1.000e+00 fp16_input_err=2.969e-03
+RESULT exp=matmul_half n=2048 kernel=fp16_acc16 input_bytes=2 | run=1 ms=35.372799 gflops=485.680 max_abs_err=1.493e-01 err_rel_to_max=1.143e-02 fp16_input_err=2.969e-03
+RESULT exp=matmul_half n=2048 kernel=fp16_acc16 input_bytes=2 | run=2 ms=36.052319 gflops=476.526 max_abs_err=-1.000e+00 err_rel_to_max=-1.000e+00 fp16_input_err=2.969e-03
+RESULT exp=matmul_half n=2048 kernel=fp16_acc16 input_bytes=2 | run=3 ms=35.513599 gflops=483.755 max_abs_err=-1.000e+00 err_rel_to_max=-1.000e+00 fp16_input_err=2.969e-03
+RESULT exp=matmul_half n=2048 kernel=wmma_fp16 input_bytes=2 | run=1 ms=8.925920 gflops=1924.717 max_abs_err=2.967e-03 err_rel_to_max=2.272e-04 fp16_input_err=2.969e-03
+RESULT exp=matmul_half n=2048 kernel=wmma_fp16 input_bytes=2 | run=2 ms=9.268544 gflops=1853.567 max_abs_err=-1.000e+00 err_rel_to_max=-1.000e+00 fp16_input_err=2.969e-03
+RESULT exp=matmul_half n=2048 kernel=wmma_fp16 input_bytes=2 | run=3 ms=9.154464 gflops=1876.666 max_abs_err=-1.000e+00 err_rel_to_max=-1.000e+00 fp16_input_err=2.969e-03
+RESULT exp=matmul_half n=4096 kernel=fp32 input_bytes=4 | run=1 ms=584.059204 gflops=235.317 max_abs_err=4.026e-05 err_rel_to_max=1.994e-06 fp16_input_err=0.000e+00
+RESULT exp=matmul_half n=4096 kernel=fp32 input_bytes=4 | run=2 ms=584.710999 gflops=235.055 max_abs_err=-1.000e+00 err_rel_to_max=-1.000e+00 fp16_input_err=0.000e+00
+RESULT exp=matmul_half n=4096 kernel=fp32 input_bytes=4 | run=3 ms=584.372620 gflops=235.191 max_abs_err=-1.000e+00 err_rel_to_max=-1.000e+00 fp16_input_err=0.000e+00
+RESULT exp=matmul_half n=4096 kernel=fp16_acc32 input_bytes=2 | run=1 ms=574.289429 gflops=239.320 max_abs_err=4.081e-03 err_rel_to_max=2.022e-04 fp16_input_err=4.095e-03
+RESULT exp=matmul_half n=4096 kernel=fp16_acc32 input_bytes=2 | run=2 ms=574.086792 gflops=239.404 max_abs_err=-1.000e+00 err_rel_to_max=-1.000e+00 fp16_input_err=4.095e-03
+RESULT exp=matmul_half n=4096 kernel=fp16_acc32 input_bytes=2 | run=3 ms=574.071167 gflops=239.411 max_abs_err=-1.000e+00 err_rel_to_max=-1.000e+00 fp16_input_err=4.095e-03
+RESULT exp=matmul_half n=4096 kernel=fp16_acc16 input_bytes=2 | run=1 ms=287.945709 gflops=477.309 max_abs_err=2.793e-01 err_rel_to_max=1.383e-02 fp16_input_err=4.095e-03
+RESULT exp=matmul_half n=4096 kernel=fp16_acc16 input_bytes=2 | run=2 ms=283.616425 gflops=484.594 max_abs_err=-1.000e+00 err_rel_to_max=-1.000e+00 fp16_input_err=4.095e-03
+RESULT exp=matmul_half n=4096 kernel=fp16_acc16 input_bytes=2 | run=3 ms=288.139191 gflops=476.988 max_abs_err=-1.000e+00 err_rel_to_max=-1.000e+00 fp16_input_err=4.095e-03
+RESULT exp=matmul_half n=4096 kernel=wmma_fp16 input_bytes=2 | run=1 ms=71.250145 gflops=1928.964 max_abs_err=4.191e-03 err_rel_to_max=2.076e-04 fp16_input_err=4.095e-03
+RESULT exp=matmul_half n=4096 kernel=wmma_fp16 input_bytes=2 | run=2 ms=70.775421 gflops=1941.902 max_abs_err=-1.000e+00 err_rel_to_max=-1.000e+00 fp16_input_err=4.095e-03
+RESULT exp=matmul_half n=4096 kernel=wmma_fp16 input_bytes=2 | run=3 ms=71.279617 gflops=1928.166 max_abs_err=-1.000e+00 err_rel_to_max=-1.000e+00 fp16_input_err=4.095e-03
+RESULT exp=matmul_half n=8192 kernel=fp32 input_bytes=4 | run=1 ms=4968.730469 gflops=221.286 max_abs_err=6.650e-05 err_rel_to_max=2.559e-06 fp16_input_err=0.000e+00
+RESULT exp=matmul_half n=8192 kernel=fp32 input_bytes=4 | run=2 ms=4964.611816 gflops=221.470 max_abs_err=-1.000e+00 err_rel_to_max=-1.000e+00 fp16_input_err=0.000e+00
+RESULT exp=matmul_half n=8192 kernel=fp32 input_bytes=4 | run=3 ms=4935.864746 gflops=222.760 max_abs_err=-1.000e+00 err_rel_to_max=-1.000e+00 fp16_input_err=0.000e+00
+RESULT exp=matmul_half n=8192 kernel=fp16_acc32 input_bytes=2 | run=1 ms=4581.354004 gflops=239.997 max_abs_err=6.841e-03 err_rel_to_max=2.633e-04 fp16_input_err=6.836e-03
+RESULT exp=matmul_half n=8192 kernel=fp16_acc32 input_bytes=2 | run=2 ms=5428.016113 gflops=202.562 max_abs_err=-1.000e+00 err_rel_to_max=-1.000e+00 fp16_input_err=6.836e-03
+RESULT exp=matmul_half n=8192 kernel=fp16_acc32 input_bytes=2 | run=3 ms=4947.654785 gflops=222.229 max_abs_err=-1.000e+00 err_rel_to_max=-1.000e+00 fp16_input_err=6.836e-03
+RESULT exp=matmul_half n=8192 kernel=fp16_acc16 input_bytes=2 | run=1 ms=2430.786621 gflops=452.327 max_abs_err=7.029e-01 err_rel_to_max=2.705e-02 fp16_input_err=6.836e-03
+RESULT exp=matmul_half n=8192 kernel=fp16_acc16 input_bytes=2 | run=2 ms=2546.259033 gflops=431.815 max_abs_err=-1.000e+00 err_rel_to_max=-1.000e+00 fp16_input_err=6.836e-03
+RESULT exp=matmul_half n=8192 kernel=fp16_acc16 input_bytes=2 | run=3 ms=2294.740967 gflops=479.144 max_abs_err=-1.000e+00 err_rel_to_max=-1.000e+00 fp16_input_err=6.836e-03
+RESULT exp=matmul_half n=8192 kernel=wmma_fp16 input_bytes=2 | run=1 ms=569.657288 gflops=1930.128 max_abs_err=6.826e-03 err_rel_to_max=2.627e-04 fp16_input_err=6.836e-03
+RESULT exp=matmul_half n=8192 kernel=wmma_fp16 input_bytes=2 | run=2 ms=566.786621 gflops=1939.904 max_abs_err=-1.000e+00 err_rel_to_max=-1.000e+00 fp16_input_err=6.836e-03
+RESULT exp=matmul_half n=8192 kernel=wmma_fp16 input_bytes=2 | run=3 ms=595.096008 gflops=1847.621 max_abs_err=-1.000e+00 err_rel_to_max=-1.000e+00 fp16_input_err=6.836e-03
+Summary: /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/half/matmul_half_1024_2048_4096_8192.md
+2026-10-23T17:34:36-04:00
+Saved stage: /home/cad03/ese566_projects/nano_matrix_project/results_extra_20261023_172912/half

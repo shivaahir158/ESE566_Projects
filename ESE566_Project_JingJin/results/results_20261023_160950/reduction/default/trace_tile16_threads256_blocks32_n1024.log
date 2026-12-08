@@ -1,0 +1,12 @@
+operation=trace N=1024 precision=float32 device=Orin
+threads=256 blocks=32
+run=1 solve_wall_ms=0.059746 device_timeline_ms=0.048608 solve_with_output_ms=0.082818
+run=2 solve_wall_ms=0.058849 device_timeline_ms=0.047776 solve_with_output_ms=0.080962
+run=3 solve_wall_ms=0.056514 device_timeline_ms=0.046112 solve_with_output_ms=0.077698
+run=4 solve_wall_ms=0.055361 device_timeline_ms=0.045088 solve_with_output_ms=0.076674
+run=5 solve_wall_ms=0.058658 device_timeline_ms=0.047936 solve_with_output_ms=0.079938
+run=6 solve_wall_ms=0.056322 device_timeline_ms=0.045952 solve_with_output_ms=0.077187
+run=7 solve_wall_ms=0.055745 device_timeline_ms=0.045120 solve_with_output_ms=0.078690
+best_solve_wall_ms=0.055361
+output_first=-16.041999816894531 output_last=-16.041999816894531
+trace=-16.041999816894531

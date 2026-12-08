@@ -1,0 +1,142 @@
+Stage: reduction
+Architecture: sm_87
+Repeats: 7
+Extra flags: -Xptxas=-v
+2026-10-23T16:14:32-04:00
+make: Warning: File 'Makefile' has modification time 2897 s in the future
+nvcc -O3 -std=c++11 -arch=sm_87 -DTILE=16 -DTHREADS=256 -DBLOCKS=32 -DREPEATS=1 -Xptxas=-v trace.cu -o trace
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z8sum_cudaPKfPfmii' for 'sm_87'
+ptxas info    : Function properties for _Z8sum_cudaPKfPfmii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 18 registers, used 1 barriers, 384 bytes cmem[0]
+make: warning:  Clock skew detected.  Your build may be incomplete.
+operation=trace N=1 precision=float32 device=Orin
+threads=256 blocks=32
+run=1 solve_wall_ms=0.060258 device_timeline_ms=0.048512 solve_with_output_ms=0.086275
+best_solve_wall_ms=0.060258
+output_first=0.34018772840499878 output_last=0.34018772840499878
+trace=0.34018772840499878
+trace FULL: PASS | max_abs=0, mismatches=0/1, atol=0.0001, rtol=0.0001
+operation=trace N=33 precision=float32 device=Orin
+threads=256 blocks=32
+run=1 solve_wall_ms=0.060962 device_timeline_ms=0.049856 solve_with_output_ms=0.085539
+best_solve_wall_ms=0.060962
+output_first=0.72604739665985107 output_last=0.72604739665985107
+trace=0.72604739665985107
+trace FULL: PASS | max_abs=2.98023224e-08, mismatches=0/1, atol=0.0001, rtol=0.0001
+operation=trace N=257 precision=float32 device=Orin
+threads=256 blocks=32
+run=1 solve_wall_ms=0.058306 device_timeline_ms=0.047424 solve_with_output_ms=0.081218
+best_solve_wall_ms=0.058306
+output_first=11.24370002746582 output_last=11.24370002746582
+trace=11.24370002746582
+trace FULL: PASS | max_abs=7.4505806e-07, mismatches=0/1, atol=0.0001, rtol=0.0001
+operation=trace N=1025 precision=float32 device=Orin
+threads=256 blocks=32
+run=1 solve_wall_ms=0.061089 device_timeline_ms=0.050048 solve_with_output_ms=0.085154
+best_solve_wall_ms=0.061089
+output_first=-13.897668838500977 output_last=-13.897668838500977
+trace=-13.897668838500977
+trace FULL: PASS | max_abs=6.55651093e-07, mismatches=0/1, atol=0.0001, rtol=0.0001
+make: Warning: File 'Makefile' has modification time 2894 s in the future
+nvcc -O3 -std=c++11 -arch=sm_87 -DTILE=16 -DTHREADS=256 -DBLOCKS=32 -DREPEATS=1 -DTRACE_INTERLEAVED -Xptxas=-v trace.cu -o trace_interleaved
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z8sum_cudaPKfPfmii' for 'sm_87'
+ptxas info    : Function properties for _Z8sum_cudaPKfPfmii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 18 registers, used 1 barriers, 384 bytes cmem[0]
+make: warning:  Clock skew detected.  Your build may be incomplete.
+operation=trace N=1 precision=float32 device=Orin
+threads=256 blocks=32
+run=1 solve_wall_ms=0.070818 device_timeline_ms=0.058976 solve_with_output_ms=0.095235
+best_solve_wall_ms=0.070818
+output_first=0.34018772840499878 output_last=0.34018772840499878
+trace=0.34018772840499878
+trace FULL: PASS | max_abs=0, mismatches=0/1, atol=0.0001, rtol=0.0001
+operation=trace N=33 precision=float32 device=Orin
+threads=256 blocks=32
+run=1 solve_wall_ms=0.090467 device_timeline_ms=0.078976 solve_with_output_ms=0.117860
+best_solve_wall_ms=0.090467
+output_first=0.72604727745056152 output_last=0.72604727745056152
+trace=0.72604727745056152
+trace FULL: PASS | max_abs=8.94069672e-08, mismatches=0/1, atol=0.0001, rtol=0.0001
+operation=trace N=257 precision=float32 device=Orin
+threads=256 blocks=32
+run=1 solve_wall_ms=0.073986 device_timeline_ms=0.061824 solve_with_output_ms=0.101891
+best_solve_wall_ms=0.073986
+output_first=11.243699073791504 output_last=11.243699073791504
+trace=11.243699073791504
+trace FULL: PASS | max_abs=2.08616257e-07, mismatches=0/1, atol=0.0001, rtol=0.0001
+operation=trace N=1025 precision=float32 device=Orin
+threads=256 blocks=32
+run=1 solve_wall_ms=0.068514 device_timeline_ms=0.057696 solve_with_output_ms=0.091554
+best_solve_wall_ms=0.068514
+output_first=-13.897670745849609 output_last=-13.897670745849609
+trace=-13.897670745849609
+trace FULL: PASS | max_abs=1.25169754e-06, mismatches=0/1, atol=0.0001, rtol=0.0001
+make: Warning: File 'Makefile' has modification time 2891 s in the future
+nvcc -O3 -std=c++11 -arch=sm_87 -DTILE=16 -DTHREADS=256 -DBLOCKS=32 -DREPEATS=1 -DTRACE_WARP -Xptxas=-v trace.cu -o trace_warp
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z8sum_cudaPKfPfmii' for 'sm_87'
+ptxas info    : Function properties for _Z8sum_cudaPKfPfmii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 18 registers, used 1 barriers, 384 bytes cmem[0]
+make: warning:  Clock skew detected.  Your build may be incomplete.
+operation=trace N=1 precision=float32 device=Orin
+threads=256 blocks=32
+run=1 solve_wall_ms=0.055298 device_timeline_ms=0.044320 solve_with_output_ms=0.079106
+best_solve_wall_ms=0.055298
+output_first=0.34018772840499878 output_last=0.34018772840499878
+trace=0.34018772840499878
+trace FULL: PASS | max_abs=0, mismatches=0/1, atol=0.0001, rtol=0.0001
+operation=trace N=33 precision=float32 device=Orin
+threads=256 blocks=32
+run=1 solve_wall_ms=0.057762 device_timeline_ms=0.045984 solve_with_output_ms=0.083682
+best_solve_wall_ms=0.057762
+output_first=0.72604739665985107 output_last=0.72604739665985107
+trace=0.72604739665985107
+trace FULL: PASS | max_abs=2.98023224e-08, mismatches=0/1, atol=0.0001, rtol=0.0001
+operation=trace N=257 precision=float32 device=Orin
+threads=256 blocks=32
+run=1 solve_wall_ms=0.056962 device_timeline_ms=0.045664 solve_with_output_ms=0.082178
+best_solve_wall_ms=0.056962
+output_first=11.24370002746582 output_last=11.24370002746582
+trace=11.24370002746582
+trace FULL: PASS | max_abs=7.4505806e-07, mismatches=0/1, atol=0.0001, rtol=0.0001
+operation=trace N=1025 precision=float32 device=Orin
+threads=256 blocks=32
+run=1 solve_wall_ms=0.055042 device_timeline_ms=0.044032 solve_with_output_ms=0.078402
+best_solve_wall_ms=0.055042
+output_first=-13.897669792175293 output_last=-13.897669792175293
+trace=-13.897669792175293
+trace FULL: PASS | max_abs=2.98023224e-07, mismatches=0/1, atol=0.0001, rtol=0.0001
+2026-10-23T16:14:41-04:00
+make -B trace_interleaved ARCH=sm_87 TILE=16 THREADS=256 BLOCKS=32 REPEATS=7
+/home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/trace_interleaved 1024
+OK
+/home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/trace_interleaved 4096
+OK
+/home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/trace_interleaved 8192
+OK
+Saved /home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/results_20261023_160950/reduction/interleaved/timings.csv
+2026-10-23T16:14:46-04:00
+make -B trace ARCH=sm_87 TILE=16 THREADS=256 BLOCKS=32 REPEATS=7
+/home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/trace 1024
+OK
+/home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/trace 4096
+OK
+/home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/trace 8192
+OK
+Saved /home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/results_20261023_160950/reduction/default/timings.csv
+2026-10-23T16:14:50-04:00
+make -B trace_warp ARCH=sm_87 TILE=16 THREADS=256 BLOCKS=32 REPEATS=7
+/home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/trace_warp 1024
+OK
+/home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/trace_warp 4096
+OK
+/home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/trace_warp 8192
+OK
+Saved /home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/results_20261023_160950/reduction/warp/timings.csv
+2026-10-23T16:14:55-04:00
+Saved stage: /home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/results_20261023_160950/reduction

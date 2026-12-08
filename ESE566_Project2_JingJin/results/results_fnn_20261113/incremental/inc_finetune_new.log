@@ -1,0 +1,26 @@
+fnn mode=train precision_build=float32
+device name="Orin" cc=8.7 sms=8 mem_total_mib=7546 mem_free_mib=3545
+normalize channel=0 mean=0.4915 std=0.2472
+normalize channel=1 mean=0.4821 std=0.2437
+normalize channel=2 mean=0.4464 std=0.2617
+data dataset=cifar10 train_pool=45000 val=5000 test=10000 dim=3072 classes=10 load_ms=1426 mode=gpu
+loaded checkpoint /home/CAD04/ese566/fnn_project_v1/fnn_project/result-FNN_Fri Nov 13 02:46:02 PM EST 2026/checkpoints/inc_base.ckpt
+network params=4206602 device_bytes=55214208 dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu
+pool base=10000 replay=0 range=35000:45000 classes=all
+EPOCH epoch=1 lr=0.00200 steps=78 train_loss=1.8578 train_acc=0.5236 val_loss=1.6413 val_acc=0.5272 epoch_ms=443.2 step_ms=5.682 images_per_s=22529
+EPOCH epoch=2 lr=0.00200 steps=78 train_loss=1.0711 train_acc=0.6564 val_loss=1.5666 val_acc=0.5318 epoch_ms=413.4 step_ms=5.300 images_per_s=24150
+EPOCH epoch=3 lr=0.00200 steps=78 train_loss=0.7571 train_acc=0.7559 val_loss=1.5623 val_acc=0.5368 epoch_ms=408.6 step_ms=5.238 images_per_s=24435
+EPOCH epoch=4 lr=0.00200 steps=78 train_loss=0.5729 train_acc=0.8319 val_loss=1.5769 val_acc=0.5336 epoch_ms=408.9 step_ms=5.242 images_per_s=24419
+EPOCH epoch=5 lr=0.00200 steps=78 train_loss=0.4398 train_acc=0.8880 val_loss=1.6008 val_acc=0.5392 epoch_ms=408.9 step_ms=5.242 images_per_s=24417
+RESULT exp=inc_finetune_new dataset=cifar10 hidden=1024x1024 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu epochs=5 lr=0.002 | train_s=2.083 step_ms=5.3409 images_per_s=23966 val_acc=0.5392 best_val_acc=0.5392 test_loss=1.6344 test_acc=0.5290 test_eval_ms=172.7
+CONFUSION class=airplane 588 30 76 14 25 29 22 20 143 53 | class_acc=0.5880
+CONFUSION class=automobile 39 610 17 27 19 18 21 21 81 147 | class_acc=0.6100
+CONFUSION class=bird 78 11 430 84 138 84 88 57 16 14 | class_acc=0.4300
+CONFUSION class=cat 25 11 117 328 75 256 92 41 29 26 | class_acc=0.3280
+CONFUSION class=deer 36 13 143 57 485 71 92 68 25 10 | class_acc=0.4850
+CONFUSION class=dog 19 10 101 171 77 460 62 64 19 17 | class_acc=0.4600
+CONFUSION class=frog 6 17 73 96 92 72 587 23 14 20 | class_acc=0.5870
+CONFUSION class=horse 41 15 69 56 96 96 25 552 10 40 | class_acc=0.5520
+CONFUSION class=ship 71 55 27 28 22 21 14 13 712 37 | class_acc=0.7120
+CONFUSION class=truck 54 167 38 28 19 31 25 30 70 538 | class_acc=0.5380
+exit_code=0

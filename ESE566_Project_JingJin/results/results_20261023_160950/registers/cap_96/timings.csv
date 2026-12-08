@@ -1,0 +1,7 @@
+operation,n,tile,threads,blocks_setting,variant,run,solve_wall_ms,device_timeline_ms,solve_with_output_ms,status,log
+matmul,1024,16,256,,unroll,1,27.500841,27.478527,28.335137,OK,matmul_unroll_tile16_threads256_blocks0_n1024.log
+matmul,1024,16,256,,unroll,2,13.873144,13.854400,14.693136,OK,matmul_unroll_tile16_threads256_blocks0_n1024.log
+matmul,1024,16,256,,unroll,3,13.863928,13.847200,14.699441,OK,matmul_unroll_tile16_threads256_blocks0_n1024.log
+matmul,4096,16,256,,unroll,1,633.847113,633.796936,645.094484,OK,matmul_unroll_tile16_threads256_blocks0_n4096.log
+matmul,4096,16,256,,unroll,2,633.964145,633.914734,645.371233,OK,matmul_unroll_tile16_threads256_blocks0_n4096.log
+matmul,4096,16,256,,unroll,3,636.303292,636.250549,647.715565,OK,matmul_unroll_tile16_threads256_blocks0_n4096.log

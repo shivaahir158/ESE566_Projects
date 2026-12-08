@@ -1,0 +1,5 @@
+fnn mode=selftest precision_build=float32
+device name="Orin" cc=8.7 sms=8 mem_total_mib=7546 mem_free_mib=4357
+device name="Orin" cc=8.7 sms=8 mem_total_mib=7546 mem_free_mib=4357
+RESULT exp=selftest precision=float32 | passed=254 failed=0
+exit_code=0

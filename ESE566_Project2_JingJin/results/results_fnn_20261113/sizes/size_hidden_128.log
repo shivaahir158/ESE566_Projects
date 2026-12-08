@@ -1,0 +1,4 @@
+fnn mode=memory precision_build=float32
+device name="Orin" cc=8.7 sms=8 mem_total_mib=7546 mem_free_mib=3456
+RESULT exp=size_hidden dataset=synthetic hidden=128x128 batch=128 precision=fp32 gemm=reg tile=16 fused=1 fast_math=1 act=relu softmax=warp data=gpu threads=256 blocks=0 build=gpu | params=411146 param_mib=1.6 device_mib=6.6 measured_mib=0 step_ms=2.222 gflops=142.0 loss_finite=1
+exit_code=0

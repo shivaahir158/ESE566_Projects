@@ -1,0 +1,34 @@
+stage=maxsize arch=sm_87 started=2026-11-13T15:28:41-05:00
+fp32 hidden=4096 OK step_ms=40.612
+fp32 hidden=8192 OK step_ms=132.932
+fp32 hidden=12288 OK step_ms=254.058
+fp32 hidden=16384 OK step_ms=474.783
+fp32 hidden=20480 ALLOCATION FAILED
+fp32 hidden=18432 OK
+run_fnn.sh: line 150: 277224 Killed                  ./fnn --mode memory --hidden $mid,$mid --batch 128 --steps 2 --precision $prec --exp maxsize_$label > "$dir/${label}_h$mid.log" 2>&1
+fp32 hidden=19456 FAILED
+fp32 hidden=18944 OK
+run_fnn.sh: line 150: 277239 Killed                  ./fnn --mode memory --hidden $mid,$mid --batch 128 --steps 2 --precision $prec --exp maxsize_$label > "$dir/${label}_h$mid.log" 2>&1
+fp32 hidden=19200 FAILED
+MAXSIZE label=fp32 precision=fp32 largest_ok_hidden=18944 first_failed_hidden=19200
+mixed hidden=4096 OK step_ms=28.989
+mixed hidden=8192 OK step_ms=90.932
+mixed hidden=12288 OK step_ms=185.773
+mixed hidden=16384 OK step_ms=446.414
+mixed hidden=20480 ALLOCATION FAILED
+run_fnn.sh: line 150: 277272 Killed                  ./fnn --mode memory --hidden $mid,$mid --batch 128 --steps 2 --precision $prec --exp maxsize_$label > "$dir/${label}_h$mid.log" 2>&1
+mixed hidden=18432 FAILED
+mixed hidden=17408 OK
+mixed hidden=17920 OK
+run_fnn.sh: line 150: 277300 Killed                  ./fnn --mode memory --hidden $mid,$mid --batch 128 --steps 2 --precision $prec --exp maxsize_$label > "$dir/${label}_h$mid.log" 2>&1
+mixed hidden=18176 FAILED
+MAXSIZE label=mixed precision=mixed largest_ok_hidden=17920 first_failed_hidden=18176
+batch=4096 OK
+batch=8192 OK
+batch=16384 OK
+batch=32768 OK
+batch=65536 OK
+batch=131072 OK
+batch=262144 FAILED rc=3
+MAXSIZE label=batch hidden=1024 largest_ok_batch=131072 first_failed_batch=262144
+stage=maxsize finished=2026-11-13T15:35:23-05:00  summary: /home/CAD04/ese566/fnn_project_v1/fnn_project/result-FNN_Fri Nov 13 02:46:02 PM EST 2026/maxsize/summary.md

@@ -1,0 +1,12 @@
+{
+  "state": "OBSERVED_BRACKET",
+  "largest_successful_n": 23296,
+  "next_nonpassing_n": 23552,
+  "next_nonpassing_status": "MEMORY_ERROR",
+  "resolution": 256,
+  "mode": "memory",
+  "verification": "NOT_PERFORMED",
+  "interpretation": "Observed bracket under these conditions; memory mode is not a full-solve maximum.",
+  "full_confirmation_n": 23296,
+  "full_confirmation_status": "MEMORY_ERROR"
+}

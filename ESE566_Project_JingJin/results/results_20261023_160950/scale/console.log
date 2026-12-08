@@ -1,0 +1,95 @@
+Stage: scale
+Architecture: sm_87
+Repeats: 3
+Extra flags: -Xptxas=-v
+2026-10-23T16:10:18-04:00
+2026-10-23T16:10:18-04:00
+make -B add ARCH=sm_87 TILE=16 THREADS=256 BLOCKS=0 REPEATS=3
+/home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/add 256
+OK
+/home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/add 512
+OK
+/home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/add 1024
+OK
+/home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/add 2048
+OK
+/home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/add 4096
+OK
+/home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/add 8192
+OK
+Saved /home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/results_20261023_160950/scale/add/timings.csv
+2026-10-23T16:10:27-04:00
+make -B transpose ARCH=sm_87 TILE=16 THREADS=256 BLOCKS=0 REPEATS=3
+/home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/transpose 256
+OK
+/home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/transpose 512
+OK
+/home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/transpose 1024
+OK
+/home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/transpose 2048
+OK
+/home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/transpose 4096
+OK
+/home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/transpose 8192
+OK
+Saved /home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/results_20261023_160950/scale/transpose/timings.csv
+2026-10-23T16:10:32-04:00
+make -B trace ARCH=sm_87 TILE=16 THREADS=256 BLOCKS=0 REPEATS=3
+/home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/trace 256
+OK
+/home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/trace 512
+OK
+/home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/trace 1024
+OK
+/home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/trace 2048
+OK
+/home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/trace 4096
+OK
+/home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/trace 8192
+OK
+Saved /home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/results_20261023_160950/scale/trace/timings.csv
+2026-10-23T16:10:37-04:00
+make -B matmul ARCH=sm_87 TILE=16 THREADS=256 BLOCKS=0 REPEATS=3
+/home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/matmul 128
+OK
+/home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/matmul 256
+OK
+/home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/matmul 512
+OK
+/home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/matmul 1024
+OK
+/home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/matmul 2048
+OK
+/home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/matmul 4096
+OK
+/home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/matmul 8192
+OK
+Saved /home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/results_20261023_160950/scale/matmul/timings.csv
+2026-10-23T16:11:23-04:00
+make -B inverse ARCH=sm_87 TILE=16 THREADS=256 BLOCKS=0 REPEATS=3
+/home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/inverse 16
+OK
+/home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/inverse 32
+OK
+/home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/inverse 64
+OK
+/home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/inverse 128
+OK
+/home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/inverse 256
+OK
+Saved /home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/results_20261023_160950/scale/inverse/timings.csv
+2026-10-23T16:11:26-04:00
+make -B eigen ARCH=sm_87 TILE=16 THREADS=256 BLOCKS=0 REPEATS=3
+/home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/eigen 16
+OK
+/home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/eigen 32
+OK
+/home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/eigen 64
+OK
+/home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/eigen 128
+OK
+/home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/eigen 256
+OK
+Saved /home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/results_20261023_160950/scale/eigen/timings.csv
+2026-10-23T16:11:29-04:00
+Saved stage: /home/cad03/ese566_projects/orin_experiments_v2/nano_matrix_project/results_20261023_160950/scale

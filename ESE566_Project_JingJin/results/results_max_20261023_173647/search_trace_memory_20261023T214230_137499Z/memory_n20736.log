@@ -1,0 +1,8 @@
+operation=trace N=20736 buffer_bytes=3439854224 precision=float32
+stage=host_allocate buffer=0 bytes=1719926784
+stage=host_allocate buffer=1 bytes=4
+stage=device_allocate buffer=0 bytes=1719926784
+stage=device_allocate buffer=1 bytes=4
+stage=device_allocate buffer=2 bytes=324
+stage=device_allocate buffer=3 bytes=324
+probe_status=MEMORY_OK checksum=1275325237

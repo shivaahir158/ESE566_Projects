@@ -1,0 +1,16 @@
+make: Warning: File 'Makefile' has modification time 3083 s in the future
+nvcc -O3 -std=c++11 -arch=sm_87 -DTILE=16 -DTHREADS=256 -DBLOCKS=0 -DREPEATS=3 -Xptxas=-v eigen.cu -o eigen
+ptxas info    : 0 bytes gmem
+ptxas info    : Compiling entry function '_Z16rotate_rows_cudaPKfPfS0_S0_iii' for 'sm_87'
+ptxas info    : Function properties for _Z16rotate_rows_cudaPKfPfS0_S0_iii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 21 registers, used 0 barriers, 396 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z19rotate_columns_cudaPKfPfS0_S0_iii' for 'sm_87'
+ptxas info    : Function properties for _Z19rotate_columns_cudaPKfPfS0_S0_iii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 21 registers, used 0 barriers, 396 bytes cmem[0]
+ptxas info    : Compiling entry function '_Z13rotation_cudaPKfPfS1_iii' for 'sm_87'
+ptxas info    : Function properties for _Z13rotation_cudaPKfPfS1_iii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 26 registers, used 0 barriers, 388 bytes cmem[0]
+make: warning:  Clock skew detected.  Your build may be incomplete.

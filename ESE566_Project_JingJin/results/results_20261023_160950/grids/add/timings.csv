@@ -1,0 +1,16 @@
+operation,n,tile,threads,blocks_setting,variant,run,solve_wall_ms,device_timeline_ms,solve_with_output_ms,status,log
+add,4096,,256,16,default,1,8.390829,8.341952,19.775984,OK,add_tile16_threads256_blocks16_n4096.log
+add,4096,,256,16,default,2,10.598796,10.570912,22.140083,OK,add_tile16_threads256_blocks16_n4096.log
+add,4096,,256,16,default,3,8.708983,8.678208,20.214492,OK,add_tile16_threads256_blocks16_n4096.log
+add,4096,,256,32,default,1,8.252265,8.221408,19.657357,OK,add_tile16_threads256_blocks32_n4096.log
+add,4096,,256,32,default,2,8.219817,8.188384,19.723599,OK,add_tile16_threads256_blocks32_n4096.log
+add,4096,,256,32,default,3,6.664861,6.633920,18.185732,OK,add_tile16_threads256_blocks32_n4096.log
+add,4096,,256,64,default,1,11.600617,11.568480,23.178066,OK,add_tile16_threads256_blocks64_n4096.log
+add,4096,,256,64,default,2,12.019733,11.987168,23.704993,OK,add_tile16_threads256_blocks64_n4096.log
+add,4096,,256,64,default,3,14.569501,14.535936,26.367404,OK,add_tile16_threads256_blocks64_n4096.log
+add,4096,,256,128,default,1,13.236568,13.209344,24.982790,OK,add_tile16_threads256_blocks128_n4096.log
+add,4096,,256,128,default,2,14.838918,14.811392,26.468753,OK,add_tile16_threads256_blocks128_n4096.log
+add,4096,,256,128,default,3,4.162199,4.132448,15.725631,OK,add_tile16_threads256_blocks128_n4096.log
+add,4096,,256,0,default,1,9.108291,9.076704,20.838673,OK,add_tile16_threads256_blocks0_n4096.log
+add,4096,,256,0,default,2,7.108682,7.080640,19.265124,OK,add_tile16_threads256_blocks0_n4096.log
+add,4096,,256,0,default,3,6.651613,6.624896,18.713332,OK,add_tile16_threads256_blocks0_n4096.log

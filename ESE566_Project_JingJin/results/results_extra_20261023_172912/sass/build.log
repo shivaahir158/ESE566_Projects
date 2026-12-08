@@ -1,0 +1,9 @@
+nvcc -O3 -std=c++11 -arch=sm_87  sfu.cu -o sfu
+nvcc -O3 -std=c++11 -arch=sm_87  matmul_half.cu -o matmul_half
+nvcc -O3 -std=c++11 -arch=sm_87  matmul_ilp.cu -o matmul_ilp
+make: Warning: File 'eigen.cu' has modification time 615 s in the future
+nvcc -O3 -std=c++11 -arch=sm_87 -DTILE=16 -DTHREADS=256 -DBLOCKS=0 -DREPEATS=3  eigen.cu -o eigen
+nvcc -O3 -std=c++11 -arch=sm_87 -DTILE=16 -DTHREADS=256 -DBLOCKS=0 -DREPEATS=3 --use_fast_math  eigen.cu -o eigen_fast
+nvcc -O3 -std=c++11 -arch=sm_87 -DTILE=16 -DTHREADS=256 -DBLOCKS=0 -DREPEATS=3  inverse.cu -o inverse
+nvcc -O3 -std=c++11 -arch=sm_87 -DTILE=16 -DTHREADS=256 -DBLOCKS=0 -DREPEATS=3 --use_fast_math  inverse.cu -o inverse_fast
+make: warning:  Clock skew detected.  Your build may be incomplete.

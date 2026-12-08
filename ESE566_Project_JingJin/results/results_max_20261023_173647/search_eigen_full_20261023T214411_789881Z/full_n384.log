@@ -1,0 +1,6 @@
+operation=eigen N=384 precision=float32 device=Orin
+threads=256 blocks=576
+run=1 solve_wall_ms=112.529439 device_timeline_ms=112.448898 solve_with_output_ms=112.571573
+best_solve_wall_ms=112.529439
+output_first=1.9987250566482544 output_last=2.9987039566040039
+sweeps=3 relative_offdiag=4.56586551e-08

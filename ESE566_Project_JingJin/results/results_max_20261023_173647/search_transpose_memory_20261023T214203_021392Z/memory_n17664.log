@@ -1,0 +1,6 @@
+operation=transpose N=17664 buffer_bytes=4992270336 precision=float32
+stage=host_allocate buffer=0 bytes=1248067584
+stage=host_allocate buffer=1 bytes=1248067584
+stage=device_allocate buffer=0 bytes=1248067584
+stage=device_allocate buffer=1 bytes=1248067584
+probe_status=MEMORY_OK checksum=4075455366

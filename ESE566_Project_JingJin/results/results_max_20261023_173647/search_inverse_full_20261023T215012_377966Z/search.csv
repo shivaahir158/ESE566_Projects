@@ -1,0 +1,2 @@
+mode,n,status,exit_code,timeout_s,whole_process_s,estimated_buffer_bytes,min_observed_available_bytes,max_observed_system_swap_used_bytes,system_swapin_pages_delta,system_swapout_pages_delta,solve_wall_ms,device_timeline_ms,solve_with_output_ms,log
+full,8192,INTERRUPTED,-2,300.0,60.708,1073774604,3714076672,1466687488,2320,0,,,,full_n8192.log
