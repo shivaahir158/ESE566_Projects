@@ -1,0 +1,571 @@
+
+==============================================================
+  MATRIX ADDITION
+==============================================================
+# Device: Orin (sm_87), 8 SMs, 1020 MHz, integrated=1
+#   regs/block=65536 regs/SM=65536  smem/block=49152 B smem/SM=167936 B  warp=32
+#   max threads/block=1024 max threads/SM=1536  L2=2048 KB  mem bus=128 bit
+#   memory: 1980.7 MB free / 7481.8 MB total (shared CPU/GPU DRAM on Jetson)
+#   canMapHostMemory=1 concurrentKernels=1 asyncEngines=2
+#   [kernel] add_2d<float>                      regs/thread= 12 smem/block=     0 B spill(local)=   0 B threads/block= 256 blocks/SM= 6 occupancy=100.0%
+KINFO,add_2d<float>,12,0,0,256,6,1.0000
+#   [kernel] add_1d<float>                      regs/thread= 14 smem/block=     0 B spill(local)=   0 B threads/block= 256 blocks/SM= 6 occupancy=100.0%
+KINFO,add_1d<float>,14,0,0,256,6,1.0000
+#   [kernel] add_vec4                           regs/thread= 20 smem/block=     0 B spill(local)=   0 B threads/block= 256 blocks/SM= 6 occupancy=100.0%
+KINFO,add_vec4,20,0,0,256,6,1.0000
+#   [kernel] add_half2                          regs/thread= 14 smem/block=     0 B spill(local)=   0 B threads/block= 256 blocks/SM= 6 occupancy=100.0%
+KINFO,add_half2,14,0,0,256,6,1.0000
+#   [kernel] add_1d<double>                     regs/thread= 14 smem/block=     0 B spill(local)=   0 B threads/block= 256 blocks/SM= 6 occupancy=100.0%
+KINFO,add_1d<double>,14,0,0,256,6,1.0000
+
+--- n = 256 (0.2 MB per fp32 matrix) ---
+  cpu                          fp32    n=256    1thread                     0.1682 ms       4.675 GB/s    err=0.000e+00
+RESULT,addition,cpu,fp32,256,1thread,0.168227,4.674826,GB/s,0.000000e+00
+  cpu                          fp32    n=256    openmp                      0.9545 ms       0.824 GB/s    err=5.960e-08
+RESULT,addition,cpu,fp32,256,openmp,0.954546,0.823881,GB/s,5.960464e-08
+  cpu                          fp32    n=256    openmp_on_pinned_mem        0.3306 ms       2.379 GB/s    err=5.960e-08
+RESULT,addition,cpu,fp32,256,openmp_on_pinned_mem,0.330631,2.378579,GB/s,5.960464e-08
+  add_2d                       fp32    n=256    thr8x8                      0.0216 ms      36.463 GB/s    err=5.960e-08
+RESULT,addition,add_2d,fp32,256,thr8x8,0.021568,36.462907,GB/s,5.960464e-08
+  add_2d                       fp32    n=256    thr16x16                    0.0164 ms      47.963 GB/s    err=5.960e-08
+RESULT,addition,add_2d,fp32,256,thr16x16,0.016397,47.962529,GB/s,5.960464e-08
+  add_2d                       fp32    n=256    thr32x4                     0.0164 ms      48.075 GB/s    err=5.960e-08
+RESULT,addition,add_2d,fp32,256,thr32x4,0.016358,48.075118,GB/s,5.960464e-08
+  add_2d                       fp32    n=256    thr32x8                     0.0173 ms      45.477 GB/s    err=5.960e-08
+RESULT,addition,add_2d,fp32,256,thr32x8,0.017293,45.477421,GB/s,5.960464e-08
+  add_2d                       fp32    n=256    thr32x16                    0.0172 ms      45.646 GB/s    err=5.960e-08
+RESULT,addition,add_2d,fp32,256,thr32x16,0.017229,45.646357,GB/s,5.960464e-08
+  add_2d                       fp32    n=256    thr32x32                    0.0203 ms      38.727 GB/s    err=5.960e-08
+RESULT,addition,add_2d,fp32,256,thr32x32,0.020307,38.726757,GB/s,5.960464e-08
+  add_2d                       fp32    n=256    thr16x64                    0.0239 ms      32.847 GB/s    err=5.960e-08
+RESULT,addition,add_2d,fp32,256,thr16x64,0.023942,32.846833,GB/s,5.960464e-08
+  add_2d                       fp32    n=256    thr4x64                     0.0325 ms      24.199 GB/s    err=5.960e-08
+RESULT,addition,add_2d,fp32,256,thr4x64,0.032499,24.198502,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=256    thr64_blk8                  0.0676 ms      11.634 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,256,thr64_blk8,0.067597,11.634160,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=256    thr64_blk32                 0.0248 ms      31.768 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,256,thr64_blk32,0.024755,31.768355,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=256    thr64_blk128                0.0155 ms      50.693 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,256,thr64_blk128,0.015514,50.693067,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=256    thr64_blk512                0.0182 ms      43.329 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,256,thr64_blk512,0.018150,43.328631,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=256    thr64_blk1024               0.0233 ms      33.730 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,256,thr64_blk1024,0.023315,33.730441,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=256    thr128_blk8                 0.0398 ms      19.772 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,256,thr128_blk8,0.039776,19.771520,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=256    thr128_blk32                0.0179 ms      43.964 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,256,thr128_blk32,0.017888,43.964221,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=256    thr128_blk128               0.0156 ms      50.485 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,256,thr128_blk128,0.015578,50.484801,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=256    thr128_blk512               0.0161 ms      48.859 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,256,thr128_blk512,0.016096,48.858848,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=256    thr128_blk512               0.0164 ms      47.888 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,256,thr128_blk512,0.016422,47.887762,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=256    thr256_blk8                 0.0254 ms      30.952 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,256,thr256_blk8,0.025408,30.952141,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=256    thr256_blk32                0.0169 ms      46.528 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,256,thr256_blk32,0.016902,46.527830,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=256    thr256_blk128               0.0171 ms      46.040 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,256,thr256_blk128,0.017082,46.039716,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=256    thr256_blk512               0.0193 ms      40.824 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,256,thr256_blk512,0.019264,40.823917,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=256    thr256_blk256               0.0161 ms      48.762 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,256,thr256_blk256,0.016128,48.761905,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=256    thr512_blk8                 0.0188 ms      41.839 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,256,thr512_blk8,0.018797,41.838611,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=256    thr512_blk32                0.0160 ms      49.191 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,256,thr512_blk32,0.015987,49.191357,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=256    thr512_blk128               0.0165 ms      47.665 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,256,thr512_blk128,0.016499,47.664854,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=256    thr512_blk512               0.0261 ms      30.081 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,256,thr512_blk512,0.026144,30.080781,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=256    thr512_blk128               0.0175 ms      44.830 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,256,thr512_blk128,0.017542,44.830355,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=256    thr1024_blk8                0.0155 ms      50.672 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,256,thr1024_blk8,0.015520,50.672162,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=256    thr1024_blk32               0.0188 ms      41.939 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,256,thr1024_blk32,0.018752,41.938568,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=256    thr1024_blk128              0.0301 ms      26.134 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,256,thr1024_blk128,0.030093,26.133560,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=256    thr1024_blk512              0.0647 ms      12.158 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,256,thr1024_blk512,0.064685,12.157910,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=256    thr1024_blk64               0.0260 ms      30.251 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,256,thr1024_blk64,0.025997,30.251107,GB/s,5.960464e-08
+  add_vec4                     fp32    n=256    thr256_blk128               0.0194 ms      40.434 GB/s    err=5.960e-08
+RESULT,addition,add_vec4,fp32,256,thr256_blk128,0.019450,40.434351,GB/s,5.960464e-08
+  add_vec4                     fp32    n=256    thr256_blk512               0.0235 ms      33.419 GB/s    err=5.960e-08
+RESULT,addition,add_vec4,fp32,256,thr256_blk512,0.023533,33.418547,GB/s,5.960464e-08
+  add_vec4                     fp32    n=256    thr256_blk64                0.0179 ms      43.996 GB/s    err=5.960e-08
+RESULT,addition,add_vec4,fp32,256,thr256_blk64,0.017875,43.995703,GB/s,5.960464e-08
+  precision                    fp64    n=256    thr256_blk256               0.0274 ms      57.380 GB/s    err=0.000e+00
+RESULT,addition,precision,fp64,256,thr256_blk256,0.027411,57.380345,GB/s,0.000000e+00
+  precision                    fp32    n=256    thr256_blk256               0.0204 ms      38.472 GB/s    err=5.960e-08
+RESULT,addition,precision,fp32,256,thr256_blk256,0.020442,38.472133,GB/s,5.960464e-08
+  precision                    fp16    n=256    half2_thr256_blk128         0.0157 ms      25.006 GB/s    err=9.754e-04
+RESULT,addition,precision,fp16,256,half2_thr256_blk128,0.015725,25.006104,GB/s,9.753704e-04
+  end_to_end_sync              fp32    n=256    h2d+h2d+kernel+d2h          0.1979 ms       3.975 GB/s    err=5.960e-08
+RESULT,addition,end_to_end_sync,fp32,256,h2d+h2d+kernel+d2h,0.197856,3.974770,GB/s,5.960464e-08
+  streams_pipeline             fp32    n=256    2_streams                   0.1221 ms       6.442 GB/s    err=5.960e-08
+RESULT,addition,streams_pipeline,fp32,256,2_streams,0.122080,6.441940,GB/s,5.960464e-08
+  streams_pipeline             fp32    n=256    4_streams                   0.1321 ms       5.953 GB/s    err=5.960e-08
+RESULT,addition,streams_pipeline,fp32,256,4_streams,0.132096,5.953489,GB/s,5.960464e-08
+  streams_pipeline             fp32    n=256    8_streams                   0.2064 ms       3.810 GB/s    err=5.960e-08
+RESULT,addition,streams_pipeline,fp32,256,8_streams,0.206400,3.810232,GB/s,5.960464e-08
+  streams_pipeline             fp32    n=256    16_streams                  0.5894 ms       1.334 GB/s    err=5.960e-08
+RESULT,addition,streams_pipeline,fp32,256,16_streams,0.589376,1.334347,GB/s,5.960464e-08
+  zero_copy                    fp32    n=256    mapped_thr256               0.0380 ms      20.701 GB/s    err=5.960e-08
+RESULT,addition,zero_copy,fp32,256,mapped_thr256,0.037990,20.700809,GB/s,5.960464e-08
+  hybrid_cpu_gpu               fp32    n=256    cpu_frac0.00                0.0729 ms      10.788 GB/s    err=5.960e-08
+RESULT,addition,hybrid_cpu_gpu,fp32,256,cpu_frac0.00,0.072897,10.788263,GB/s,5.960464e-08
+  hybrid_cpu_gpu               fp32    n=256    cpu_frac0.10                0.0711 ms      11.055 GB/s    err=5.960e-08
+RESULT,addition,hybrid_cpu_gpu,fp32,256,cpu_frac0.10,0.071138,11.055020,GB/s,5.960464e-08
+  hybrid_cpu_gpu               fp32    n=256    cpu_frac0.20                0.0526 ms      14.940 GB/s    err=5.960e-08
+RESULT,addition,hybrid_cpu_gpu,fp32,256,cpu_frac0.20,0.052641,14.939534,GB/s,5.960464e-08
+  hybrid_cpu_gpu               fp32    n=256    cpu_frac0.30                0.0530 ms      14.849 GB/s    err=5.960e-08
+RESULT,addition,hybrid_cpu_gpu,fp32,256,cpu_frac0.30,0.052961,14.849266,GB/s,5.960464e-08
+  hybrid_cpu_gpu               fp32    n=256    cpu_frac0.50                0.0486 ms      16.179 GB/s    err=5.960e-08
+RESULT,addition,hybrid_cpu_gpu,fp32,256,cpu_frac0.50,0.048609,16.178732,GB/s,5.960464e-08
+  hybrid_cpu_gpu               fp32    n=256    cpu_frac1.00                0.0135 ms      58.237 GB/s    err=5.960e-08
+RESULT,addition,hybrid_cpu_gpu,fp32,256,cpu_frac1.00,0.013504,58.236967,GB/s,5.960464e-08
+
+--- n = 512 (1.0 MB per fp32 matrix) ---
+  cpu                          fp32    n=512    1thread                     0.7612 ms       4.133 GB/s    err=0.000e+00
+RESULT,addition,cpu,fp32,512,1thread,0.761198,4.132602,GB/s,0.000000e+00
+  cpu                          fp32    n=512    openmp                      0.1158 ms      27.170 GB/s    err=5.960e-08
+RESULT,addition,cpu,fp32,512,openmp,0.115779,27.170109,GB/s,5.960464e-08
+  cpu                          fp32    n=512    openmp_on_pinned_mem        0.2813 ms      11.185 GB/s    err=5.960e-08
+RESULT,addition,cpu,fp32,512,openmp_on_pinned_mem,0.281253,11.184691,GB/s,5.960464e-08
+  add_2d                       fp32    n=512    thr8x8                      0.1386 ms      22.690 GB/s    err=5.960e-08
+RESULT,addition,add_2d,fp32,512,thr8x8,0.138637,22.690426,GB/s,5.960464e-08
+  add_2d                       fp32    n=512    thr16x16                    0.1227 ms      25.632 GB/s    err=5.960e-08
+RESULT,addition,add_2d,fp32,512,thr16x16,0.122726,25.632039,GB/s,5.960464e-08
+  add_2d                       fp32    n=512    thr32x4                     0.1129 ms      27.867 GB/s    err=5.960e-08
+RESULT,addition,add_2d,fp32,512,thr32x4,0.112883,27.867106,GB/s,5.960464e-08
+  add_2d                       fp32    n=512    thr32x8                     0.1105 ms      28.472 GB/s    err=5.960e-08
+RESULT,addition,add_2d,fp32,512,thr32x8,0.110483,28.472454,GB/s,5.960464e-08
+  add_2d                       fp32    n=512    thr32x16                    0.1105 ms      28.476 GB/s    err=5.960e-08
+RESULT,addition,add_2d,fp32,512,thr32x16,0.110470,28.475755,GB/s,5.960464e-08
+  add_2d                       fp32    n=512    thr32x32                    0.1410 ms      22.315 GB/s    err=5.960e-08
+RESULT,addition,add_2d,fp32,512,thr32x32,0.140966,22.315445,GB/s,5.960464e-08
+  add_2d                       fp32    n=512    thr16x64                    0.1418 ms      22.182 GB/s    err=5.960e-08
+RESULT,addition,add_2d,fp32,512,thr16x64,0.141818,22.181506,GB/s,5.960464e-08
+  add_2d                       fp32    n=512    thr4x64                     0.2221 ms      14.162 GB/s    err=5.960e-08
+RESULT,addition,add_2d,fp32,512,thr4x64,0.222131,14.161576,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=512    thr64_blk8                  0.8907 ms       3.532 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,512,thr64_blk8,0.890675,3.531846,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=512    thr64_blk32                 0.2397 ms      13.126 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,512,thr64_blk32,0.239654,13.126102,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=512    thr64_blk128                0.1115 ms      28.209 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,512,thr64_blk128,0.111514,28.209366,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=512    thr64_blk512                0.1143 ms      27.521 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,512,thr64_blk512,0.114304,27.520719,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=512    thr64_blk4096               0.1203 ms      26.154 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,512,thr64_blk4096,0.120275,26.154419,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=512    thr128_blk8                 1.0060 ms       3.127 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,512,thr128_blk8,1.005978,3.127036,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=512    thr128_blk32                0.1361 ms      23.108 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,512,thr128_blk32,0.136134,23.107517,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=512    thr128_blk128               0.1200 ms      26.217 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,512,thr128_blk128,0.119987,26.217195,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=512    thr128_blk512               0.1112 ms      28.278 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,512,thr128_blk512,0.111245,28.277529,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=512    thr128_blk2048              0.1105 ms      28.472 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,512,thr128_blk2048,0.110483,28.472454,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=512    thr256_blk8                 0.2413 ms      13.039 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,512,thr256_blk8,0.241261,13.038704,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=512    thr256_blk32                0.1117 ms      28.167 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,512,thr256_blk32,0.111680,28.167337,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=512    thr256_blk128               0.1108 ms      28.382 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,512,thr256_blk128,0.110835,28.382032,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=512    thr256_blk512               0.1111 ms      28.322 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,512,thr256_blk512,0.111072,28.321520,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=512    thr256_blk1024              0.1098 ms      28.655 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,512,thr256_blk1024,0.109779,28.655045,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=512    thr512_blk8                 0.1034 ms      30.408 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,512,thr512_blk8,0.103450,30.408315,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=512    thr512_blk32                0.0780 ms      40.328 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,512,thr512_blk32,0.078003,40.328193,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=512    thr512_blk128               0.0740 ms      42.537 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,512,thr512_blk128,0.073952,42.537427,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=512    thr512_blk512               0.0726 ms      43.336 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,512,thr512_blk512,0.072589,43.336271,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=512    thr512_blk512               0.0722 ms      43.598 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,512,thr512_blk512,0.072154,43.597659,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=512    thr1024_blk8                0.0738 ms      42.604 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,512,thr1024_blk8,0.073837,42.603799,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=512    thr1024_blk32               0.0756 ms      41.587 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,512,thr1024_blk32,0.075642,41.587273,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=512    thr1024_blk128              0.0879 ms      35.776 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,512,thr1024_blk128,0.087930,35.775530,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=512    thr1024_blk512              0.1216 ms      25.876 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,512,thr1024_blk512,0.121568,25.876283,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=512    thr1024_blk256              0.1024 ms      30.732 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,512,thr1024_blk256,0.102362,30.731525,GB/s,5.960464e-08
+  add_vec4                     fp32    n=512    thr256_blk128               0.0683 ms      46.031 GB/s    err=5.960e-08
+RESULT,addition,add_vec4,fp32,512,thr256_blk128,0.068339,46.031093,GB/s,5.960464e-08
+  add_vec4                     fp32    n=512    thr256_blk512               0.0681 ms      46.178 GB/s    err=5.960e-08
+RESULT,addition,add_vec4,fp32,512,thr256_blk512,0.068122,46.178130,GB/s,5.960464e-08
+  add_vec4                     fp32    n=512    thr256_blk256               0.0696 ms      45.201 GB/s    err=5.960e-08
+RESULT,addition,add_vec4,fp32,512,thr256_blk256,0.069594,45.201397,GB/s,5.960464e-08
+  precision                    fp64    n=512    thr256_blk1024              0.1250 ms      50.312 GB/s    err=0.000e+00
+RESULT,addition,precision,fp64,512,thr256_blk1024,0.125050,50.311682,GB/s,0.000000e+00
+  precision                    fp32    n=512    thr256_blk1024              0.0749 ms      42.021 GB/s    err=5.960e-08
+RESULT,addition,precision,fp32,512,thr256_blk1024,0.074861,42.021033,GB/s,5.960464e-08
+  precision                    fp16    n=512    half2_thr256_blk512         0.0237 ms      66.422 GB/s    err=9.748e-04
+RESULT,addition,precision,fp16,512,half2_thr256_blk512,0.023680,66.421623,GB/s,9.748340e-04
+  end_to_end_sync              fp32    n=512    h2d+h2d+kernel+d2h          0.3864 ms       8.141 GB/s    err=5.960e-08
+RESULT,addition,end_to_end_sync,fp32,512,h2d+h2d+kernel+d2h,0.386400,8.141118,GB/s,5.960464e-08
+  streams_pipeline             fp32    n=512    2_streams                   0.3170 ms       9.923 GB/s    err=5.960e-08
+RESULT,addition,streams_pipeline,fp32,512,2_streams,0.317024,9.922681,GB/s,5.960464e-08
+  streams_pipeline             fp32    n=512    4_streams                   0.3087 ms      10.190 GB/s    err=5.960e-08
+RESULT,addition,streams_pipeline,fp32,512,4_streams,0.308704,10.190111,GB/s,5.960464e-08
+  streams_pipeline             fp32    n=512    8_streams                   0.3321 ms       9.471 GB/s    err=5.960e-08
+RESULT,addition,streams_pipeline,fp32,512,8_streams,0.332128,9.471433,GB/s,5.960464e-08
+  streams_pipeline             fp32    n=512    16_streams                  0.4005 ms       7.854 GB/s    err=5.960e-08
+RESULT,addition,streams_pipeline,fp32,512,16_streams,0.400512,7.854266,GB/s,5.960464e-08
+  zero_copy                    fp32    n=512    mapped_thr256               0.0707 ms      44.522 GB/s    err=5.960e-08
+RESULT,addition,zero_copy,fp32,512,mapped_thr256,0.070656,44.521738,GB/s,5.960464e-08
+  hybrid_cpu_gpu               fp32    n=512    cpu_frac0.00                0.1124 ms      27.982 GB/s    err=5.960e-08
+RESULT,addition,hybrid_cpu_gpu,fp32,512,cpu_frac0.00,0.112418,27.982423,GB/s,5.960464e-08
+  hybrid_cpu_gpu               fp32    n=512    cpu_frac0.10                0.1058 ms      29.743 GB/s    err=5.960e-08
+RESULT,addition,hybrid_cpu_gpu,fp32,512,cpu_frac0.10,0.105762,29.743462,GB/s,5.960464e-08
+  hybrid_cpu_gpu               fp32    n=512    cpu_frac0.20                0.0993 ms      31.690 GB/s    err=5.960e-08
+RESULT,addition,hybrid_cpu_gpu,fp32,512,cpu_frac0.20,0.099265,31.690203,GB/s,5.960464e-08
+  hybrid_cpu_gpu               fp32    n=512    cpu_frac0.30                0.0953 ms      32.998 GB/s    err=5.960e-08
+RESULT,addition,hybrid_cpu_gpu,fp32,512,cpu_frac0.30,0.095330,32.998301,GB/s,5.960464e-08
+  hybrid_cpu_gpu               fp32    n=512    cpu_frac0.50                0.0753 ms      41.795 GB/s    err=5.960e-08
+RESULT,addition,hybrid_cpu_gpu,fp32,512,cpu_frac0.50,0.075265,41.795363,GB/s,5.960464e-08
+  hybrid_cpu_gpu               fp32    n=512    cpu_frac1.00                0.0748 ms      42.063 GB/s    err=5.960e-08
+RESULT,addition,hybrid_cpu_gpu,fp32,512,cpu_frac1.00,0.074786,42.063060,GB/s,5.960464e-08
+
+--- n = 1024 (4.0 MB per fp32 matrix) ---
+  cpu                          fp32    n=1024   1thread                     2.3542 ms       5.345 GB/s    err=0.000e+00
+RESULT,addition,cpu,fp32,1024,1thread,2.354155,5.344980,GB/s,0.000000e+00
+  cpu                          fp32    n=1024   openmp                      0.8998 ms      13.984 GB/s    err=5.960e-08
+RESULT,addition,cpu,fp32,1024,openmp,0.899825,13.983732,GB/s,5.960464e-08
+  cpu                          fp32    n=1024   openmp_on_pinned_mem        1.1281 ms      11.155 GB/s    err=5.960e-08
+RESULT,addition,cpu,fp32,1024,openmp_on_pinned_mem,1.128053,11.154540,GB/s,5.960464e-08
+  add_2d                       fp32    n=1024   thr8x8                      0.3354 ms      37.511 GB/s    err=5.960e-08
+RESULT,addition,add_2d,fp32,1024,thr8x8,0.335443,37.511305,GB/s,5.960464e-08
+  add_2d                       fp32    n=1024   thr16x16                    0.2665 ms      47.213 GB/s    err=5.960e-08
+RESULT,addition,add_2d,fp32,1024,thr16x16,0.266515,47.212738,GB/s,5.960464e-08
+  add_2d                       fp32    n=1024   thr32x4                     0.2463 ms      51.094 GB/s    err=5.960e-08
+RESULT,addition,add_2d,fp32,1024,thr32x4,0.246272,51.093556,GB/s,5.960464e-08
+  add_2d                       fp32    n=1024   thr32x8                     0.2502 ms      50.287 GB/s    err=5.960e-08
+RESULT,addition,add_2d,fp32,1024,thr32x8,0.250221,50.287233,GB/s,5.960464e-08
+  add_2d                       fp32    n=1024   thr32x16                    0.2558 ms      49.189 GB/s    err=5.960e-08
+RESULT,addition,add_2d,fp32,1024,thr32x16,0.255808,49.188892,GB/s,5.960464e-08
+  add_2d                       fp32    n=1024   thr32x32                    0.3676 ms      34.228 GB/s    err=5.960e-08
+RESULT,addition,add_2d,fp32,1024,thr32x32,0.367616,34.228412,GB/s,5.960464e-08
+  add_2d                       fp32    n=1024   thr16x64                    0.3623 ms      34.734 GB/s    err=5.960e-08
+RESULT,addition,add_2d,fp32,1024,thr16x64,0.362266,34.733939,GB/s,5.960464e-08
+  add_2d                       fp32    n=1024   thr4x64                     0.5228 ms      24.070 GB/s    err=5.960e-08
+RESULT,addition,add_2d,fp32,1024,thr4x64,0.522771,24.069633,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=1024   thr64_blk8                  2.4292 ms       5.180 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,1024,thr64_blk8,2.429152,5.179961,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=1024   thr64_blk32                 0.5583 ms      22.536 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,1024,thr64_blk32,0.558342,22.536193,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=1024   thr64_blk128                0.2257 ms      55.742 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,1024,thr64_blk128,0.225734,55.742112,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=1024   thr64_blk512                0.2137 ms      58.873 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,1024,thr64_blk512,0.213728,58.873485,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=1024   thr64_blk16384              0.2264 ms      55.575 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,1024,thr64_blk16384,0.226413,55.575090,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=1024   thr128_blk8                 0.9929 ms      12.673 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,1024,thr128_blk8,0.992870,12.673267,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=1024   thr128_blk32                0.2905 ms      43.318 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,1024,thr128_blk32,0.290477,43.318131,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=1024   thr128_blk128               0.2275 ms      55.320 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,1024,thr128_blk128,0.227456,55.320202,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=1024   thr128_blk512               0.2129 ms      59.107 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,1024,thr128_blk512,0.212883,59.107115,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=1024   thr128_blk8192              0.2106 ms      59.754 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,1024,thr128_blk8192,0.210579,59.753821,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=1024   thr256_blk8                 0.5154 ms      24.415 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,1024,thr256_blk8,0.515379,24.414862,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=1024   thr256_blk32                0.2183 ms      57.636 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,1024,thr256_blk32,0.218317,57.636024,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=1024   thr256_blk128               0.2110 ms      59.647 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,1024,thr256_blk128,0.210957,59.646863,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=1024   thr256_blk512               0.2085 ms      60.361 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,1024,thr256_blk512,0.208461,60.361044,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=1024   thr256_blk4096              0.2074 ms      60.668 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,1024,thr256_blk4096,0.207405,60.668372,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=1024   thr512_blk8                 0.2926 ms      43.007 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,1024,thr512_blk8,0.292576,43.007326,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=1024   thr512_blk32                0.2318 ms      54.283 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,1024,thr512_blk32,0.231802,54.283111,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=1024   thr512_blk128               0.2177 ms      57.800 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,1024,thr512_blk128,0.217696,57.800383,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=1024   thr512_blk512               0.2150 ms      58.513 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,1024,thr512_blk512,0.215046,58.512543,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=1024   thr512_blk2048              0.2143 ms      58.728 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,1024,thr512_blk2048,0.214259,58.727525,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=1024   thr1024_blk8                0.2135 ms      58.939 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,1024,thr1024_blk8,0.213491,58.938785,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=1024   thr1024_blk32               0.2218 ms      56.726 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,1024,thr1024_blk32,0.221818,56.726396,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=1024   thr1024_blk128              0.2235 ms      56.307 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,1024,thr1024_blk128,0.223469,56.307240,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=1024   thr1024_blk512              0.2391 ms      52.622 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,1024,thr1024_blk512,0.239117,52.622447,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=1024   thr1024_blk1024             0.2668 ms      47.158 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,1024,thr1024_blk1024,0.266822,47.158380,GB/s,5.960464e-08
+  add_vec4                     fp32    n=1024   thr256_blk128               0.2047 ms      61.459 GB/s    err=5.960e-08
+RESULT,addition,add_vec4,fp32,1024,thr256_blk128,0.204736,61.459208,GB/s,5.960464e-08
+  add_vec4                     fp32    n=1024   thr256_blk512               0.2090 ms      60.209 GB/s    err=5.960e-08
+RESULT,addition,add_vec4,fp32,1024,thr256_blk512,0.208986,60.209470,GB/s,5.960464e-08
+  add_vec4                     fp32    n=1024   thr256_blk1024              0.2019 ms      62.320 GB/s    err=5.960e-08
+RESULT,addition,add_vec4,fp32,1024,thr256_blk1024,0.201907,62.320273,GB/s,5.960464e-08
+  precision                    fp64    n=1024   thr256_blk4096              0.4379 ms      57.473 GB/s    err=0.000e+00
+RESULT,addition,precision,fp64,1024,thr256_blk4096,0.437869,57.473438,GB/s,0.000000e+00
+  precision                    fp32    n=1024   thr256_blk4096              0.2409 ms      52.224 GB/s    err=5.960e-08
+RESULT,addition,precision,fp32,1024,thr256_blk4096,0.240941,52.224080,GB/s,5.960464e-08
+  precision                    fp16    n=1024   half2_thr256_blk2048        0.1181 ms      53.252 GB/s    err=9.753e-04
+RESULT,addition,precision,fp16,1024,half2_thr256_blk2048,0.118144,53.252439,GB/s,9.753108e-04
+  end_to_end_sync              fp32    n=1024   h2d+h2d+kernel+d2h          0.8444 ms      14.902 GB/s    err=5.960e-08
+RESULT,addition,end_to_end_sync,fp32,1024,h2d+h2d+kernel+d2h,0.844352,14.902448,GB/s,5.960464e-08
+  streams_pipeline             fp32    n=1024   2_streams                   0.8591 ms      14.647 GB/s    err=5.960e-08
+RESULT,addition,streams_pipeline,fp32,1024,2_streams,0.859072,14.647098,GB/s,5.960464e-08
+  streams_pipeline             fp32    n=1024   4_streams                   0.8508 ms      14.789 GB/s    err=5.960e-08
+RESULT,addition,streams_pipeline,fp32,1024,4_streams,0.850816,14.789228,GB/s,5.960464e-08
+  streams_pipeline             fp32    n=1024   8_streams                   0.8103 ms      15.529 GB/s    err=5.960e-08
+RESULT,addition,streams_pipeline,fp32,1024,8_streams,0.810304,15.528631,GB/s,5.960464e-08
+  streams_pipeline             fp32    n=1024   16_streams                  0.8361 ms      15.050 GB/s    err=5.960e-08
+RESULT,addition,streams_pipeline,fp32,1024,16_streams,0.836064,15.050178,GB/s,5.960464e-08
+  zero_copy                    fp32    n=1024   mapped_thr256               0.2039 ms      61.708 GB/s    err=5.960e-08
+RESULT,addition,zero_copy,fp32,1024,mapped_thr256,0.203910,61.708046,GB/s,5.960464e-08
+  hybrid_cpu_gpu               fp32    n=1024   cpu_frac0.00                0.2930 ms      42.950 GB/s    err=5.960e-08
+RESULT,addition,hybrid_cpu_gpu,fp32,1024,cpu_frac0.00,0.292965,42.950223,GB/s,5.960464e-08
+  hybrid_cpu_gpu               fp32    n=1024   cpu_frac0.10                0.5150 ms      24.434 GB/s    err=5.960e-08
+RESULT,addition,hybrid_cpu_gpu,fp32,1024,cpu_frac0.10,0.514985,24.433550,GB/s,5.960464e-08
+  hybrid_cpu_gpu               fp32    n=1024   cpu_frac0.20                0.5314 ms      23.677 GB/s    err=5.960e-08
+RESULT,addition,hybrid_cpu_gpu,fp32,1024,cpu_frac0.20,0.531434,23.677281,GB/s,5.960464e-08
+  hybrid_cpu_gpu               fp32    n=1024   cpu_frac0.30                0.4143 ms      30.373 GB/s    err=5.960e-08
+RESULT,addition,hybrid_cpu_gpu,fp32,1024,cpu_frac0.30,0.414279,30.373038,GB/s,5.960464e-08
+  hybrid_cpu_gpu               fp32    n=1024   cpu_frac0.50                0.7177 ms      17.532 GB/s    err=5.960e-08
+RESULT,addition,hybrid_cpu_gpu,fp32,1024,cpu_frac0.50,0.717709,17.532053,GB/s,5.960464e-08
+  hybrid_cpu_gpu               fp32    n=1024   cpu_frac1.00                0.9835 ms      12.794 GB/s    err=5.960e-08
+RESULT,addition,hybrid_cpu_gpu,fp32,1024,cpu_frac1.00,0.983474,12.794351,GB/s,5.960464e-08
+
+--- n = 2048 (16.0 MB per fp32 matrix) ---
+  cpu                          fp32    n=2048   1thread                     5.5395 ms       9.086 GB/s    err=0.000e+00
+RESULT,addition,cpu,fp32,2048,1thread,5.539525,9.085914,GB/s,0.000000e+00
+  cpu                          fp32    n=2048   openmp                      3.4025 ms      14.792 GB/s    err=5.960e-08
+RESULT,addition,cpu,fp32,2048,openmp,3.402526,14.792436,GB/s,5.960464e-08
+  cpu                          fp32    n=2048   openmp_on_pinned_mem        7.7728 ms       6.475 GB/s    err=5.960e-08
+RESULT,addition,cpu,fp32,2048,openmp_on_pinned_mem,7.772815,6.475344,GB/s,5.960464e-08
+  add_2d                       fp32    n=2048   thr8x8                      2.0162 ms      24.963 GB/s    err=5.960e-08
+RESULT,addition,add_2d,fp32,2048,thr8x8,2.016218,24.963399,GB/s,5.960464e-08
+  add_2d                       fp32    n=2048   thr16x16                    1.7063 ms      29.498 GB/s    err=5.960e-08
+RESULT,addition,add_2d,fp32,2048,thr16x16,1.706259,29.498244,GB/s,5.960464e-08
+  add_2d                       fp32    n=2048   thr32x4                     1.5390 ms      32.703 GB/s    err=5.960e-08
+RESULT,addition,add_2d,fp32,2048,thr32x4,1.539046,32.703139,GB/s,5.960464e-08
+  add_2d                       fp32    n=2048   thr32x8                     1.5398 ms      32.687 GB/s    err=5.960e-08
+RESULT,addition,add_2d,fp32,2048,thr32x8,1.539814,32.686829,GB/s,5.960464e-08
+  add_2d                       fp32    n=2048   thr32x16                    1.5311 ms      32.872 GB/s    err=5.960e-08
+RESULT,addition,add_2d,fp32,2048,thr32x16,1.531149,32.871820,GB/s,5.960464e-08
+  add_2d                       fp32    n=2048   thr32x32                    1.3840 ms      36.367 GB/s    err=5.960e-08
+RESULT,addition,add_2d,fp32,2048,thr32x32,1.383994,36.366965,GB/s,5.960464e-08
+  add_2d                       fp32    n=2048   thr16x64                    1.2030 ms      41.839 GB/s    err=5.960e-08
+RESULT,addition,add_2d,fp32,2048,thr16x64,1.202976,41.839279,GB/s,5.960464e-08
+  add_2d                       fp32    n=2048   thr4x64                     1.1322 ms      44.453 GB/s    err=5.960e-08
+RESULT,addition,add_2d,fp32,2048,thr4x64,1.132243,44.453038,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=2048   thr64_blk8                  8.7081 ms       5.780 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,2048,thr64_blk8,8.708135,5.779843,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=2048   thr64_blk32                 2.0156 ms      24.971 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,2048,thr64_blk32,2.015584,24.971248,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=2048   thr64_blk128                0.8179 ms      61.540 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,2048,thr64_blk128,0.817869,61.540000,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=2048   thr64_blk512                0.9075 ms      55.460 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,2048,thr64_blk512,0.907526,55.460259,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=2048   thr64_blk65536              0.8752 ms      57.511 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,2048,thr64_blk65536,0.875162,57.511267,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=2048   thr128_blk8                 3.9167 ms      12.851 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,2048,thr128_blk8,3.916698,12.850532,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=2048   thr128_blk32                1.1210 ms      44.897 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,2048,thr128_blk32,1.121037,44.897411,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=2048   thr128_blk128               0.8820 ms      57.064 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,2048,thr128_blk128,0.882022,57.063913,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=2048   thr128_blk512               1.2259 ms      41.057 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,2048,thr128_blk512,1.225907,41.056654,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=2048   thr128_blk32768             0.7982 ms      63.055 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,2048,thr128_blk32768,0.798221,63.054798,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=2048   thr256_blk8                 2.0136 ms      24.996 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,2048,thr256_blk8,2.013562,24.996327,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=2048   thr256_blk32                0.8116 ms      62.018 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,2048,thr256_blk32,0.811571,62.017535,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=2048   thr256_blk128               0.8039 ms      62.610 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,2048,thr256_blk128,0.803891,62.610026,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=2048   thr256_blk512               0.8041 ms      62.592 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,2048,thr256_blk512,0.804128,62.591588,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=2048   thr256_blk16384             0.7996 ms      62.950 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,2048,thr256_blk16384,0.799552,62.949810,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=2048   thr512_blk8                 1.1329 ms      44.429 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,2048,thr512_blk8,1.132864,44.428676,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=2048   thr512_blk32                0.8749 ms      57.529 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,2048,thr512_blk32,0.874893,57.528930,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=2048   thr512_blk128               0.8210 ms      61.308 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,2048,thr512_blk128,0.820966,61.307803,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=2048   thr512_blk512               0.8084 ms      62.260 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,2048,thr512_blk512,0.808416,62.259588,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=2048   thr512_blk8192              0.8421 ms      59.767 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,2048,thr512_blk8192,0.842131,59.766987,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=2048   thr1024_blk8                1.2252 ms      41.082 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,2048,thr1024_blk8,1.225152,41.081962,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=2048   thr1024_blk32               1.1700 ms      43.018 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,2048,thr1024_blk32,1.170010,43.018149,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=2048   thr1024_blk128              0.9718 ms      51.790 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,2048,thr1024_blk128,0.971840,51.790055,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=2048   thr1024_blk512              1.0309 ms      48.823 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,2048,thr1024_blk512,1.030906,48.822751,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=2048   thr1024_blk4096             1.5784 ms      31.889 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,2048,thr1024_blk4096,1.578362,31.888540,GB/s,5.960464e-08
+  add_vec4                     fp32    n=2048   thr256_blk128               0.9156 ms      54.969 GB/s    err=5.960e-08
+RESULT,addition,add_vec4,fp32,2048,thr256_blk128,0.915642,54.968721,GB/s,5.960464e-08
+  add_vec4                     fp32    n=2048   thr256_blk512               0.9169 ms      54.894 GB/s    err=5.960e-08
+RESULT,addition,add_vec4,fp32,2048,thr256_blk512,0.916896,54.893520,GB/s,5.960464e-08
+  add_vec4                     fp32    n=2048   thr256_blk4096              0.9160 ms      54.949 GB/s    err=5.960e-08
+RESULT,addition,add_vec4,fp32,2048,thr256_blk4096,0.915968,54.949130,GB/s,5.960464e-08
+  precision                    fp64    n=2048   thr256_blk16384             1.8204 ms      55.298 GB/s    err=0.000e+00
+RESULT,addition,precision,fp64,2048,thr256_blk16384,1.820371,55.298223,GB/s,0.000000e+00
+  precision                    fp32    n=2048   thr256_blk16384             0.9672 ms      52.040 GB/s    err=5.960e-08
+RESULT,addition,precision,fp32,2048,thr256_blk16384,0.967168,52.040231,GB/s,5.960464e-08
+  precision                    fp16    n=2048   half2_thr256_blk8192        0.4799 ms      52.439 GB/s    err=9.749e-04
+RESULT,addition,precision,fp16,2048,half2_thr256_blk8192,0.479910,52.438585,GB/s,9.748936e-04
+  end_to_end_sync              fp32    n=2048   h2d+h2d+kernel+d2h          6.0684 ms       8.294 GB/s    err=5.960e-08
+RESULT,addition,end_to_end_sync,fp32,2048,h2d+h2d+kernel+d2h,6.068384,8.294077,GB/s,5.960464e-08
+  streams_pipeline             fp32    n=2048   2_streams                   3.1672 ms      15.892 GB/s    err=5.960e-08
+RESULT,addition,streams_pipeline,fp32,2048,2_streams,3.167200,15.891528,GB/s,5.960464e-08
+  streams_pipeline             fp32    n=2048   4_streams                   2.9348 ms      17.150 GB/s    err=5.960e-08
+RESULT,addition,streams_pipeline,fp32,2048,4_streams,2.934752,17.150222,GB/s,5.960464e-08
+  streams_pipeline             fp32    n=2048   8_streams                   2.9469 ms      17.079 GB/s    err=5.960e-08
+RESULT,addition,streams_pipeline,fp32,2048,8_streams,2.946912,17.079454,GB/s,5.960464e-08
+  streams_pipeline             fp32    n=2048   16_streams                  2.9449 ms      17.091 GB/s    err=5.960e-08
+RESULT,addition,streams_pipeline,fp32,2048,16_streams,2.944864,17.091332,GB/s,5.960464e-08
+  zero_copy                    fp32    n=2048   mapped_thr256               0.7932 ms      63.453 GB/s    err=5.960e-08
+RESULT,addition,zero_copy,fp32,2048,mapped_thr256,0.793210,63.453149,GB/s,5.960464e-08
+  hybrid_cpu_gpu               fp32    n=2048   cpu_frac0.00                1.2933 ms      38.916 GB/s    err=5.960e-08
+RESULT,addition,hybrid_cpu_gpu,fp32,2048,cpu_frac0.00,1.293336,38.916142,GB/s,5.960464e-08
+  hybrid_cpu_gpu               fp32    n=2048   cpu_frac0.10                1.2040 ms      41.803 GB/s    err=5.960e-08
+RESULT,addition,hybrid_cpu_gpu,fp32,2048,cpu_frac0.10,1.204022,41.802931,GB/s,5.960464e-08
+  hybrid_cpu_gpu               fp32    n=2048   cpu_frac0.20                1.1318 ms      44.472 GB/s    err=5.960e-08
+RESULT,addition,hybrid_cpu_gpu,fp32,2048,cpu_frac0.20,1.131764,44.471858,GB/s,5.960464e-08
+  hybrid_cpu_gpu               fp32    n=2048   cpu_frac0.30                1.1176 ms      45.037 GB/s    err=5.960e-08
+RESULT,addition,hybrid_cpu_gpu,fp32,2048,cpu_frac0.30,1.117557,45.037209,GB/s,5.960464e-08
+  hybrid_cpu_gpu               fp32    n=2048   cpu_frac0.50                1.7182 ms      29.294 GB/s    err=5.960e-08
+RESULT,addition,hybrid_cpu_gpu,fp32,2048,cpu_frac0.50,1.718176,29.293651,GB/s,5.960464e-08
+  hybrid_cpu_gpu               fp32    n=2048   cpu_frac1.00                2.0999 ms      23.968 GB/s    err=5.960e-08
+RESULT,addition,hybrid_cpu_gpu,fp32,2048,cpu_frac1.00,2.099942,23.968113,GB/s,5.960464e-08
+
+--- n = 4096 (64.0 MB per fp32 matrix) ---
+  cpu                          fp32    n=4096   openmp                     12.9731 ms      15.519 GB/s    err=5.960e-08
+RESULT,addition,cpu,fp32,4096,openmp,12.973102,15.518770,GB/s,5.960464e-08
+  cpu                          fp32    n=4096   openmp_on_pinned_mem       17.4806 ms      11.517 GB/s    err=5.960e-08
+RESULT,addition,cpu,fp32,4096,openmp_on_pinned_mem,17.480641,11.517117,GB/s,5.960464e-08
+  add_2d                       fp32    n=4096   thr8x8                      3.8193 ms      52.713 GB/s    err=5.960e-08
+RESULT,addition,add_2d,fp32,4096,thr8x8,3.819264,52.713454,GB/s,5.960464e-08
+  add_2d                       fp32    n=4096   thr16x16                    3.7818 ms      53.236 GB/s    err=5.960e-08
+RESULT,addition,add_2d,fp32,4096,thr16x16,3.781785,53.235857,GB/s,5.960464e-08
+  add_2d                       fp32    n=4096   thr32x4                     3.5722 ms      56.359 GB/s    err=5.960e-08
+RESULT,addition,add_2d,fp32,4096,thr32x4,3.572192,56.359399,GB/s,5.960464e-08
+  add_2d                       fp32    n=4096   thr32x8                     4.4384 ms      45.360 GB/s    err=5.960e-08
+RESULT,addition,add_2d,fp32,4096,thr32x8,4.438419,45.359975,GB/s,5.960464e-08
+  add_2d                       fp32    n=4096   thr32x16                    3.7647 ms      53.477 GB/s    err=5.960e-08
+RESULT,addition,add_2d,fp32,4096,thr32x16,3.764742,53.476858,GB/s,5.960464e-08
+  add_2d                       fp32    n=4096   thr32x32                    4.5818 ms      43.941 GB/s    err=5.960e-08
+RESULT,addition,add_2d,fp32,4096,thr32x32,4.581754,43.940946,GB/s,5.960464e-08
+  add_2d                       fp32    n=4096   thr16x64                    5.3354 ms      37.734 GB/s    err=5.960e-08
+RESULT,addition,add_2d,fp32,4096,thr16x64,5.335424,37.733945,GB/s,5.960464e-08
+  add_2d                       fp32    n=4096   thr4x64                     7.2557 ms      27.747 GB/s    err=5.960e-08
+RESULT,addition,add_2d,fp32,4096,thr4x64,7.255674,27.747470,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=4096   thr64_blk8                 32.8526 ms       6.128 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,4096,thr64_blk8,32.852551,6.128188,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=4096   thr64_blk32                 8.0453 ms      25.024 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,4096,thr64_blk32,8.045312,25.024088,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=4096   thr64_blk128                3.2960 ms      61.082 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,4096,thr64_blk128,3.295993,61.082221,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=4096   thr64_blk512                3.2815 ms      61.351 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,4096,thr64_blk512,3.281530,61.351447,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=4096   thr64_blk262144             5.3190 ms      37.851 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,4096,thr64_blk262144,5.318957,37.850766,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=4096   thr128_blk8                15.6958 ms      12.827 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,4096,thr128_blk8,15.695783,12.826795,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=4096   thr128_blk32                4.4592 ms      45.148 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,4096,thr128_blk32,4.459226,45.148330,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=4096   thr128_blk128               3.4810 ms      57.835 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,4096,thr128_blk128,3.481043,57.835129,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=4096   thr128_blk512               3.2790 ms      61.398 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,4096,thr128_blk512,3.279046,61.397911,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=4096   thr128_blk131072            5.6409 ms      35.690 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,4096,thr128_blk131072,5.640947,35.690209,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=4096   thr256_blk8                 9.4835 ms      21.229 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,4096,thr256_blk8,9.483545,21.229043,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=4096   thr256_blk32                3.2249 ms      62.430 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,4096,thr256_blk32,3.224858,62.429603,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=4096   thr256_blk128               4.7061 ms      42.780 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,4096,thr256_blk128,4.706093,42.779987,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=4096   thr256_blk512               3.1975 ms      62.964 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,4096,thr256_blk512,3.197485,62.964051,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=4096   thr256_blk65536             6.4546 ms      31.191 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,4096,thr256_blk65536,6.454566,31.191345,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=4096   thr512_blk8                 4.7010 ms      42.826 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,4096,thr512_blk8,4.701011,42.826231,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=4096   thr512_blk32                3.5761 ms      56.298 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,4096,thr512_blk32,3.576115,56.297570,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=4096   thr512_blk128               3.6530 ms      55.112 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,4096,thr512_blk128,3.653049,55.111926,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=4096   thr512_blk512               3.1950 ms      63.012 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,4096,thr512_blk512,3.195027,63.012483,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=4096   thr512_blk32768             3.8547 ms      52.228 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,4096,thr512_blk32768,3.854733,52.228414,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=4096   thr1024_blk8                7.0940 ms      28.380 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,4096,thr1024_blk8,7.093984,28.379904,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=4096   thr1024_blk32               3.2642 ms      61.677 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,4096,thr1024_blk32,3.264192,61.677316,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=4096   thr1024_blk128              4.9712 ms      40.499 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,4096,thr1024_blk128,4.971194,40.498641,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=4096   thr1024_blk512              3.5347 ms      56.956 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,4096,thr1024_blk512,3.534746,56.956457,GB/s,5.960464e-08
+  add_1d_gridstride            fp32    n=4096   thr1024_blk16384            4.7257 ms      42.603 GB/s    err=5.960e-08
+RESULT,addition,add_1d_gridstride,fp32,4096,thr1024_blk16384,4.725670,42.602758,GB/s,5.960464e-08
+  add_vec4                     fp32    n=4096   thr256_blk128               3.1395 ms      64.127 GB/s    err=5.960e-08
+RESULT,addition,add_vec4,fp32,4096,thr256_blk128,3.139513,64.126685,GB/s,5.960464e-08
+  add_vec4                     fp32    n=4096   thr256_blk512               4.7721 ms      42.188 GB/s    err=5.960e-08
+RESULT,addition,add_vec4,fp32,4096,thr256_blk512,4.772128,42.188011,GB/s,5.960464e-08
+  add_vec4                     fp32    n=4096   thr256_blk16384             3.1216 ms      64.495 GB/s    err=5.960e-08
+RESULT,addition,add_vec4,fp32,4096,thr256_blk16384,3.121587,64.494943,GB/s,5.960464e-08
+  precision                    fp64    n=4096   thr256_blk65536             7.7800 ms      51.755 GB/s    err=0.000e+00
+RESULT,addition,precision,fp64,4096,thr256_blk65536,7.780025,51.754738,GB/s,0.000000e+00
+  precision                    fp32    n=4096   thr256_blk65536             5.0346 ms      39.989 GB/s    err=5.960e-08
+RESULT,addition,precision,fp32,4096,thr256_blk65536,5.034598,39.988610,GB/s,5.960464e-08
+  precision                    fp16    n=4096   half2_thr256_blk32768       2.8303 ms      35.566 GB/s    err=9.763e-04
+RESULT,addition,precision,fp16,4096,half2_thr256_blk32768,2.830349,35.565687,GB/s,9.762645e-04
+  end_to_end_sync              fp32    n=4096   h2d+h2d+kernel+d2h         11.9963 ms      16.782 GB/s    err=5.960e-08
+RESULT,addition,end_to_end_sync,fp32,4096,h2d+h2d+kernel+d2h,11.996320,16.782363,GB/s,5.960464e-08
+  streams_pipeline             fp32    n=4096   2_streams                  12.6607 ms      15.902 GB/s    err=5.960e-08
+RESULT,addition,streams_pipeline,fp32,4096,2_streams,12.660736,15.901650,GB/s,5.960464e-08
+  streams_pipeline             fp32    n=4096   4_streams                  12.0551 ms      16.700 GB/s    err=5.960e-08
+RESULT,addition,streams_pipeline,fp32,4096,4_streams,12.055136,16.700483,GB/s,5.960464e-08
+  streams_pipeline             fp32    n=4096   8_streams                  10.9051 ms      18.462 GB/s    err=5.960e-08
+RESULT,addition,streams_pipeline,fp32,4096,8_streams,10.905120,18.461658,GB/s,5.960464e-08
+  streams_pipeline             fp32    n=4096   16_streams                 11.4549 ms      17.576 GB/s    err=5.960e-08
+RESULT,addition,streams_pipeline,fp32,4096,16_streams,11.454880,17.575618,GB/s,5.960464e-08
+  zero_copy                    fp32    n=4096   mapped_thr256               3.1489 ms      63.936 GB/s    err=5.960e-08
+RESULT,addition,zero_copy,fp32,4096,mapped_thr256,3.148858,63.936392,GB/s,5.960464e-08
+  hybrid_cpu_gpu               fp32    n=4096   cpu_frac0.00                3.7132 ms      54.219 GB/s    err=5.960e-08
+RESULT,addition,hybrid_cpu_gpu,fp32,4096,cpu_frac0.00,3.713188,54.219337,GB/s,5.960464e-08
+  hybrid_cpu_gpu               fp32    n=4096   cpu_frac0.10                6.5809 ms      30.592 GB/s    err=5.960e-08
+RESULT,addition,hybrid_cpu_gpu,fp32,4096,cpu_frac0.10,6.580921,30.592464,GB/s,5.960464e-08
+  hybrid_cpu_gpu               fp32    n=4096   cpu_frac0.20                5.9496 ms      33.839 GB/s    err=5.960e-08
+RESULT,addition,hybrid_cpu_gpu,fp32,4096,cpu_frac0.20,5.949581,33.838785,GB/s,5.960464e-08
+  hybrid_cpu_gpu               fp32    n=4096   cpu_frac0.30                5.3243 ms      37.813 GB/s    err=5.960e-08
+RESULT,addition,hybrid_cpu_gpu,fp32,4096,cpu_frac0.30,5.324257,37.813087,GB/s,5.960464e-08
+  hybrid_cpu_gpu               fp32    n=4096   cpu_frac0.50                5.8152 ms      34.621 GB/s    err=5.960e-08
+RESULT,addition,hybrid_cpu_gpu,fp32,4096,cpu_frac0.50,5.815211,34.620686,GB/s,5.960464e-08
+  hybrid_cpu_gpu               fp32    n=4096   cpu_frac1.00                7.6861 ms      26.194 GB/s    err=5.960e-08
+RESULT,addition,hybrid_cpu_gpu,fp32,4096,cpu_frac1.00,7.686125,26.193510,GB/s,5.960464e-08
+
+--- n = 8192 (256.0 MB per fp32 matrix) ---
+# SKIP addition n=8192: needs 2355 MB, only 1974 MB free
+RESULT,addition,SKIPPED_out_of_memory,-,8192,-,0,0,-,0

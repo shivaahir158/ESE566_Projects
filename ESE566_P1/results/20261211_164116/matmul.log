@@ -1,0 +1,393 @@
+
+==============================================================
+  MATRIX MULTIPLICATION
+==============================================================
+# Device: Orin (sm_87), 8 SMs, 1020 MHz, integrated=1
+#   regs/block=65536 regs/SM=65536  smem/block=49152 B smem/SM=167936 B  warp=32
+#   max threads/block=1024 max threads/SM=1536  L2=2048 KB  mem bus=128 bit
+#   memory: 1870.9 MB free / 7481.8 MB total (shared CPU/GPU DRAM on Jetson)
+#   canMapHostMemory=1 concurrentKernels=1 asyncEngines=2
+#   [kernel] mm_naive<float>                    regs/thread= 40 smem/block=     0 B spill(local)=   0 B threads/block= 256 blocks/SM= 6 occupancy=100.0%
+KINFO,mm_naive<float>,40,0,0,256,6,1.0000
+#   [kernel] mm_tiled<float,8>                  regs/thread= 38 smem/block=   544 B spill(local)=   0 B threads/block=  64 blocks/SM=16 occupancy= 66.7%
+KINFO,mm_tiled<float;8>,38,544,0,64,16,0.6667
+#   [kernel] mm_tiled<float,16>                 regs/thread= 36 smem/block=  2112 B spill(local)=   0 B threads/block= 256 blocks/SM= 6 occupancy=100.0%
+KINFO,mm_tiled<float;16>,36,2112,0,256,6,1.0000
+#   [kernel] mm_tiled<float,32>                 regs/thread= 38 smem/block=  8320 B spill(local)=   0 B threads/block=1024 blocks/SM= 1 occupancy= 66.7%
+KINFO,mm_tiled<float;32>,38,8320,0,1024,1,0.6667
+#   [kernel] mm_tiled16_nounroll                regs/thread= 27 smem/block=  2112 B spill(local)=   0 B threads/block= 256 blocks/SM= 6 occupancy=100.0%
+KINFO,mm_tiled16_nounroll,27,2112,0,256,6,1.0000
+#   [kernel] mm_regblock<32,32,8,2,2>           regs/thread= 59 smem/block=  2176 B spill(local)=   0 B threads/block= 256 blocks/SM= 4 occupancy= 66.7%
+KINFO,mm_regblock<32;32;8;2;2>,59,2176,0,256,4,0.6667
+#   [kernel] mm_regblock<64,64,8,4,4>           regs/thread= 74 smem/block=  4224 B spill(local)=   0 B threads/block= 256 blocks/SM= 3 occupancy= 50.0%
+KINFO,mm_regblock<64;64;8;4;4>,74,4224,0,256,3,0.5000
+#   [kernel] mm_regblock<64,64,16,4,4>          regs/thread= 64 smem/block=  8448 B spill(local)=   0 B threads/block= 256 blocks/SM= 4 occupancy= 66.7%
+KINFO,mm_regblock<64;64;16;4;4>,64,8448,0,256,4,0.6667
+#   [kernel] mm_regblock<64,64,8,4,4>_lb4       regs/thread= 64 smem/block=  4224 B spill(local)=   0 B threads/block= 256 blocks/SM= 4 occupancy= 66.7%
+KINFO,mm_regblock<64;64;8;4;4>_lb4,64,4224,0,256,4,0.6667
+#   [kernel] mm_regblock<128,64,8,8,4>          regs/thread= 80 smem/block=  6272 B spill(local)=   0 B threads/block= 256 blocks/SM= 3 occupancy= 50.0%
+KINFO,mm_regblock<128;64;8;8;4>,80,6272,0,256,3,0.5000
+#   [kernel] mm_regblock<128,128,8,8,8>         regs/thread=116 smem/block=  8320 B spill(local)=   0 B threads/block= 256 blocks/SM= 2 occupancy= 33.3%
+KINFO,mm_regblock<128;128;8;8;8>,116,8320,0,256,2,0.3333
+#   [kernel] mm_tiled<double,16>                regs/thread= 40 smem/block=  4224 B spill(local)=   0 B threads/block= 256 blocks/SM= 6 occupancy=100.0%
+KINFO,mm_tiled<double;16>,40,4224,0,256,6,1.0000
+#   [kernel] mm_half_tiled<fp32acc>             regs/thread= 36 smem/block=  1024 B spill(local)=   0 B threads/block= 256 blocks/SM= 6 occupancy=100.0%
+KINFO,mm_half_tiled<fp32acc>,36,1024,0,256,6,1.0000
+#   [kernel] mm_half_tiled<fp16acc>             regs/thread= 34 smem/block=  1024 B spill(local)=   0 B threads/block= 256 blocks/SM= 6 occupancy=100.0%
+KINFO,mm_half_tiled<fp16acc>,34,1024,0,256,6,1.0000
+
+--- n = 128 (0.1 MB per fp32 matrix, 0.00 GFLOP) ---
+  cpu                          fp32    n=128    openmp_ikj                  1.1216 ms       3.740 GFLOPS  err=2.497e-06
+RESULT,matmul,cpu,fp32,128,openmp_ikj,1.121621,3.739502,GFLOPS,2.497449e-06
+  naive                        fp32    n=128    thr8x8                      0.1579 ms      26.569 GFLOPS  err=2.497e-06
+RESULT,matmul,naive,fp32,128,thr8x8,0.157862,26.569368,GFLOPS,2.497449e-06
+  naive                        fp32    n=128    thr16x16                    0.1027 ms      40.825 GFLOPS  err=2.497e-06
+RESULT,matmul,naive,fp32,128,thr16x16,0.102739,40.824768,GFLOPS,2.497449e-06
+  naive                        fp32    n=128    thr32x8                     0.0816 ms      51.429 GFLOPS  err=2.497e-06
+RESULT,matmul,naive,fp32,128,thr32x8,0.081555,51.429018,GFLOPS,2.497449e-06
+  naive                        fp32    n=128    thr32x32                    0.0798 ms      52.589 GFLOPS  err=2.497e-06
+RESULT,matmul,naive,fp32,128,thr32x32,0.079757,52.588667,GFLOPS,2.497449e-06
+  tiled                        fp32    n=128    tile8                       0.1100 ms      38.133 GFLOPS  err=2.497e-06
+RESULT,matmul,tiled,fp32,128,tile8,0.109990,38.133366,GFLOPS,2.497449e-06
+  tiled                        fp32    n=128    tile16                      0.0741 ms      56.584 GFLOPS  err=2.497e-06
+RESULT,matmul,tiled,fp32,128,tile16,0.074125,56.584356,GFLOPS,2.497449e-06
+  tiled                        fp32    n=128    tile32                      0.0726 ms      57.807 GFLOPS  err=2.497e-06
+RESULT,matmul,tiled,fp32,128,tile32,0.072557,57.807179,GFLOPS,2.497449e-06
+  tiled16_nounroll             fp32    n=128    tile16_unroll1              0.1043 ms      40.231 GFLOPS  err=2.497e-06
+RESULT,matmul,tiled16_nounroll,fp32,128,tile16_unroll1,0.104256,40.230818,GFLOPS,2.497449e-06
+  regblock                     fp32    n=128    BM32_BN32_BK8_TM2_TN2       0.0752 ms      55.761 GFLOPS  err=2.497e-06
+RESULT,matmul,regblock,fp32,128,BM32_BN32_BK8_TM2_TN2,0.075219,55.761083,GFLOPS,2.497449e-06
+  regblock                     fp32    n=128    BM64_BN64_BK8_TM4_TN4       0.1142 ms      36.721 GFLOPS  err=2.497e-06
+RESULT,matmul,regblock,fp32,128,BM64_BN64_BK8_TM4_TN4,0.114221,36.721018,GFLOPS,2.497449e-06
+  regblock                     fp32    n=128    BM64_BN64_BK16_TM4_TN4      0.0761 ms      55.114 GFLOPS  err=2.497e-06
+RESULT,matmul,regblock,fp32,128,BM64_BN64_BK16_TM4_TN4,0.076102,55.113953,GFLOPS,2.497449e-06
+  regblock_minB4               fp32    n=128    BM64_BN64_BK8_TM4_TN4_lb256x4      0.1177 ms      35.643 GFLOPS  err=2.497e-06
+RESULT,matmul,regblock_minB4,fp32,128,BM64_BN64_BK8_TM4_TN4_lb256x4,0.117677,35.642575,GFLOPS,2.497449e-06
+  regblock                     fp32    n=128    BM128_BN64_BK8_TM8_TN4      0.1433 ms      29.268 GFLOPS  err=2.497e-06
+RESULT,matmul,regblock,fp32,128,BM128_BN64_BK8_TM8_TN4,0.143309,29.267598,GFLOPS,2.497449e-06
+  regblock                     fp32    n=128    BM128_BN128_BK8_TM8_TN8      0.1834 ms      22.875 GFLOPS  err=2.497e-06
+RESULT,matmul,regblock,fp32,128,BM128_BN128_BK8_TM8_TN8,0.183354,22.875493,GFLOPS,2.497449e-06
+  cublas_sgemm                 fp32    n=128    cublas                      0.0501 ms      83.709 GFLOPS  err=1.436e-06
+RESULT,matmul,cublas_sgemm,fp32,128,cublas,0.050106,83.709283,GFLOPS,1.435562e-06
+  precision                    fp64    n=128    tile16                      0.4572 ms       9.174 GFLOPS  err=0.000e+00
+RESULT,matmul,precision,fp64,128,tile16,0.457197,9.173957,GFLOPS,0.000000e+00
+  precision                    fp32    n=128    tile16                      0.0741 ms      56.633 GFLOPS  err=2.497e-06
+RESULT,matmul,precision,fp32,128,tile16,0.074061,56.633254,GFLOPS,2.497449e-06
+  precision                    fp16_fp32acc n=128    tile16                      0.0734 ms      57.167 GFLOPS  err=2.835e-03
+RESULT,matmul,precision,fp16_fp32acc,128,tile16,0.073370,57.166783,GFLOPS,2.835355e-03
+  precision                    fp16    n=128    tile16_hfma                 0.0668 ms      62.762 GFLOPS  err=4.730e-02
+RESULT,matmul,precision,fp16,128,tile16_hfma,0.066829,62.761921,GFLOPS,4.730107e-02
+  end_to_end_sync              fp32    n=128    1_chunks_regblock64         0.2371 ms      17.689 GFLOPS  err=2.497e-06
+RESULT,matmul,end_to_end_sync,fp32,128,1_chunks_regblock64,0.237120,17.688529,GFLOPS,2.497449e-06
+  streams_pipeline             fp32    n=128    2_chunks_regblock64         0.2439 ms      17.194 GFLOPS  err=2.497e-06
+RESULT,matmul,streams_pipeline,fp32,128,2_chunks_regblock64,0.243936,17.194280,GFLOPS,2.497449e-06
+  streams_pipeline             fp32    n=128    4_chunks_regblock64         0.2123 ms      19.755 GFLOPS  err=2.497e-06
+RESULT,matmul,streams_pipeline,fp32,128,4_chunks_regblock64,0.212320,19.754635,GFLOPS,2.497449e-06
+  streams_pipeline             fp32    n=128    8_chunks_regblock64         0.2051 ms      20.451 GFLOPS  err=2.497e-06
+RESULT,matmul,streams_pipeline,fp32,128,8_chunks_regblock64,0.205088,20.451240,GFLOPS,2.497449e-06
+  hybrid_cpu_gpu               fp32    n=128    cpu_frac0.00                0.2276 ms      18.427 GFLOPS  err=2.497e-06
+RESULT,matmul,hybrid_cpu_gpu,fp32,128,cpu_frac0.00,0.227620,18.426781,GFLOPS,2.497449e-06
+  hybrid_cpu_gpu               fp32    n=128    cpu_frac0.01                0.3136 ms      13.374 GFLOPS  err=2.497e-06
+RESULT,matmul,hybrid_cpu_gpu,fp32,128,cpu_frac0.01,0.313606,13.374438,GFLOPS,2.497449e-06
+  hybrid_cpu_gpu               fp32    n=128    cpu_frac0.02                0.4521 ms       9.277 GFLOPS  err=2.497e-06
+RESULT,matmul,hybrid_cpu_gpu,fp32,128,cpu_frac0.02,0.452105,9.277279,GFLOPS,2.497449e-06
+  hybrid_cpu_gpu               fp32    n=128    cpu_frac0.05                0.4214 ms       9.953 GFLOPS  err=2.497e-06
+RESULT,matmul,hybrid_cpu_gpu,fp32,128,cpu_frac0.05,0.421416,9.952883,GFLOPS,2.497449e-06
+  hybrid_cpu_gpu               fp32    n=128    cpu_frac0.10                0.3873 ms      10.830 GFLOPS  err=2.497e-06
+RESULT,matmul,hybrid_cpu_gpu,fp32,128,cpu_frac0.10,0.387303,10.829516,GFLOPS,2.497449e-06
+
+--- n = 256 (0.2 MB per fp32 matrix, 0.03 GFLOP) ---
+  cpu                          fp32    n=256    openmp_ikj                  1.4181 ms      23.661 GFLOPS  err=5.603e-06
+RESULT,matmul,cpu,fp32,256,openmp_ikj,1.418106,23.661441,GFLOPS,5.602690e-06
+  naive                        fp32    n=256    thr8x8                      1.1049 ms      30.368 GFLOPS  err=5.603e-06
+RESULT,matmul,naive,fp32,256,thr8x8,1.104941,30.367630,GFLOPS,5.602690e-06
+  naive                        fp32    n=256    thr16x16                    0.7148 ms      46.941 GFLOPS  err=5.603e-06
+RESULT,matmul,naive,fp32,256,thr16x16,0.714816,46.941357,GFLOPS,5.602690e-06
+  naive                        fp32    n=256    thr32x8                     0.5374 ms      62.439 GFLOPS  err=5.603e-06
+RESULT,matmul,naive,fp32,256,thr32x8,0.537395,62.439027,GFLOPS,5.602690e-06
+  naive                        fp32    n=256    thr32x32                    0.4303 ms      77.981 GFLOPS  err=5.603e-06
+RESULT,matmul,naive,fp32,256,thr32x32,0.430291,77.980747,GFLOPS,5.602690e-06
+  tiled                        fp32    n=256    tile8                       0.2590 ms     129.540 GFLOPS  err=5.603e-06
+RESULT,matmul,tiled,fp32,256,tile8,0.259027,129.540196,GFLOPS,5.602690e-06
+  tiled                        fp32    n=256    tile16                      0.1622 ms     206.852 GFLOPS  err=5.603e-06
+RESULT,matmul,tiled,fp32,256,tile16,0.162214,206.852365,GFLOPS,5.602690e-06
+  tiled                        fp32    n=256    tile32                      0.1608 ms     208.722 GFLOPS  err=5.603e-06
+RESULT,matmul,tiled,fp32,256,tile32,0.160762,208.721692,GFLOPS,5.602690e-06
+  tiled16_nounroll             fp32    n=256    tile16_unroll1              0.2333 ms     143.814 GFLOPS  err=5.603e-06
+RESULT,matmul,tiled16_nounroll,fp32,256,tile16_unroll1,0.233318,143.813911,GFLOPS,5.602690e-06
+  regblock                     fp32    n=256    BM32_BN32_BK8_TM2_TN2       0.1312 ms     255.838 GFLOPS  err=5.603e-06
+RESULT,matmul,regblock,fp32,256,BM32_BN32_BK8_TM2_TN2,0.131155,255.837588,GFLOPS,5.602690e-06
+  regblock                     fp32    n=256    BM64_BN64_BK8_TM4_TN4       0.0861 ms     389.834 GFLOPS  err=5.603e-06
+RESULT,matmul,regblock,fp32,256,BM64_BN64_BK8_TM4_TN4,0.086074,389.834190,GFLOPS,5.602690e-06
+  regblock                     fp32    n=256    BM64_BN64_BK16_TM4_TN4      0.0735 ms     456.299 GFLOPS  err=5.603e-06
+RESULT,matmul,regblock,fp32,256,BM64_BN64_BK16_TM4_TN4,0.073536,456.299384,GFLOPS,5.602690e-06
+  regblock_minB4               fp32    n=256    BM64_BN64_BK8_TM4_TN4_lb256x4      0.0885 ms     379.342 GFLOPS  err=5.603e-06
+RESULT,matmul,regblock_minB4,fp32,256,BM64_BN64_BK8_TM4_TN4_lb256x4,0.088454,379.341569,GFLOPS,5.602690e-06
+  regblock                     fp32    n=256    BM128_BN64_BK8_TM8_TN4      0.0955 ms     351.376 GFLOPS  err=5.603e-06
+RESULT,matmul,regblock,fp32,256,BM128_BN64_BK8_TM8_TN4,0.095494,351.375897,GFLOPS,5.602690e-06
+  regblock                     fp32    n=256    BM128_BN128_BK8_TM8_TN8      0.1204 ms     278.610 GFLOPS  err=5.603e-06
+RESULT,matmul,regblock,fp32,256,BM128_BN128_BK8_TM8_TN8,0.120435,278.609840,GFLOPS,5.602690e-06
+  cublas_sgemm                 fp32    n=256    cublas                      0.0606 ms     554.099 GFLOPS  err=2.491e-06
+RESULT,matmul,cublas_sgemm,fp32,256,cublas,0.060557,554.098507,GFLOPS,2.490978e-06
+  precision                    fp64    n=256    tile16                      1.1963 ms      28.048 GFLOPS  err=0.000e+00
+RESULT,matmul,precision,fp64,256,tile16,1.196333,28.047740,GFLOPS,0.000000e+00
+  precision                    fp32    n=256    tile16                      0.1627 ms     206.242 GFLOPS  err=5.603e-06
+RESULT,matmul,precision,fp32,256,tile16,0.162694,206.242090,GFLOPS,5.602690e-06
+  precision                    fp16_fp32acc n=256    tile16                      0.1547 ms     216.890 GFLOPS  err=4.054e-03
+RESULT,matmul,precision,fp16_fp32acc,256,tile16,0.154707,216.889907,GFLOPS,4.054278e-03
+  precision                    fp16    n=256    tile16_hfma                 0.1415 ms     237.138 GFLOPS  err=5.114e-02
+RESULT,matmul,precision,fp16,256,tile16_hfma,0.141498,237.137822,GFLOPS,5.114114e-02
+  end_to_end_sync              fp32    n=256    1_chunks_regblock64         0.1765 ms     190.063 GFLOPS  err=5.603e-06
+RESULT,matmul,end_to_end_sync,fp32,256,1_chunks_regblock64,0.176544,190.062720,GFLOPS,5.602690e-06
+  streams_pipeline             fp32    n=256    2_chunks_regblock64         0.1835 ms     182.870 GFLOPS  err=5.603e-06
+RESULT,matmul,streams_pipeline,fp32,256,2_chunks_regblock64,0.183488,182.869902,GFLOPS,5.602690e-06
+  streams_pipeline             fp32    n=256    4_chunks_regblock64         0.1957 ms     171.448 GFLOPS  err=5.603e-06
+RESULT,matmul,streams_pipeline,fp32,256,4_chunks_regblock64,0.195712,171.448005,GFLOPS,5.602690e-06
+  streams_pipeline             fp32    n=256    8_chunks_regblock64         0.1951 ms     172.011 GFLOPS  err=5.603e-06
+RESULT,matmul,streams_pipeline,fp32,256,8_chunks_regblock64,0.195072,172.010503,GFLOPS,5.602690e-06
+  hybrid_cpu_gpu               fp32    n=256    cpu_frac0.00                0.2218 ms     151.307 GFLOPS  err=5.603e-06
+RESULT,matmul,hybrid_cpu_gpu,fp32,256,cpu_frac0.00,0.221764,151.306939,GFLOPS,5.602690e-06
+  hybrid_cpu_gpu               fp32    n=256    cpu_frac0.01                0.2991 ms     112.181 GFLOPS  err=5.603e-06
+RESULT,matmul,hybrid_cpu_gpu,fp32,256,cpu_frac0.01,0.299109,112.181285,GFLOPS,5.602690e-06
+  hybrid_cpu_gpu               fp32    n=256    cpu_frac0.02                0.3655 ms      91.809 GFLOPS  err=5.603e-06
+RESULT,matmul,hybrid_cpu_gpu,fp32,256,cpu_frac0.02,0.365479,91.809466,GFLOPS,5.602690e-06
+  hybrid_cpu_gpu               fp32    n=256    cpu_frac0.05                0.9686 ms      34.642 GFLOPS  err=5.603e-06
+RESULT,matmul,hybrid_cpu_gpu,fp32,256,cpu_frac0.05,0.968594,34.642412,GFLOPS,5.602690e-06
+  hybrid_cpu_gpu               fp32    n=256    cpu_frac0.10                2.5817 ms      12.997 GFLOPS  err=5.603e-06
+RESULT,matmul,hybrid_cpu_gpu,fp32,256,cpu_frac0.10,2.581679,12.997136,GFLOPS,5.602690e-06
+
+--- n = 512 (1.0 MB per fp32 matrix, 0.27 GFLOP) ---
+  cpu                          fp32    n=512    openmp_ikj                 10.6307 ms      25.251 GFLOPS  err=1.413e-05
+RESULT,matmul,cpu,fp32,512,openmp_ikj,10.630691,25.250988,GFLOPS,1.412867e-05
+  naive                        fp32    n=512    thr8x8                      3.6652 ms      73.240 GFLOPS  err=1.413e-05
+RESULT,matmul,naive,fp32,512,thr8x8,3.665152,73.239923,GFLOPS,1.412867e-05
+  naive                        fp32    n=512    thr16x16                    1.8535 ms     144.825 GFLOPS  err=1.413e-05
+RESULT,matmul,naive,fp32,512,thr16x16,1.853517,144.824937,GFLOPS,1.412867e-05
+  naive                        fp32    n=512    thr32x8                     1.4343 ms     187.151 GFLOPS  err=1.413e-05
+RESULT,matmul,naive,fp32,512,thr32x8,1.434323,187.151304,GFLOPS,1.412867e-05
+  naive                        fp32    n=512    thr32x32                    1.4047 ms     191.091 GFLOPS  err=1.413e-05
+RESULT,matmul,naive,fp32,512,thr32x32,1.404749,191.091430,GFLOPS,1.412867e-05
+  tiled                        fp32    n=512    tile8                       2.0121 ms     133.407 GFLOPS  err=1.413e-05
+RESULT,matmul,tiled,fp32,512,tile8,2.012147,133.407465,GFLOPS,1.412867e-05
+  tiled                        fp32    n=512    tile16                      1.2382 ms     216.792 GFLOPS  err=1.413e-05
+RESULT,matmul,tiled,fp32,512,tile16,1.238214,216.792392,GFLOPS,1.412867e-05
+  tiled                        fp32    n=512    tile32                      1.3917 ms     192.888 GFLOPS  err=1.413e-05
+RESULT,matmul,tiled,fp32,512,tile32,1.391667,192.887689,GFLOPS,1.412867e-05
+  tiled16_nounroll             fp32    n=512    tile16_unroll1              1.7975 ms     149.342 GFLOPS  err=1.413e-05
+RESULT,matmul,tiled16_nounroll,fp32,512,tile16_unroll1,1.797459,149.341609,GFLOPS,1.412867e-05
+  regblock                     fp32    n=512    BM32_BN32_BK8_TM2_TN2       1.0914 ms     245.963 GFLOPS  err=1.413e-05
+RESULT,matmul,regblock,fp32,512,BM32_BN32_BK8_TM2_TN2,1.091366,245.962725,GFLOPS,1.412867e-05
+  regblock                     fp32    n=512    BM64_BN64_BK8_TM4_TN4       0.7375 ms     363.975 GFLOPS  err=1.413e-05
+RESULT,matmul,regblock,fp32,512,BM64_BN64_BK8_TM4_TN4,0.737510,363.975155,GFLOPS,1.412867e-05
+  regblock                     fp32    n=512    BM64_BN64_BK16_TM4_TN4      0.4814 ms     557.672 GFLOPS  err=1.413e-05
+RESULT,matmul,regblock,fp32,512,BM64_BN64_BK16_TM4_TN4,0.481350,557.671592,GFLOPS,1.412867e-05
+  regblock_minB4               fp32    n=512    BM64_BN64_BK8_TM4_TN4_lb256x4      0.5644 ms     475.588 GFLOPS  err=1.413e-05
+RESULT,matmul,regblock_minB4,fp32,512,BM64_BN64_BK8_TM4_TN4_lb256x4,0.564429,475.587803,GFLOPS,1.412867e-05
+  regblock                     fp32    n=512    BM128_BN64_BK8_TM8_TN4      0.5932 ms     452.528 GFLOPS  err=1.413e-05
+RESULT,matmul,regblock,fp32,512,BM128_BN64_BK8_TM8_TN4,0.593190,452.528343,GFLOPS,1.412867e-05
+  regblock                     fp32    n=512    BM128_BN128_BK8_TM8_TN8      0.3946 ms     680.242 GFLOPS  err=1.413e-05
+RESULT,matmul,regblock,fp32,512,BM128_BN128_BK8_TM8_TN8,0.394618,680.241947,GFLOPS,1.412867e-05
+  cublas_sgemm                 fp32    n=512    cublas                      0.2771 ms     968.796 GFLOPS  err=4.632e-06
+RESULT,matmul,cublas_sgemm,fp32,512,cublas,0.277082,968.795645,GFLOPS,4.631648e-06
+  precision                    fp64    n=512    tile16                      9.5071 ms      28.235 GFLOPS  err=0.000e+00
+RESULT,matmul,precision,fp64,512,tile16,9.507085,28.235307,GFLOPS,0.000000e+00
+  precision                    fp32    n=512    tile16                      1.2388 ms     216.686 GFLOPS  err=1.413e-05
+RESULT,matmul,precision,fp32,512,tile16,1.238822,216.685999,GFLOPS,1.412867e-05
+  precision                    fp16_fp32acc n=512    tile16                      1.1796 ms     227.563 GFLOPS  err=6.048e-03
+RESULT,matmul,precision,fp16_fp32acc,512,tile16,1.179610,227.562975,GFLOPS,6.047653e-03
+  precision                    fp16    n=512    tile16_hfma                 1.0694 ms     251.012 GFLOPS  err=7.866e-02
+RESULT,matmul,precision,fp16,512,tile16_hfma,1.069414,251.011639,GFLOPS,7.865859e-02
+  end_to_end_sync              fp32    n=512    1_chunks_regblock64         0.9673 ms     277.502 GFLOPS  err=1.413e-05
+RESULT,matmul,end_to_end_sync,fp32,512,1_chunks_regblock64,0.967328,277.501998,GFLOPS,1.412867e-05
+  streams_pipeline             fp32    n=512    2_chunks_regblock64         0.9341 ms     287.370 GFLOPS  err=1.413e-05
+RESULT,matmul,streams_pipeline,fp32,512,2_chunks_regblock64,0.934112,287.369665,GFLOPS,1.412867e-05
+  streams_pipeline             fp32    n=512    4_chunks_regblock64         0.9090 ms     295.322 GFLOPS  err=1.413e-05
+RESULT,matmul,streams_pipeline,fp32,512,4_chunks_regblock64,0.908960,295.321533,GFLOPS,1.412867e-05
+  streams_pipeline             fp32    n=512    8_chunks_regblock64         0.9106 ms     294.792 GFLOPS  err=1.413e-05
+RESULT,matmul,streams_pipeline,fp32,512,8_chunks_regblock64,0.910592,294.792234,GFLOPS,1.412867e-05
+  hybrid_cpu_gpu               fp32    n=512    cpu_frac0.00                0.8968 ms     299.310 GFLOPS  err=1.413e-05
+RESULT,matmul,hybrid_cpu_gpu,fp32,512,cpu_frac0.00,0.896848,299.309867,GFLOPS,1.412867e-05
+  hybrid_cpu_gpu               fp32    n=512    cpu_frac0.01                0.7691 ms     349.039 GFLOPS  err=1.413e-05
+RESULT,matmul,hybrid_cpu_gpu,fp32,512,cpu_frac0.01,0.769071,349.038588,GFLOPS,1.412867e-05
+  hybrid_cpu_gpu               fp32    n=512    cpu_frac0.02                0.7739 ms     346.845 GFLOPS  err=1.413e-05
+RESULT,matmul,hybrid_cpu_gpu,fp32,512,cpu_frac0.02,0.773934,346.845411,GFLOPS,1.412867e-05
+  hybrid_cpu_gpu               fp32    n=512    cpu_frac0.05                0.7711 ms     348.141 GFLOPS  err=1.413e-05
+RESULT,matmul,hybrid_cpu_gpu,fp32,512,cpu_frac0.05,0.771054,348.140929,GFLOPS,1.412867e-05
+  hybrid_cpu_gpu               fp32    n=512    cpu_frac0.10                1.1889 ms     225.775 GFLOPS  err=1.413e-05
+RESULT,matmul,hybrid_cpu_gpu,fp32,512,cpu_frac0.10,1.188950,225.775227,GFLOPS,1.412867e-05
+
+--- n = 1024 (4.0 MB per fp32 matrix, 2.15 GFLOP) ---
+  cpu                          fp32    n=1024   openmp_ikj                105.2697 ms      20.400 GFLOPS  err=2.241e-05
+RESULT,matmul,cpu,fp32,1024,openmp_ikj,105.269703,20.399826,GFLOPS,2.240983e-05
+  naive                        fp32    n=1024   thr8x8                     24.0724 ms      89.209 GFLOPS  err=2.241e-05
+RESULT,matmul,naive,fp32,1024,thr8x8,24.072449,89.209190,GFLOPS,2.240983e-05
+  naive                        fp32    n=1024   thr16x16                   15.5144 ms     138.419 GFLOPS  err=2.241e-05
+RESULT,matmul,naive,fp32,1024,thr16x16,15.514374,138.418971,GFLOPS,2.240983e-05
+  naive                        fp32    n=1024   thr32x8                    11.8370 ms     181.421 GFLOPS  err=2.241e-05
+RESULT,matmul,naive,fp32,1024,thr32x8,11.837037,181.420708,GFLOPS,2.240983e-05
+  naive                        fp32    n=1024   thr32x32                   18.5238 ms     115.931 GFLOPS  err=2.241e-05
+RESULT,matmul,naive,fp32,1024,thr32x32,18.523777,115.931197,GFLOPS,2.240983e-05
+  tiled                        fp32    n=1024   tile8                      15.9208 ms     134.885 GFLOPS  err=2.241e-05
+RESULT,matmul,tiled,fp32,1024,tile8,15.920799,134.885417,GFLOPS,2.240983e-05
+  tiled                        fp32    n=1024   tile16                     11.3601 ms     189.038 GFLOPS  err=2.241e-05
+RESULT,matmul,tiled,fp32,1024,tile16,11.360058,189.038091,GFLOPS,2.240983e-05
+  tiled                        fp32    n=1024   tile32                     13.0197 ms     164.941 GFLOPS  err=2.241e-05
+RESULT,matmul,tiled,fp32,1024,tile32,13.019719,164.940858,GFLOPS,2.240983e-05
+  tiled16_nounroll             fp32    n=1024   tile16_unroll1             14.6296 ms     146.790 GFLOPS  err=2.241e-05
+RESULT,matmul,tiled16_nounroll,fp32,1024,tile16_unroll1,14.629593,146.790390,GFLOPS,2.240983e-05
+  regblock                     fp32    n=1024   BM32_BN32_BK8_TM2_TN2      11.5053 ms     186.652 GFLOPS  err=2.241e-05
+RESULT,matmul,regblock,fp32,1024,BM32_BN32_BK8_TM2_TN2,11.505293,186.651802,GFLOPS,2.240983e-05
+  regblock                     fp32    n=1024   BM64_BN64_BK8_TM4_TN4       8.0718 ms     266.047 GFLOPS  err=2.241e-05
+RESULT,matmul,regblock,fp32,1024,BM64_BN64_BK8_TM4_TN4,8.071815,266.047199,GFLOPS,2.240983e-05
+  regblock                     fp32    n=1024   BM64_BN64_BK16_TM4_TN4      3.7003 ms     580.358 GFLOPS  err=2.241e-05
+RESULT,matmul,regblock,fp32,1024,BM64_BN64_BK16_TM4_TN4,3.700275,580.357860,GFLOPS,2.240983e-05
+  regblock_minB4               fp32    n=1024   BM64_BN64_BK8_TM4_TN4_lb256x4      5.3424 ms     401.969 GFLOPS  err=2.241e-05
+RESULT,matmul,regblock_minB4,fp32,1024,BM64_BN64_BK8_TM4_TN4_lb256x4,5.342413,401.968861,GFLOPS,2.240983e-05
+  regblock                     fp32    n=1024   BM128_BN64_BK8_TM8_TN4      4.3898 ms     489.197 GFLOPS  err=2.241e-05
+RESULT,matmul,regblock,fp32,1024,BM128_BN64_BK8_TM8_TN4,4.389812,489.197233,GFLOPS,2.240983e-05
+  regblock                     fp32    n=1024   BM128_BN128_BK8_TM8_TN8      3.9211 ms     547.678 GFLOPS  err=2.241e-05
+RESULT,matmul,regblock,fp32,1024,BM128_BN128_BK8_TM8_TN8,3.921069,547.678120,GFLOPS,2.240983e-05
+  cublas_sgemm                 fp32    n=1024   cublas                      1.8446 ms    1164.195 GFLOPS  err=2.241e-05
+RESULT,matmul,cublas_sgemm,fp32,1024,cublas,1.844608,1164.195161,GFLOPS,2.240983e-05
+  precision                    fp64    n=1024   tile16                     81.5727 ms      26.326 GFLOPS  err=0.000e+00
+RESULT,matmul,precision,fp64,1024,tile16,81.572708,26.326007,GFLOPS,0.000000e+00
+  precision                    fp32    n=1024   tile16                     10.0849 ms     212.941 GFLOPS  err=2.241e-05
+RESULT,matmul,precision,fp32,1024,tile16,10.084864,212.941267,GFLOPS,2.240983e-05
+  precision                    fp16_fp32acc n=1024   tile16                      9.5517 ms     224.828 GFLOPS  err=9.131e-03
+RESULT,matmul,precision,fp16_fp32acc,1024,tile16,9.551654,224.828462,GFLOPS,9.130724e-03
+  precision                    fp16    n=1024   tile16_hfma                10.1739 ms     211.079 GFLOPS  err=3.232e-01
+RESULT,matmul,precision,fp16,1024,tile16_hfma,10.173862,211.078502,GFLOPS,3.232185e-01
+  end_to_end_sync              fp32    n=1024   1_chunks_regblock64         8.3863 ms     256.070 GFLOPS  err=2.241e-05
+RESULT,matmul,end_to_end_sync,fp32,1024,1_chunks_regblock64,8.386304,256.070335,GFLOPS,2.240983e-05
+  streams_pipeline             fp32    n=1024   2_chunks_regblock64         8.2820 ms     259.297 GFLOPS  err=2.241e-05
+RESULT,matmul,streams_pipeline,fp32,1024,2_chunks_regblock64,8.281952,259.296803,GFLOPS,2.240983e-05
+  streams_pipeline             fp32    n=1024   4_chunks_regblock64         8.2033 ms     261.784 GFLOPS  err=2.241e-05
+RESULT,matmul,streams_pipeline,fp32,1024,4_chunks_regblock64,8.203264,261.784039,GFLOPS,2.240983e-05
+  streams_pipeline             fp32    n=1024   8_chunks_regblock64         8.1358 ms     263.955 GFLOPS  err=2.241e-05
+RESULT,matmul,streams_pipeline,fp32,1024,8_chunks_regblock64,8.135808,263.954564,GFLOPS,2.240983e-05
+  hybrid_cpu_gpu               fp32    n=1024   cpu_frac0.00                7.4952 ms     286.513 GFLOPS  err=2.241e-05
+RESULT,matmul,hybrid_cpu_gpu,fp32,1024,cpu_frac0.00,7.495241,286.512955,GFLOPS,2.240983e-05
+  hybrid_cpu_gpu               fp32    n=1024   cpu_frac0.01                7.4318 ms     288.957 GFLOPS  err=2.241e-05
+RESULT,matmul,hybrid_cpu_gpu,fp32,1024,cpu_frac0.01,7.431848,288.956885,GFLOPS,2.240983e-05
+  hybrid_cpu_gpu               fp32    n=1024   cpu_frac0.02                7.3917 ms     290.527 GFLOPS  err=2.241e-05
+RESULT,matmul,hybrid_cpu_gpu,fp32,1024,cpu_frac0.02,7.391687,290.526865,GFLOPS,2.240983e-05
+  hybrid_cpu_gpu               fp32    n=1024   cpu_frac0.05                7.3460 ms     292.333 GFLOPS  err=2.241e-05
+RESULT,matmul,hybrid_cpu_gpu,fp32,1024,cpu_frac0.05,7.346022,292.332864,GFLOPS,2.240983e-05
+  hybrid_cpu_gpu               fp32    n=1024   cpu_frac0.10               11.5368 ms     186.143 GFLOPS  err=2.241e-05
+RESULT,matmul,hybrid_cpu_gpu,fp32,1024,cpu_frac0.10,11.536755,186.142780,GFLOPS,2.240983e-05
+
+--- n = 2048 (16.0 MB per fp32 matrix, 17.18 GFLOP) ---
+  naive                        fp32    n=2048   thr8x8                    199.4222 ms      86.148 GFLOPS  err=4.643e-05
+RESULT,matmul,naive,fp32,2048,thr8x8,199.422180,86.148237,GFLOPS,4.643416e-05
+  naive                        fp32    n=2048   thr16x16                  123.6111 ms     138.983 GFLOPS  err=4.643e-05
+RESULT,matmul,naive,fp32,2048,thr16x16,123.611092,138.983233,GFLOPS,4.643416e-05
+  naive                        fp32    n=2048   thr32x8                    90.8154 ms     189.174 GFLOPS  err=4.643e-05
+RESULT,matmul,naive,fp32,2048,thr32x8,90.815376,189.173573,GFLOPS,4.643416e-05
+  naive                        fp32    n=2048   thr32x32                  153.8417 ms     111.672 GFLOPS  err=4.643e-05
+RESULT,matmul,naive,fp32,2048,thr32x32,153.841675,111.672401,GFLOPS,4.643416e-05
+  tiled                        fp32    n=2048   tile8                     133.4944 ms     128.694 GFLOPS  err=4.643e-05
+RESULT,matmul,tiled,fp32,2048,tile8,133.494370,128.693586,GFLOPS,4.643416e-05
+  tiled                        fp32    n=2048   tile16                     84.1419 ms     204.177 GFLOPS  err=4.643e-05
+RESULT,matmul,tiled,fp32,2048,tile16,84.141891,204.177359,GFLOPS,4.643416e-05
+  tiled                        fp32    n=2048   tile32                    103.8348 ms     165.454 GFLOPS  err=4.643e-05
+RESULT,matmul,tiled,fp32,2048,tile32,103.834816,165.453841,GFLOPS,4.643416e-05
+  tiled16_nounroll             fp32    n=2048   tile16_unroll1            122.8119 ms     139.888 GFLOPS  err=4.643e-05
+RESULT,matmul,tiled16_nounroll,fp32,2048,tile16_unroll1,122.811928,139.887627,GFLOPS,4.643416e-05
+  regblock                     fp32    n=2048   BM32_BN32_BK8_TM2_TN2      97.0725 ms     176.980 GFLOPS  err=4.643e-05
+RESULT,matmul,regblock,fp32,2048,BM32_BN32_BK8_TM2_TN2,97.072533,176.979715,GFLOPS,4.643416e-05
+  regblock                     fp32    n=2048   BM64_BN64_BK8_TM4_TN4      58.7666 ms     292.341 GFLOPS  err=4.643e-05
+RESULT,matmul,regblock,fp32,2048,BM64_BN64_BK8_TM4_TN4,58.766613,292.340639,GFLOPS,4.643416e-05
+  regblock                     fp32    n=2048   BM64_BN64_BK16_TM4_TN4     29.3227 ms     585.890 GFLOPS  err=4.643e-05
+RESULT,matmul,regblock,fp32,2048,BM64_BN64_BK16_TM4_TN4,29.322681,585.890115,GFLOPS,4.643416e-05
+  regblock_minB4               fp32    n=2048   BM64_BN64_BK8_TM4_TN4_lb256x4     44.6693 ms     384.601 GFLOPS  err=4.643e-05
+RESULT,matmul,regblock_minB4,fp32,2048,BM64_BN64_BK8_TM4_TN4_lb256x4,44.669312,384.601163,GFLOPS,4.643416e-05
+  regblock                     fp32    n=2048   BM128_BN64_BK8_TM8_TN4     35.8387 ms     479.366 GFLOPS  err=4.643e-05
+RESULT,matmul,regblock,fp32,2048,BM128_BN64_BK8_TM8_TN4,35.838707,479.366323,GFLOPS,4.643416e-05
+  regblock                     fp32    n=2048   BM128_BN128_BK8_TM8_TN8     26.8210 ms     640.539 GFLOPS  err=4.643e-05
+RESULT,matmul,regblock,fp32,2048,BM128_BN128_BK8_TM8_TN8,26.820959,640.538958,GFLOPS,4.643416e-05
+  cublas_sgemm                 fp32    n=2048   cublas                     14.3732 ms    1195.270 GFLOPS  err=2.694e-05
+RESULT,matmul,cublas_sgemm,fp32,2048,cublas,14.373210,1195.270176,GFLOPS,2.693986e-05
+  precision                    fp64    n=2048   tile16                    635.2037 ms      27.046 GFLOPS  err=0.000e+00
+RESULT,matmul,precision,fp64,2048,tile16,635.203674,27.046237,GFLOPS,0.000000e+00
+  precision                    fp32    n=2048   tile16                     83.6491 ms     205.380 GFLOPS  err=4.643e-05
+RESULT,matmul,precision,fp32,2048,tile16,83.649071,205.380275,GFLOPS,4.643416e-05
+  precision                    fp16_fp32acc n=2048   tile16                     81.2822 ms     211.361 GFLOPS  err=1.297e-02
+RESULT,matmul,precision,fp16_fp32acc,2048,tile16,81.282249,211.360651,GFLOPS,1.297005e-02
+  precision                    fp16    n=2048   tile16_hfma                74.6121 ms     230.256 GFLOPS  err=5.371e-01
+RESULT,matmul,precision,fp16,2048,tile16_hfma,74.612114,230.255762,GFLOPS,5.370662e-01
+  end_to_end_sync              fp32    n=2048   1_chunks_regblock64        60.6964 ms     283.046 GFLOPS  err=4.643e-05
+RESULT,matmul,end_to_end_sync,fp32,2048,1_chunks_regblock64,60.696350,283.046166,GFLOPS,4.643416e-05
+  streams_pipeline             fp32    n=2048   2_chunks_regblock64        60.3370 ms     284.732 GFLOPS  err=4.643e-05
+RESULT,matmul,streams_pipeline,fp32,2048,2_chunks_regblock64,60.336960,284.732098,GFLOPS,4.643416e-05
+  streams_pipeline             fp32    n=2048   4_chunks_regblock64        59.9618 ms     286.513 GFLOPS  err=4.643e-05
+RESULT,matmul,streams_pipeline,fp32,2048,4_chunks_regblock64,59.961823,286.513459,GFLOPS,4.643416e-05
+  streams_pipeline             fp32    n=2048   8_chunks_regblock64        59.7795 ms     287.387 GFLOPS  err=4.643e-05
+RESULT,matmul,streams_pipeline,fp32,2048,8_chunks_regblock64,59.779518,287.387214,GFLOPS,4.643416e-05
+  hybrid_cpu_gpu               fp32    n=2048   cpu_frac0.00               56.9831 ms     301.491 GFLOPS  err=4.643e-05
+RESULT,matmul,hybrid_cpu_gpu,fp32,2048,cpu_frac0.00,56.983053,301.490852,GFLOPS,4.643416e-05
+  hybrid_cpu_gpu               fp32    n=2048   cpu_frac0.01               61.6019 ms     278.886 GFLOPS  err=4.643e-05
+RESULT,matmul,hybrid_cpu_gpu,fp32,2048,cpu_frac0.01,61.601857,278.885573,GFLOPS,4.643416e-05
+  hybrid_cpu_gpu               fp32    n=2048   cpu_frac0.02               57.1778 ms     300.464 GFLOPS  err=4.643e-05
+RESULT,matmul,hybrid_cpu_gpu,fp32,2048,cpu_frac0.02,57.177777,300.464098,GFLOPS,4.643416e-05
+  hybrid_cpu_gpu               fp32    n=2048   cpu_frac0.05               62.2094 ms     276.162 GFLOPS  err=4.643e-05
+RESULT,matmul,hybrid_cpu_gpu,fp32,2048,cpu_frac0.05,62.209421,276.161856,GFLOPS,4.643416e-05
+  hybrid_cpu_gpu               fp32    n=2048   cpu_frac0.10              105.0306 ms     163.570 GFLOPS  err=4.643e-05
+RESULT,matmul,hybrid_cpu_gpu,fp32,2048,cpu_frac0.10,105.030617,163.570106,GFLOPS,4.643416e-05
+
+--- n = 4096 (64.0 MB per fp32 matrix, 137.44 GFLOP) ---
+  naive                        fp32    n=4096   thr8x8                   1537.5897 ms      89.386 GFLOPS  err=1.439e-04
+RESULT,matmul,naive,fp32,4096,thr8x8,1537.589722,89.385973,GFLOPS,1.439479e-04
+  naive                        fp32    n=4096   thr16x16                  967.4407 ms     142.064 GFLOPS  err=1.439e-04
+RESULT,matmul,naive,fp32,4096,thr16x16,967.440674,142.064477,GFLOPS,1.439479e-04
+  naive                        fp32    n=4096   thr32x8                   729.0135 ms     188.527 GFLOPS  err=1.439e-04
+RESULT,matmul,naive,fp32,4096,thr32x8,729.013550,188.527296,GFLOPS,1.439479e-04
+  naive                        fp32    n=4096   thr32x32                 1205.6093 ms     114.000 GFLOPS  err=1.439e-04
+RESULT,matmul,naive,fp32,4096,thr32x32,1205.609253,113.999584,GFLOPS,1.439479e-04
+  tiled                        fp32    n=4096   tile8                    1052.5264 ms     130.580 GFLOPS  err=1.439e-04
+RESULT,matmul,tiled,fp32,4096,tile8,1052.526367,130.580057,GFLOPS,1.439479e-04
+  tiled                        fp32    n=4096   tile16                    665.9943 ms     206.367 GFLOPS  err=1.439e-04
+RESULT,matmul,tiled,fp32,4096,tile16,665.994263,206.366573,GFLOPS,1.439479e-04
+  tiled                        fp32    n=4096   tile32                    862.4177 ms     159.365 GFLOPS  err=1.439e-04
+RESULT,matmul,tiled,fp32,4096,tile32,862.417664,159.364725,GFLOPS,1.439479e-04
+  tiled16_nounroll             fp32    n=4096   tile16_unroll1            953.5939 ms     144.127 GFLOPS  err=1.439e-04
+RESULT,matmul,tiled16_nounroll,fp32,4096,tile16_unroll1,953.593933,144.127336,GFLOPS,1.439479e-04
+  regblock                     fp32    n=4096   BM32_BN32_BK8_TM2_TN2     735.5167 ms     186.860 GFLOPS  err=1.439e-04
+RESULT,matmul,regblock,fp32,4096,BM32_BN32_BK8_TM2_TN2,735.516724,186.860406,GFLOPS,1.439479e-04
+  regblock                     fp32    n=4096   BM64_BN64_BK8_TM4_TN4     455.9431 ms     301.439 GFLOPS  err=1.439e-04
+RESULT,matmul,regblock,fp32,4096,BM64_BN64_BK8_TM4_TN4,455.943054,301.438858,GFLOPS,1.439479e-04
+  regblock                     fp32    n=4096   BM64_BN64_BK16_TM4_TN4    229.1593 ms     599.753 GFLOPS  err=1.439e-04
+RESULT,matmul,regblock,fp32,4096,BM64_BN64_BK16_TM4_TN4,229.159332,599.752810,GFLOPS,1.439479e-04
+  regblock_minB4               fp32    n=4096   BM64_BN64_BK8_TM4_TN4_lb256x4    354.3744 ms     387.835 GFLOPS  err=1.439e-04
+RESULT,matmul,regblock_minB4,fp32,4096,BM64_BN64_BK8_TM4_TN4_lb256x4,354.374420,387.835424,GFLOPS,1.439479e-04
+  regblock                     fp32    n=4096   BM128_BN64_BK8_TM8_TN4    291.2819 ms     471.842 GFLOPS  err=1.439e-04
+RESULT,matmul,regblock,fp32,4096,BM128_BN64_BK8_TM8_TN4,291.281921,471.841688,GFLOPS,1.439479e-04
+  regblock                     fp32    n=4096   BM128_BN128_BK8_TM8_TN8    211.9454 ms     648.464 GFLOPS  err=1.439e-04
+RESULT,matmul,regblock,fp32,4096,BM128_BN128_BK8_TM8_TN8,211.945358,648.464088,GFLOPS,1.439479e-04
+  cublas_sgemm                 fp32    n=4096   cublas                    119.6854 ms    1148.336 GFLOPS  err=7.254e-05
+RESULT,matmul,cublas_sgemm,fp32,4096,cublas,119.685364,1148.335512,GFLOPS,7.253817e-05
+  precision                    fp64    n=4096   tile16                   4881.4443 ms      28.155 GFLOPS  err=0.000e+00
+RESULT,matmul,precision,fp64,4096,tile16,4881.444336,28.155387,GFLOPS,0.000000e+00
+  precision                    fp32    n=4096   tile16                    638.8707 ms     215.128 GFLOPS  err=1.439e-04
+RESULT,matmul,precision,fp32,4096,tile16,638.870728,215.127956,GFLOPS,1.439479e-04
+  precision                    fp16_fp32acc n=4096   tile16                    633.7769 ms     216.857 GFLOPS  err=1.361e-02
+RESULT,matmul,precision,fp16_fp32acc,4096,tile16,633.776917,216.856988,GFLOPS,1.361047e-02
+  precision                    fp16    n=4096   tile16_hfma               576.6530 ms     238.339 GFLOPS  err=1.679e+00
+RESULT,matmul,precision,fp16,4096,tile16_hfma,576.653015,238.339088,GFLOPS,1.679236e+00
+  end_to_end_sync              fp32    n=4096   1_chunks_regblock64       472.3252 ms     290.984 GFLOPS  err=1.439e-04
+RESULT,matmul,end_to_end_sync,fp32,4096,1_chunks_regblock64,472.325195,290.983743,GFLOPS,1.439479e-04
+  streams_pipeline             fp32    n=4096   2_chunks_regblock64       471.0095 ms     291.797 GFLOPS  err=1.439e-04
+RESULT,matmul,streams_pipeline,fp32,4096,2_chunks_regblock64,471.009521,291.796550,GFLOPS,1.439479e-04
+  streams_pipeline             fp32    n=4096   4_chunks_regblock64       469.8678 ms     292.506 GFLOPS  err=1.439e-04
+RESULT,matmul,streams_pipeline,fp32,4096,4_chunks_regblock64,469.867798,292.505582,GFLOPS,1.439479e-04
+  streams_pipeline             fp32    n=4096   8_chunks_regblock64       468.9693 ms     293.066 GFLOPS  err=1.439e-04
+RESULT,matmul,streams_pipeline,fp32,4096,8_chunks_regblock64,468.969330,293.065974,GFLOPS,1.439479e-04
+  hybrid_cpu_gpu               fp32    n=4096   cpu_frac0.00              458.7408 ms     299.600 GFLOPS  err=1.439e-04
+RESULT,matmul,hybrid_cpu_gpu,fp32,4096,cpu_frac0.00,458.740849,299.600425,GFLOPS,1.439479e-04
+  hybrid_cpu_gpu               fp32    n=4096   cpu_frac0.01              459.2938 ms     299.240 GFLOPS  err=1.439e-04
+RESULT,matmul,hybrid_cpu_gpu,fp32,4096,cpu_frac0.01,459.293753,299.239762,GFLOPS,1.439479e-04
+  hybrid_cpu_gpu               fp32    n=4096   cpu_frac0.02              457.6282 ms     300.329 GFLOPS  err=1.439e-04
+RESULT,matmul,hybrid_cpu_gpu,fp32,4096,cpu_frac0.02,457.628250,300.328823,GFLOPS,1.439479e-04
+  hybrid_cpu_gpu               fp32    n=4096   cpu_frac0.05              426.5169 ms     322.236 GFLOPS  err=1.439e-04
+RESULT,matmul,hybrid_cpu_gpu,fp32,4096,cpu_frac0.05,426.516944,322.235624,GFLOPS,1.439479e-04
+  hybrid_cpu_gpu               fp32    n=4096   cpu_frac0.10              781.6136 ms     175.840 GFLOPS  err=1.439e-04
+RESULT,matmul,hybrid_cpu_gpu,fp32,4096,cpu_frac0.10,781.613580,175.840028,GFLOPS,1.439479e-04

@@ -1,0 +1,237 @@
+
+==============================================================
+  MATRIX INVERSE (Gauss-Jordan, partial pivoting)
+==============================================================
+# Device: Orin (sm_87), 8 SMs, 1020 MHz, integrated=1
+#   regs/block=65536 regs/SM=65536  smem/block=49152 B smem/SM=167936 B  warp=32
+#   max threads/block=1024 max threads/SM=1536  L2=2048 KB  mem bus=128 bit
+#   memory: 2086.9 MB free / 7481.8 MB total (shared CPU/GPU DRAM on Jetson)
+#   canMapHostMemory=1 concurrentKernels=1 asyncEngines=2
+#   [kernel] gj_pivot<float>                    regs/thread= 15 smem/block=   256 B spill(local)=   0 B threads/block= 256 blocks/SM= 6 occupancy=100.0%
+KINFO,gj_pivot<float>,15,256,0,256,6,1.0000
+#   [kernel] gj_swap_scale<float>               regs/thread= 18 smem/block=     0 B spill(local)=   0 B threads/block= 256 blocks/SM= 6 occupancy=100.0%
+KINFO,gj_swap_scale<float>,18,0,0,256,6,1.0000
+#   [kernel] gj_elim_basic<float>               regs/thread= 14 smem/block=     0 B spill(local)=   0 B threads/block= 256 blocks/SM= 6 occupancy=100.0%
+KINFO,gj_elim_basic<float>,14,0,0,256,6,1.0000
+#   [kernel] gj_elim_opt<float,1>               regs/thread= 13 smem/block=    32 B spill(local)=   0 B threads/block= 256 blocks/SM= 6 occupancy=100.0%
+KINFO,gj_elim_opt<float;1>,13,32,0,256,6,1.0000
+#   [kernel] gj_elim_opt<float,4>               regs/thread= 20 smem/block=   128 B spill(local)=   0 B threads/block= 256 blocks/SM= 6 occupancy=100.0%
+KINFO,gj_elim_opt<float;4>,20,128,0,256,6,1.0000
+#   [kernel] gj_elim_opt<float,8>               regs/thread= 22 smem/block=   256 B spill(local)=   0 B threads/block= 256 blocks/SM= 6 occupancy=100.0%
+KINFO,gj_elim_opt<float;8>,22,256,0,256,6,1.0000
+#   [kernel] gj_elim_opt<double,4>              regs/thread= 24 smem/block=   256 B spill(local)=   0 B threads/block= 256 blocks/SM= 6 occupancy=100.0%
+KINFO,gj_elim_opt<double;4>,24,256,0,256,6,1.0000
+
+--- n = 64 ---
+  cpu_gj                       fp64    n=64     openmp                      0.9120 ms       0.575 GFLOPS  err=7.766e-15
+RESULT,inverse,cpu_gj,fp64,64,openmp,0.912016,0.574867,GFLOPS,7.765775e-15
+  gj_basic                     fp32    n=64     fullwidth_1elem_per_thr      2.1811 ms       0.240 GFLOPS  err=3.807e-06
+RESULT,inverse,gj_basic,fp32,64,fullwidth_1elem_per_thr,2.181120,0.240376,GFLOPS,3.806951e-06
+  gj_opt                       fp32    n=64     R1_smem_factors             2.2464 ms       0.233 GFLOPS  err=3.807e-06
+RESULT,inverse,gj_opt,fp32,64,R1_smem_factors,2.246421,0.233388,GFLOPS,3.806951e-06
+  gj_opt                       fp32    n=64     R2_smem_factors             2.2839 ms       0.230 GFLOPS  err=3.807e-06
+RESULT,inverse,gj_opt,fp32,64,R2_smem_factors,2.283872,0.229561,GFLOPS,3.806951e-06
+  gj_opt                       fp32    n=64     R4_smem_factors             0.9403 ms       0.558 GFLOPS  err=3.807e-06
+RESULT,inverse,gj_opt,fp32,64,R4_smem_factors,0.940341,0.557551,GFLOPS,3.806951e-06
+  gj_opt                       fp32    n=64     R8_smem_factors             0.9960 ms       0.526 GFLOPS  err=3.807e-06
+RESULT,inverse,gj_opt,fp32,64,R8_smem_factors,0.996000,0.526394,GFLOPS,3.806951e-06
+  gj_opt                       fp32    n=64     R4_pivot128thr              0.9460 ms       0.554 GFLOPS  err=3.807e-06
+RESULT,inverse,gj_opt,fp32,64,R4_pivot128thr,0.945995,0.554219,GFLOPS,3.806951e-06
+  gj_opt                       fp32    n=64     R4_pivot1024thr             0.9484 ms       0.553 GFLOPS  err=3.807e-06
+RESULT,inverse,gj_opt,fp32,64,R4_pivot1024thr,0.948352,0.552841,GFLOPS,3.806951e-06
+  gj_opt+newton1               fp32    n=64     R4+1_newton_schulz          0.9876 ms       0.531 GFLOPS  err=2.720e-06
+RESULT,inverse,gj_opt+newton1,fp32,64,R4+1_newton_schulz,0.987616,0.530862,GFLOPS,2.720114e-06
+  gj_basic                     fp64    n=64     fullwidth_1elem_per_thr      1.0435 ms       0.502 GFLOPS  err=7.766e-15
+RESULT,inverse,gj_basic,fp64,64,fullwidth_1elem_per_thr,1.043509,0.502428,GFLOPS,7.765775e-15
+  gj_opt                       fp64    n=64     R1_smem_factors             1.0555 ms       0.497 GFLOPS  err=7.766e-15
+RESULT,inverse,gj_opt,fp64,64,R1_smem_factors,1.055520,0.496711,GFLOPS,7.765775e-15
+  gj_opt                       fp64    n=64     R2_smem_factors             1.0687 ms       0.491 GFLOPS  err=7.766e-15
+RESULT,inverse,gj_opt,fp64,64,R2_smem_factors,1.068725,0.490573,GFLOPS,7.765775e-15
+  gj_opt                       fp64    n=64     R4_smem_factors             1.0974 ms       0.478 GFLOPS  err=7.766e-15
+RESULT,inverse,gj_opt,fp64,64,R4_smem_factors,1.097408,0.477751,GFLOPS,7.765775e-15
+  gj_opt                       fp64    n=64     R8_smem_factors             1.1627 ms       0.451 GFLOPS  err=7.766e-15
+RESULT,inverse,gj_opt,fp64,64,R8_smem_factors,1.162699,0.450923,GFLOPS,7.765775e-15
+  gj_opt                       fp64    n=64     R4_pivot128thr              1.0535 ms       0.498 GFLOPS  err=7.766e-15
+RESULT,inverse,gj_opt,fp64,64,R4_pivot128thr,1.053515,0.497656,GFLOPS,7.765775e-15
+  gj_opt                       fp64    n=64     R4_pivot1024thr             1.4073 ms       0.373 GFLOPS  err=7.766e-15
+RESULT,inverse,gj_opt,fp64,64,R4_pivot1024thr,1.407349,0.372536,GFLOPS,7.765775e-15
+
+--- n = 128 ---
+  cpu_gj                       fp64    n=128    openmp                      1.7497 ms       2.397 GFLOPS  err=8.782e-15
+RESULT,inverse,cpu_gj,fp64,128,openmp,1.749696,2.397162,GFLOPS,8.781599e-15
+  gj_basic                     fp32    n=128    fullwidth_1elem_per_thr      1.9803 ms       2.118 GFLOPS  err=3.847e-06
+RESULT,inverse,gj_basic,fp32,128,fullwidth_1elem_per_thr,1.980299,2.118016,GFLOPS,3.847004e-06
+  gj_opt                       fp32    n=128    R1_smem_factors             2.0500 ms       2.046 GFLOPS  err=3.847e-06
+RESULT,inverse,gj_opt,fp32,128,R1_smem_factors,2.049952,2.046050,GFLOPS,3.847004e-06
+  gj_opt                       fp32    n=128    R2_smem_factors             2.0066 ms       2.090 GFLOPS  err=3.847e-06
+RESULT,inverse,gj_opt,fp32,128,R2_smem_factors,2.006571,2.090285,GFLOPS,3.847004e-06
+  gj_opt                       fp32    n=128    R4_smem_factors             2.0001 ms       2.097 GFLOPS  err=3.847e-06
+RESULT,inverse,gj_opt,fp32,128,R4_smem_factors,2.000128,2.097018,GFLOPS,3.847004e-06
+  gj_opt                       fp32    n=128    R8_smem_factors             2.0444 ms       2.052 GFLOPS  err=3.847e-06
+RESULT,inverse,gj_opt,fp32,128,R8_smem_factors,2.044363,2.051644,GFLOPS,3.847004e-06
+  gj_opt                       fp32    n=128    R4_pivot128thr              1.9987 ms       2.098 GFLOPS  err=3.847e-06
+RESULT,inverse,gj_opt,fp32,128,R4_pivot128thr,1.998731,2.098484,GFLOPS,3.847004e-06
+  gj_opt                       fp32    n=128    R4_pivot1024thr             2.0071 ms       2.090 GFLOPS  err=3.847e-06
+RESULT,inverse,gj_opt,fp32,128,R4_pivot1024thr,2.007072,2.089763,GFLOPS,3.847004e-06
+  gj_opt+newton1               fp32    n=128    R4+1_newton_schulz          2.0636 ms       2.033 GFLOPS  err=2.287e-06
+RESULT,inverse,gj_opt+newton1,fp32,128,R4+1_newton_schulz,2.063584,2.032534,GFLOPS,2.287422e-06
+  gj_basic                     fp64    n=128    fullwidth_1elem_per_thr      2.4920 ms       1.683 GFLOPS  err=8.782e-15
+RESULT,inverse,gj_basic,fp64,128,fullwidth_1elem_per_thr,2.491989,1.683115,GFLOPS,8.781599e-15
+  gj_opt                       fp64    n=128    R1_smem_factors             2.6664 ms       1.573 GFLOPS  err=8.782e-15
+RESULT,inverse,gj_opt,fp64,128,R1_smem_factors,2.666368,1.573040,GFLOPS,8.781599e-15
+  gj_opt                       fp64    n=128    R2_smem_factors             2.6257 ms       1.597 GFLOPS  err=8.782e-15
+RESULT,inverse,gj_opt,fp64,128,R2_smem_factors,2.625653,1.597433,GFLOPS,8.781599e-15
+  gj_opt                       fp64    n=128    R4_smem_factors             2.6085 ms       1.608 GFLOPS  err=8.782e-15
+RESULT,inverse,gj_opt,fp64,128,R4_smem_factors,2.608512,1.607930,GFLOPS,8.781599e-15
+  gj_opt                       fp64    n=128    R8_smem_factors             2.6656 ms       1.573 GFLOPS  err=8.782e-15
+RESULT,inverse,gj_opt,fp64,128,R8_smem_factors,2.665621,1.573481,GFLOPS,8.781599e-15
+  gj_opt                       fp64    n=128    R4_pivot128thr              2.5597 ms       1.639 GFLOPS  err=8.782e-15
+RESULT,inverse,gj_opt,fp64,128,R4_pivot128thr,2.559733,1.638571,GFLOPS,8.781599e-15
+  gj_opt                       fp64    n=128    R4_pivot1024thr             3.2623 ms       1.286 GFLOPS  err=8.782e-15
+RESULT,inverse,gj_opt,fp64,128,R4_pivot1024thr,3.262251,1.285709,GFLOPS,8.781599e-15
+
+--- n = 256 ---
+  cpu_gj                       fp64    n=256    openmp                      8.4745 ms       3.959 GFLOPS  err=1.846e-14
+RESULT,inverse,cpu_gj,fp64,256,openmp,8.474454,3.959480,GFLOPS,1.846177e-14
+  gj_basic                     fp32    n=256    fullwidth_1elem_per_thr      6.1056 ms       5.496 GFLOPS  err=1.166e-05
+RESULT,inverse,gj_basic,fp32,256,fullwidth_1elem_per_thr,6.105557,5.495720,GFLOPS,1.166141e-05
+  gj_opt                       fp32    n=256    R1_smem_factors             6.5793 ms       5.100 GFLOPS  err=1.166e-05
+RESULT,inverse,gj_opt,fp32,256,R1_smem_factors,6.579350,5.099962,GFLOPS,1.166141e-05
+  gj_opt                       fp32    n=256    R2_smem_factors             6.0565 ms       5.540 GFLOPS  err=1.166e-05
+RESULT,inverse,gj_opt,fp32,256,R2_smem_factors,6.056533,5.540204,GFLOPS,1.166141e-05
+  gj_opt                       fp32    n=256    R4_smem_factors             5.9545 ms       5.635 GFLOPS  err=1.166e-05
+RESULT,inverse,gj_opt,fp32,256,R4_smem_factors,5.954549,5.635092,GFLOPS,1.166141e-05
+  gj_opt                       fp32    n=256    R8_smem_factors             6.0083 ms       5.585 GFLOPS  err=1.166e-05
+RESULT,inverse,gj_opt,fp32,256,R8_smem_factors,6.008320,5.584661,GFLOPS,1.166141e-05
+  gj_opt                       fp32    n=256    R4_pivot128thr              5.9503 ms       5.639 GFLOPS  err=1.166e-05
+RESULT,inverse,gj_opt,fp32,256,R4_pivot128thr,5.950262,5.639152,GFLOPS,1.166141e-05
+  gj_opt                       fp32    n=256    R4_pivot1024thr             5.9593 ms       5.631 GFLOPS  err=1.166e-05
+RESULT,inverse,gj_opt,fp32,256,R4_pivot1024thr,5.959339,5.630563,GFLOPS,1.166141e-05
+  gj_opt+newton1               fp32    n=256    R4+1_newton_schulz          6.2967 ms       5.329 GFLOPS  err=4.041e-06
+RESULT,inverse,gj_opt+newton1,fp32,256,R4+1_newton_schulz,6.296704,5.328888,GFLOPS,4.041309e-06
+  gj_basic                     fp64    n=256    fullwidth_1elem_per_thr      8.1360 ms       4.124 GFLOPS  err=1.846e-14
+RESULT,inverse,gj_basic,fp64,256,fullwidth_1elem_per_thr,8.135968,4.124209,GFLOPS,1.846177e-14
+  gj_opt                       fp64    n=256    R1_smem_factors             8.0424 ms       4.172 GFLOPS  err=1.846e-14
+RESULT,inverse,gj_opt,fp64,256,R1_smem_factors,8.042432,4.172175,GFLOPS,1.846177e-14
+  gj_opt                       fp64    n=256    R2_smem_factors             7.6751 ms       4.372 GFLOPS  err=1.846e-14
+RESULT,inverse,gj_opt,fp64,256,R2_smem_factors,7.675104,4.371854,GFLOPS,1.846177e-14
+  gj_opt                       fp64    n=256    R4_smem_factors             7.6550 ms       4.383 GFLOPS  err=1.846e-14
+RESULT,inverse,gj_opt,fp64,256,R4_smem_factors,7.654965,4.383355,GFLOPS,1.846177e-14
+  gj_opt                       fp64    n=256    R8_smem_factors             7.8959 ms       4.250 GFLOPS  err=1.846e-14
+RESULT,inverse,gj_opt,fp64,256,R8_smem_factors,7.895883,4.249611,GFLOPS,1.846177e-14
+  gj_opt                       fp64    n=256    R4_pivot128thr              7.5603 ms       4.438 GFLOPS  err=1.846e-14
+RESULT,inverse,gj_opt,fp64,256,R4_pivot128thr,7.560309,4.438236,GFLOPS,1.846177e-14
+  gj_opt                       fp64    n=256    R4_pivot1024thr             8.9294 ms       3.758 GFLOPS  err=1.846e-14
+RESULT,inverse,gj_opt,fp64,256,R4_pivot1024thr,8.929398,3.757749,GFLOPS,1.846177e-14
+
+--- n = 512 ---
+  cpu_gj                       fp64    n=512    openmp                     77.8419 ms       3.448 GFLOPS  err=4.116e-14
+RESULT,inverse,cpu_gj,fp64,512,openmp,77.841924,3.448469,GFLOPS,4.116490e-14
+  gj_basic                     fp32    n=512    fullwidth_1elem_per_thr     30.1344 ms       8.908 GFLOPS  err=3.482e-05
+RESULT,inverse,gj_basic,fp32,512,fullwidth_1elem_per_thr,30.134369,8.907950,GFLOPS,3.481510e-05
+  gj_opt                       fp32    n=512    R1_smem_factors            26.3284 ms      10.196 GFLOPS  err=3.482e-05
+RESULT,inverse,gj_opt,fp32,512,R1_smem_factors,26.328447,10.195643,GFLOPS,3.481510e-05
+  gj_opt                       fp32    n=512    R2_smem_factors            22.5626 ms      11.897 GFLOPS  err=3.482e-05
+RESULT,inverse,gj_opt,fp32,512,R2_smem_factors,22.562601,11.897363,GFLOPS,3.481510e-05
+  gj_opt                       fp32    n=512    R4_smem_factors            22.1626 ms      12.112 GFLOPS  err=3.482e-05
+RESULT,inverse,gj_opt,fp32,512,R4_smem_factors,22.162622,12.112080,GFLOPS,3.481510e-05
+  gj_opt                       fp32    n=512    R8_smem_factors            22.3128 ms      12.031 GFLOPS  err=3.482e-05
+RESULT,inverse,gj_opt,fp32,512,R8_smem_factors,22.312767,12.030577,GFLOPS,3.481510e-05
+  gj_opt                       fp32    n=512    R4_pivot128thr             22.2764 ms      12.050 GFLOPS  err=3.482e-05
+RESULT,inverse,gj_opt,fp32,512,R4_pivot128thr,22.276373,12.050232,GFLOPS,3.481510e-05
+  gj_opt                       fp32    n=512    R4_pivot1024thr            22.1740 ms      12.106 GFLOPS  err=3.482e-05
+RESULT,inverse,gj_opt,fp32,512,R4_pivot1024thr,22.174017,12.105856,GFLOPS,3.481510e-05
+  gj_opt+newton1               fp32    n=512    R4+1_newton_schulz         24.6379 ms      10.895 GFLOPS  err=7.998e-06
+RESULT,inverse,gj_opt+newton1,fp32,512,R4+1_newton_schulz,24.637856,10.895244,GFLOPS,7.997971e-06
+  gj_basic                     fp64    n=512    fullwidth_1elem_per_thr     56.1692 ms       4.779 GFLOPS  err=4.905e-14
+RESULT,inverse,gj_basic,fp64,512,fullwidth_1elem_per_thr,56.169193,4.779051,GFLOPS,4.904647e-14
+  gj_opt                       fp64    n=512    R1_smem_factors            54.0914 ms       4.963 GFLOPS  err=4.905e-14
+RESULT,inverse,gj_opt,fp64,512,R1_smem_factors,54.091351,4.962632,GFLOPS,4.904647e-14
+  gj_opt                       fp64    n=512    R2_smem_factors            61.3704 ms       4.374 GFLOPS  err=4.905e-14
+RESULT,inverse,gj_opt,fp64,512,R2_smem_factors,61.370403,4.374021,GFLOPS,4.904647e-14
+  gj_opt                       fp64    n=512    R4_smem_factors            63.7709 ms       4.209 GFLOPS  err=4.905e-14
+RESULT,inverse,gj_opt,fp64,512,R4_smem_factors,63.770870,4.209374,GFLOPS,4.904647e-14
+  gj_opt                       fp64    n=512    R8_smem_factors            66.8609 ms       4.015 GFLOPS  err=4.905e-14
+RESULT,inverse,gj_opt,fp64,512,R8_smem_factors,66.860878,4.014836,GFLOPS,4.904647e-14
+  gj_opt                       fp64    n=512    R4_pivot128thr             63.6991 ms       4.214 GFLOPS  err=4.905e-14
+RESULT,inverse,gj_opt,fp64,512,R4_pivot128thr,63.699146,4.214114,GFLOPS,4.904647e-14
+  gj_opt                       fp64    n=512    R4_pivot1024thr            66.0049 ms       4.067 GFLOPS  err=4.905e-14
+RESULT,inverse,gj_opt,fp64,512,R4_pivot1024thr,66.004906,4.066902,GFLOPS,4.904647e-14
+
+--- n = 1024 ---
+  cpu_gj                       fp64    n=1024   openmp                    668.6042 ms       3.212 GFLOPS  err=4.067e-13
+RESULT,inverse,cpu_gj,fp64,1024,openmp,668.604231,3.211891,GFLOPS,4.067356e-13
+  gj_basic                     fp32    n=1024   fullwidth_1elem_per_thr    269.8286 ms       7.959 GFLOPS  err=3.119e-04
+RESULT,inverse,gj_basic,fp32,1024,fullwidth_1elem_per_thr,269.828644,7.958694,GFLOPS,3.119388e-04
+  gj_opt                       fp32    n=1024   R1_smem_factors           298.7844 ms       7.187 GFLOPS  err=3.119e-04
+RESULT,inverse,gj_opt,fp32,1024,R1_smem_factors,298.784393,7.187402,GFLOPS,3.119388e-04
+  gj_opt                       fp32    n=1024   R2_smem_factors           320.9829 ms       6.690 GFLOPS  err=3.119e-04
+RESULT,inverse,gj_opt,fp32,1024,R2_smem_factors,320.982910,6.690336,GFLOPS,3.119388e-04
+  gj_opt                       fp32    n=1024   R4_smem_factors           380.9466 ms       5.637 GFLOPS  err=3.119e-04
+RESULT,inverse,gj_opt,fp32,1024,R4_smem_factors,380.946564,5.637231,GFLOPS,3.119388e-04
+  gj_opt                       fp32    n=1024   R8_smem_factors           420.1492 ms       5.111 GFLOPS  err=3.119e-04
+RESULT,inverse,gj_opt,fp32,1024,R8_smem_factors,420.149170,5.111241,GFLOPS,3.119388e-04
+  gj_opt                       fp32    n=1024   R4_pivot128thr            381.9954 ms       5.622 GFLOPS  err=3.119e-04
+RESULT,inverse,gj_opt,fp32,1024,R4_pivot128thr,381.995392,5.621753,GFLOPS,3.119388e-04
+  gj_opt                       fp32    n=1024   R4_pivot1024thr           380.1768 ms       5.649 GFLOPS  err=3.119e-04
+RESULT,inverse,gj_opt,fp32,1024,R4_pivot1024thr,380.176849,5.648644,GFLOPS,3.119388e-04
+  gj_opt+newton1               fp32    n=1024   R4+1_newton_schulz        401.0166 ms       5.355 GFLOPS  err=6.860e-05
+RESULT,inverse,gj_opt+newton1,fp32,1024,R4+1_newton_schulz,401.016602,5.355099,GFLOPS,6.860110e-05
+  gj_basic                     fp64    n=1024   fullwidth_1elem_per_thr    393.9044 ms       5.452 GFLOPS  err=5.111e-13
+RESULT,inverse,gj_basic,fp64,1024,fullwidth_1elem_per_thr,393.904419,5.451789,GFLOPS,5.111344e-13
+  gj_opt                       fp64    n=1024   R1_smem_factors           401.8983 ms       5.343 GFLOPS  err=5.111e-13
+RESULT,inverse,gj_opt,fp64,1024,R1_smem_factors,401.898346,5.343350,GFLOPS,5.111344e-13
+  gj_opt                       fp64    n=1024   R2_smem_factors           426.5785 ms       5.034 GFLOPS  err=5.111e-13
+RESULT,inverse,gj_opt,fp64,1024,R2_smem_factors,426.578491,5.034205,GFLOPS,5.111344e-13
+  gj_opt                       fp64    n=1024   R4_smem_factors           461.5768 ms       4.652 GFLOPS  err=5.111e-13
+RESULT,inverse,gj_opt,fp64,1024,R4_smem_factors,461.576813,4.652495,GFLOPS,5.111344e-13
+  gj_opt                       fp64    n=1024   R8_smem_factors           487.6554 ms       4.404 GFLOPS  err=5.111e-13
+RESULT,inverse,gj_opt,fp64,1024,R8_smem_factors,487.655365,4.403691,GFLOPS,5.111344e-13
+  gj_opt                       fp64    n=1024   R4_pivot128thr            462.6231 ms       4.642 GFLOPS  err=5.111e-13
+RESULT,inverse,gj_opt,fp64,1024,R4_pivot128thr,462.623077,4.641973,GFLOPS,5.111344e-13
+  gj_opt                       fp64    n=1024   R4_pivot1024thr           465.1940 ms       4.616 GFLOPS  err=5.111e-13
+RESULT,inverse,gj_opt,fp64,1024,R4_pivot1024thr,465.193970,4.616319,GFLOPS,5.111344e-13
+
+--- n = 2048 ---
+  gj_basic                     fp32    n=2048   fullwidth_1elem_per_thr   2084.0269 ms       8.244 GFLOPS  err=6.334e-04
+RESULT,inverse,gj_basic,fp32,2048,fullwidth_1elem_per_thr,2084.026855,8.243593,GFLOPS,6.334341e-04
+  gj_opt                       fp32    n=2048   R1_smem_factors          2160.4514 ms       7.952 GFLOPS  err=6.334e-04
+RESULT,inverse,gj_opt,fp32,2048,R1_smem_factors,2160.451416,7.951981,GFLOPS,6.334341e-04
+  gj_opt                       fp32    n=2048   R2_smem_factors          2343.3726 ms       7.331 GFLOPS  err=6.334e-04
+RESULT,inverse,gj_opt,fp32,2048,R2_smem_factors,2343.372559,7.331258,GFLOPS,6.334341e-04
+  gj_opt                       fp32    n=2048   R4_smem_factors          2903.3079 ms       5.917 GFLOPS  err=6.334e-04
+RESULT,inverse,gj_opt,fp32,2048,R4_smem_factors,2903.307861,5.917343,GFLOPS,6.334341e-04
+  gj_opt                       fp32    n=2048   R8_smem_factors          3354.8293 ms       5.121 GFLOPS  err=6.334e-04
+RESULT,inverse,gj_opt,fp32,2048,R8_smem_factors,3354.829346,5.120937,GFLOPS,6.334341e-04
+  gj_opt                       fp32    n=2048   R4_pivot128thr           2911.9697 ms       5.900 GFLOPS  err=6.334e-04
+RESULT,inverse,gj_opt,fp32,2048,R4_pivot128thr,2911.969727,5.899742,GFLOPS,6.334341e-04
+  gj_opt                       fp32    n=2048   R4_pivot1024thr          2901.2310 ms       5.922 GFLOPS  err=6.334e-04
+RESULT,inverse,gj_opt,fp32,2048,R4_pivot1024thr,2901.230957,5.921579,GFLOPS,6.334341e-04
+  gj_opt+newton1               fp32    n=2048   R4+1_newton_schulz       3063.9026 ms       5.607 GFLOPS  err=1.023e-04
+RESULT,inverse,gj_opt+newton1,fp32,2048,R4+1_newton_schulz,3063.902588,5.607185,GFLOPS,1.022912e-04
+  gj_basic                     fp64    n=2048   fullwidth_1elem_per_thr   3013.3994 ms       5.701 GFLOPS  err=1.429e-12
+RESULT,inverse,gj_basic,fp64,2048,fullwidth_1elem_per_thr,3013.399414,5.701159,GFLOPS,1.428972e-12
+  gj_opt                       fp64    n=2048   R1_smem_factors          2937.0386 ms       5.849 GFLOPS  err=1.429e-12
+RESULT,inverse,gj_opt,fp64,2048,R1_smem_factors,2937.038574,5.849385,GFLOPS,1.428972e-12
+  gj_opt                       fp64    n=2048   R2_smem_factors          3065.7185 ms       5.604 GFLOPS  err=1.429e-12
+RESULT,inverse,gj_opt,fp64,2048,R2_smem_factors,3065.718506,5.603864,GFLOPS,1.428972e-12
+  gj_opt                       fp64    n=2048   R4_smem_factors          3466.8413 ms       4.955 GFLOPS  err=1.429e-12
+RESULT,inverse,gj_opt,fp64,2048,R4_smem_factors,3466.841309,4.955482,GFLOPS,1.428972e-12
+  gj_opt                       fp64    n=2048   R8_smem_factors          3745.5884 ms       4.587 GFLOPS  err=1.429e-12
+RESULT,inverse,gj_opt,fp64,2048,R8_smem_factors,3745.588379,4.586694,GFLOPS,1.428972e-12
+  gj_opt                       fp64    n=2048   R4_pivot128thr           3473.2720 ms       4.946 GFLOPS  err=1.429e-12
+RESULT,inverse,gj_opt,fp64,2048,R4_pivot128thr,3473.271973,4.946307,GFLOPS,1.428972e-12
+  gj_opt                       fp64    n=2048   R4_pivot1024thr          3471.8284 ms       4.948 GFLOPS  err=1.429e-12
+RESULT,inverse,gj_opt,fp64,2048,R4_pivot1024thr,3471.828369,4.948364,GFLOPS,1.428972e-12
+
+--- n = 4096 ---
+  gj_opt                       fp32    n=4096   R4_smem_factors         22862.1270 ms       6.012 GFLOPS  err=2.833e-04
+RESULT,inverse,gj_opt,fp32,4096,R4_smem_factors,22862.126953,6.011643,GFLOPS,2.832576e-04
+  gj_opt                       fp32    n=4096   R8_smem_factors         26631.9434 ms       5.161 GFLOPS  err=2.833e-04
+RESULT,inverse,gj_opt,fp32,4096,R8_smem_factors,26631.943359,5.160681,GFLOPS,2.832576e-04
+  gj_opt+newton1               fp32    n=4096   R4+1_newton_schulz      24138.8535 ms       5.694 GFLOPS  err=3.614e-05
+RESULT,inverse,gj_opt+newton1,fp32,4096,R4+1_newton_schulz,24138.853516,5.693682,GFLOPS,3.614052e-05
+  gj_opt                       fp64    n=4096   R4_smem_factors         27593.4590 ms       4.981 GFLOPS  err=6.244e-13
+RESULT,inverse,gj_opt,fp64,4096,R4_smem_factors,27593.458984,4.980853,GFLOPS,6.244176e-13
+  gj_opt                       fp64    n=4096   R8_smem_factors         31273.2695 ms       4.395 GFLOPS  err=6.244e-13
+RESULT,inverse,gj_opt,fp64,4096,R8_smem_factors,31273.269531,4.394774,GFLOPS,6.244176e-13

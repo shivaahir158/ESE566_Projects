@@ -1,0 +1,465 @@
+
+==============================================================
+  MATRIX TRANSPOSE
+==============================================================
+# Device: Orin (sm_87), 8 SMs, 1020 MHz, integrated=1
+#   regs/block=65536 regs/SM=65536  smem/block=49152 B smem/SM=167936 B  warp=32
+#   max threads/block=1024 max threads/SM=1536  L2=2048 KB  mem bus=128 bit
+#   memory: 2313.7 MB free / 7481.8 MB total (shared CPU/GPU DRAM on Jetson)
+#   canMapHostMemory=1 concurrentKernels=1 asyncEngines=2
+#   [kernel] transpose_naive<float>             regs/thread= 12 smem/block=     0 B spill(local)=   0 B threads/block= 256 blocks/SM= 6 occupancy=100.0%
+KINFO,transpose_naive<float>,12,0,0,256,6,1.0000
+#   [kernel] transpose_tiled<float,32,8,0>      regs/thread= 22 smem/block=  4096 B spill(local)=   0 B threads/block= 256 blocks/SM= 6 occupancy=100.0%
+KINFO,transpose_tiled<float;32;8;0>,22,4096,0,256,6,1.0000
+#   [kernel] transpose_tiled<float,32,8,1>      regs/thread= 22 smem/block=  4224 B spill(local)=   0 B threads/block= 256 blocks/SM= 6 occupancy=100.0%
+KINFO,transpose_tiled<float;32;8;1>,22,4224,0,256,6,1.0000
+#   [kernel] transpose_tiled<float,32,32,1>     regs/thread= 12 smem/block=  4224 B spill(local)=   0 B threads/block=1024 blocks/SM= 1 occupancy= 66.7%
+KINFO,transpose_tiled<float;32;32;1>,12,4224,0,1024,1,0.6667
+#   [kernel] transpose_tiled<float,64,8,1>      regs/thread= 29 smem/block= 16640 B spill(local)=   0 B threads/block= 512 blocks/SM= 3 occupancy=100.0%
+KINFO,transpose_tiled<float;64;8;1>,29,16640,0,512,3,1.0000
+#   [kernel] transpose_tiled<double,32,8,1>     regs/thread= 26 smem/block=  8448 B spill(local)=   0 B threads/block= 256 blocks/SM= 6 occupancy=100.0%
+KINFO,transpose_tiled<double;32;8;1>,26,8448,0,256,6,1.0000
+
+--- n = 256 (fp32, 0.2 MB per matrix) ---
+  cpu_naive                    fp32    n=256    1thread                     0.3743 ms       1.401 GB/s    err=0.000e+00
+RESULT,transpose,cpu_naive,fp32,256,1thread,0.374310,1.400679,GB/s,0.000000e+00
+  cpu_blocked                  fp32    n=256    omp_block32                 0.9830 ms       0.533 GB/s    err=0.000e+00
+RESULT,transpose,cpu_blocked,fp32,256,omp_block32,0.983026,0.533341,GB/s,0.000000e+00
+  copy_reference               fp32    n=256    thr32x8                     0.0249 ms      21.059 GB/s    err=0.000e+00
+RESULT,transpose,copy_reference,fp32,256,thr32x8,0.024896,21.059126,GB/s,0.000000e+00
+  naive                        fp32    n=256    thr8x8_blk32x32             0.0365 ms      14.382 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp32,256,thr8x8_blk32x32,0.036454,14.382022,GB/s,0.000000e+00
+  naive                        fp32    n=256    thr16x16_blk16x16           0.0362 ms      14.476 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp32,256,thr16x16_blk16x16,0.036218,14.476056,GB/s,0.000000e+00
+  naive                        fp32    n=256    thr32x8_blk8x32             0.1233 ms       4.252 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp32,256,thr32x8_blk8x32,0.123302,4.252050,GB/s,0.000000e+00
+  naive                        fp32    n=256    thr32x16_blk8x16            0.1221 ms       4.294 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp32,256,thr32x16_blk8x16,0.122093,4.294176,GB/s,0.000000e+00
+  naive                        fp32    n=256    thr32x32_blk8x8             0.1226 ms       4.277 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp32,256,thr32x32_blk8x8,0.122586,4.276914,GB/s,0.000000e+00
+  naive                        fp32    n=256    thr64x4_blk4x64             0.1245 ms       4.211 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp32,256,thr64x4_blk4x64,0.124512,4.210743,GB/s,0.000000e+00
+  naive                        fp32    n=256    thr128x2_blk2x128           0.1230 ms       4.263 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp32,256,thr128x2_blk2x128,0.122989,4.262892,GB/s,0.000000e+00
+  tiled_nopad                  fp32    n=256    tile32x32_thr32x8_pad0      0.0441 ms      11.897 GB/s    err=0.000e+00
+RESULT,transpose,tiled_nopad,fp32,256,tile32x32_thr32x8_pad0,0.044070,11.896602,GB/s,0.000000e+00
+  tiled_pad                    fp32    n=256    tile32x32_thr32x8_pad1      0.0214 ms      24.520 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp32,256,tile32x32_thr32x8_pad1,0.021382,24.519604,GB/s,0.000000e+00
+  tiled_pad                    fp32    n=256    tile32x32_thr32x32_pad1      0.0346 ms      15.148 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp32,256,tile32x32_thr32x32_pad1,0.034611,15.147928,GB/s,0.000000e+00
+  tiled_pad                    fp32    n=256    tile32x32_thr32x16_pad1      0.0234 ms      22.395 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp32,256,tile32x32_thr32x16_pad1,0.023411,22.394752,GB/s,0.000000e+00
+  tiled_pad                    fp32    n=256    tile32x32_thr32x4_pad1      0.0244 ms      21.530 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp32,256,tile32x32_thr32x4_pad1,0.024352,21.529565,GB/s,0.000000e+00
+  tiled_pad                    fp32    n=256    tile16x16_thr16x16_pad1      0.0255 ms      20.547 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp32,256,tile16x16_thr16x16_pad1,0.025517,20.546778,GB/s,0.000000e+00
+  tiled_pad                    fp32    n=256    tile16x16_thr16x4_pad1      0.0224 ms      23.372 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp32,256,tile16x16_thr16x4_pad1,0.022432,23.372326,GB/s,0.000000e+00
+  tiled_pad                    fp32    n=256    tile64x64_thr64x8_pad1      0.0233 ms      22.549 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp32,256,tile64x64_thr64x8_pad1,0.023251,22.548858,GB/s,0.000000e+00
+  end_to_end                   fp32    n=256    pinned_h2d+k+d2h            0.4561 ms       1.149 GB/s    err=0.000e+00
+RESULT,transpose,end_to_end,fp32,256,pinned_h2d+k+d2h,0.456128,1.149432,GB/s,0.000000e+00
+  end_to_end                   fp32    n=256    pageable_h2d+k+d2h          1.2679 ms       0.414 GB/s    err=0.000e+00
+RESULT,transpose,end_to_end,fp32,256,pageable_h2d+k+d2h,1.267872,0.413518,GB/s,0.000000e+00
+  zero_copy                    fp32    n=256    mapped_tile32x8_pad1        0.0290 ms      18.056 GB/s    err=0.000e+00
+RESULT,transpose,zero_copy,fp32,256,mapped_tile32x8_pad1,0.029037,18.055984,GB/s,0.000000e+00
+
+--- n = 512 (fp32, 1.0 MB per matrix) ---
+  cpu_naive                    fp32    n=512    1thread                     1.3530 ms       1.550 GB/s    err=0.000e+00
+RESULT,transpose,cpu_naive,fp32,512,1thread,1.352985,1.550019,GB/s,0.000000e+00
+  cpu_blocked                  fp32    n=512    omp_block32                 0.5740 ms       3.654 GB/s    err=0.000e+00
+RESULT,transpose,cpu_blocked,fp32,512,omp_block32,0.573962,3.653817,GB/s,0.000000e+00
+  copy_reference               fp32    n=512    thr32x8                     0.0771 ms      27.200 GB/s    err=0.000e+00
+RESULT,transpose,copy_reference,fp32,512,thr32x8,0.077101,27.200133,GB/s,0.000000e+00
+  naive                        fp32    n=512    thr8x8_blk64x64             0.1192 ms      17.600 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp32,512,thr8x8_blk64x64,0.119155,17.600171,GB/s,0.000000e+00
+  naive                        fp32    n=512    thr16x16_blk32x32           0.1361 ms      15.408 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp32,512,thr16x16_blk32x32,0.136109,15.407909,GB/s,0.000000e+00
+  naive                        fp32    n=512    thr32x8_blk16x64            0.4646 ms       4.514 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp32,512,thr32x8_blk16x64,0.464595,4.513934,GB/s,0.000000e+00
+  naive                        fp32    n=512    thr32x16_blk16x32           0.4647 ms       4.513 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp32,512,thr32x16_blk16x32,0.464672,4.513188,GB/s,0.000000e+00
+  naive                        fp32    n=512    thr32x32_blk16x16           0.4682 ms       4.479 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp32,512,thr32x32_blk16x16,0.468179,4.479379,GB/s,0.000000e+00
+  naive                        fp32    n=512    thr64x4_blk8x128            0.4642 ms       4.518 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp32,512,thr64x4_blk8x128,0.464186,4.517917,GB/s,0.000000e+00
+  naive                        fp32    n=512    thr128x2_blk4x256           0.4650 ms       4.510 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp32,512,thr128x2_blk4x256,0.464973,4.510268,GB/s,0.000000e+00
+  tiled_nopad                  fp32    n=512    tile32x32_thr32x8_pad0      0.1423 ms      14.734 GB/s    err=0.000e+00
+RESULT,transpose,tiled_nopad,fp32,512,tile32x32_thr32x8_pad0,0.142330,14.734475,GB/s,0.000000e+00
+  tiled_pad                    fp32    n=512    tile32x32_thr32x8_pad1      0.0729 ms      28.769 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp32,512,tile32x32_thr32x8_pad1,0.072896,28.769097,GB/s,0.000000e+00
+  tiled_pad                    fp32    n=512    tile32x32_thr32x32_pad1      0.1260 ms      16.650 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp32,512,tile32x32_thr32x32_pad1,0.125958,16.649561,GB/s,0.000000e+00
+  tiled_pad                    fp32    n=512    tile32x32_thr32x16_pad1      0.0705 ms      29.759 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp32,512,tile32x32_thr32x16_pad1,0.070470,29.759332,GB/s,0.000000e+00
+  tiled_pad                    fp32    n=512    tile32x32_thr32x4_pad1      0.0721 ms      29.068 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp32,512,tile32x32_thr32x4_pad1,0.072147,29.067682,GB/s,0.000000e+00
+  tiled_pad                    fp32    n=512    tile16x16_thr16x16_pad1      0.0874 ms      23.985 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp32,512,tile16x16_thr16x16_pad1,0.087437,23.984775,GB/s,0.000000e+00
+  tiled_pad                    fp32    n=512    tile16x16_thr16x4_pad1      0.0741 ms      28.312 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp32,512,tile16x16_thr16x4_pad1,0.074074,28.311734,GB/s,0.000000e+00
+  tiled_pad                    fp32    n=512    tile64x64_thr64x8_pad1      0.0564 ms      37.169 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp32,512,tile64x64_thr64x8_pad1,0.056422,37.168783,GB/s,0.000000e+00
+  end_to_end                   fp32    n=512    pinned_h2d+k+d2h            1.3167 ms       1.593 GB/s    err=0.000e+00
+RESULT,transpose,end_to_end,fp32,512,pinned_h2d+k+d2h,1.316736,1.592690,GB/s,0.000000e+00
+  end_to_end                   fp32    n=512    pageable_h2d+k+d2h          2.0782 ms       1.009 GB/s    err=0.000e+00
+RESULT,transpose,end_to_end,fp32,512,pageable_h2d+k+d2h,2.078176,1.009131,GB/s,0.000000e+00
+  zero_copy                    fp32    n=512    mapped_tile32x8_pad1        0.0504 ms      41.584 GB/s    err=0.000e+00
+RESULT,transpose,zero_copy,fp32,512,mapped_tile32x8_pad1,0.050432,41.583753,GB/s,0.000000e+00
+
+--- n = 1024 (fp32, 4.0 MB per matrix) ---
+  cpu_naive                    fp32    n=1024   1thread                     4.9499 ms       1.695 GB/s    err=0.000e+00
+RESULT,transpose,cpu_naive,fp32,1024,1thread,4.949916,1.694697,GB/s,0.000000e+00
+  cpu_blocked                  fp32    n=1024   omp_block32                 2.5992 ms       3.227 GB/s    err=0.000e+00
+RESULT,transpose,cpu_blocked,fp32,1024,omp_block32,2.599184,3.227401,GB/s,0.000000e+00
+  copy_reference               fp32    n=1024   thr32x8                     0.1802 ms      46.539 GB/s    err=0.000e+00
+RESULT,transpose,copy_reference,fp32,1024,thr32x8,0.180250,46.538844,GB/s,0.000000e+00
+  naive                        fp32    n=1024   thr8x8_blk128x128           0.2729 ms      30.737 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp32,1024,thr8x8_blk128x128,0.272915,30.737051,GB/s,0.000000e+00
+  naive                        fp32    n=1024   thr16x16_blk64x64           0.3237 ms      25.914 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp32,1024,thr16x16_blk64x64,0.323706,25.914311,GB/s,0.000000e+00
+  naive                        fp32    n=1024   thr32x8_blk32x128           0.8101 ms      10.355 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp32,1024,thr32x8_blk32x128,0.810131,10.354629,GB/s,0.000000e+00
+  naive                        fp32    n=1024   thr32x16_blk32x64           0.6330 ms      13.252 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp32,1024,thr32x16_blk32x64,0.633011,13.251910,GB/s,0.000000e+00
+  naive                        fp32    n=1024   thr32x32_blk32x32           0.6418 ms      13.070 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp32,1024,thr32x32_blk32x32,0.641811,13.070211,GB/s,0.000000e+00
+  naive                        fp32    n=1024   thr64x4_blk16x256           0.6333 ms      13.246 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp32,1024,thr64x4_blk16x256,0.633286,13.246153,GB/s,0.000000e+00
+  naive                        fp32    n=1024   thr128x2_blk8x512           0.6331 ms      13.251 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp32,1024,thr128x2_blk8x512,0.633056,13.250972,GB/s,0.000000e+00
+  tiled_nopad                  fp32    n=1024   tile32x32_thr32x8_pad0      0.1829 ms      45.871 GB/s    err=0.000e+00
+RESULT,transpose,tiled_nopad,fp32,1024,tile32x32_thr32x8_pad0,0.182874,45.871074,GB/s,0.000000e+00
+  tiled_pad                    fp32    n=1024   tile32x32_thr32x8_pad1      0.1413 ms      59.352 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp32,1024,tile32x32_thr32x8_pad1,0.141338,59.351565,GB/s,0.000000e+00
+  tiled_pad                    fp32    n=1024   tile32x32_thr32x32_pad1      0.2544 ms      32.979 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp32,1024,tile32x32_thr32x32_pad1,0.254362,32.979066,GB/s,0.000000e+00
+  tiled_pad                    fp32    n=1024   tile32x32_thr32x16_pad1      0.1498 ms      55.990 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp32,1024,tile32x32_thr32x16_pad1,0.149824,55.989750,GB/s,0.000000e+00
+  tiled_pad                    fp32    n=1024   tile32x32_thr32x4_pad1      0.1575 ms      53.245 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp32,1024,tile32x32_thr32x4_pad1,0.157549,53.244506,GB/s,0.000000e+00
+  tiled_pad                    fp32    n=1024   tile16x16_thr16x16_pad1      0.1710 ms      49.069 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp32,1024,tile16x16_thr16x16_pad1,0.170957,49.068582,GB/s,0.000000e+00
+  tiled_pad                    fp32    n=1024   tile16x16_thr16x4_pad1      0.1414 ms      59.335 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp32,1024,tile16x16_thr16x4_pad1,0.141376,59.335451,GB/s,0.000000e+00
+  tiled_pad                    fp32    n=1024   tile64x64_thr64x8_pad1      0.1498 ms      56.014 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp32,1024,tile64x64_thr64x8_pad1,0.149760,56.013678,GB/s,0.000000e+00
+  end_to_end                   fp32    n=1024   pinned_h2d+k+d2h            1.0935 ms       7.672 GB/s    err=0.000e+00
+RESULT,transpose,end_to_end,fp32,1024,pinned_h2d+k+d2h,1.093472,7.671534,GB/s,0.000000e+00
+  end_to_end                   fp32    n=1024   pageable_h2d+k+d2h          3.6327 ms       2.309 GB/s    err=0.000e+00
+RESULT,transpose,end_to_end,fp32,1024,pageable_h2d+k+d2h,3.632736,2.309171,GB/s,0.000000e+00
+  zero_copy                    fp32    n=1024   mapped_tile32x8_pad1        0.1429 ms      58.687 GB/s    err=0.000e+00
+RESULT,transpose,zero_copy,fp32,1024,mapped_tile32x8_pad1,0.142938,58.687203,GB/s,0.000000e+00
+
+--- n = 2048 (fp32, 16.0 MB per matrix) ---
+  cpu_naive                    fp32    n=2048   1thread                    30.9243 ms       1.085 GB/s    err=0.000e+00
+RESULT,transpose,cpu_naive,fp32,2048,1thread,30.924250,1.085052,GB/s,0.000000e+00
+  cpu_blocked                  fp32    n=2048   omp_block32                14.0337 ms       2.391 GB/s    err=0.000e+00
+RESULT,transpose,cpu_blocked,fp32,2048,omp_block32,14.033699,2.390990,GB/s,0.000000e+00
+  copy_reference               fp32    n=2048   thr32x8                     0.7023 ms      47.776 GB/s    err=0.000e+00
+RESULT,transpose,copy_reference,fp32,2048,thr32x8,0.702323,47.776340,GB/s,0.000000e+00
+  naive                        fp32    n=2048   thr8x8_blk256x256           1.0398 ms      32.271 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp32,2048,thr8x8_blk256x256,1.039782,32.270629,GB/s,0.000000e+00
+  naive                        fp32    n=2048   thr16x16_blk128x128         1.6071 ms      20.879 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp32,2048,thr16x16_blk128x128,1.607098,20.878901,GB/s,0.000000e+00
+  naive                        fp32    n=2048   thr32x8_blk64x256           4.4305 ms       7.574 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp32,2048,thr32x8_blk64x256,4.430470,7.573560,GB/s,0.000000e+00
+  naive                        fp32    n=2048   thr32x16_blk64x128          3.5644 ms       9.414 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp32,2048,thr32x16_blk64x128,3.564435,9.413674,GB/s,0.000000e+00
+  naive                        fp32    n=2048   thr32x32_blk64x64           3.3254 ms      10.090 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp32,2048,thr32x32_blk64x64,3.325395,10.090359,GB/s,0.000000e+00
+  naive                        fp32    n=2048   thr64x4_blk32x512           2.4997 ms      13.423 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp32,2048,thr64x4_blk32x512,2.499712,13.423319,GB/s,0.000000e+00
+  naive                        fp32    n=2048   thr128x2_blk16x1024         2.5030 ms      13.406 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp32,2048,thr128x2_blk16x1024,2.503014,13.405609,GB/s,0.000000e+00
+  tiled_nopad                  fp32    n=2048   tile32x32_thr32x8_pad0      0.7046 ms      47.625 GB/s    err=0.000e+00
+RESULT,transpose,tiled_nopad,fp32,2048,tile32x32_thr32x8_pad0,0.704557,47.624877,GB/s,0.000000e+00
+  tiled_pad                    fp32    n=2048   tile32x32_thr32x8_pad1      0.5454 ms      61.519 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp32,2048,tile32x32_thr32x8_pad1,0.545434,61.518816,GB/s,0.000000e+00
+  tiled_pad                    fp32    n=2048   tile32x32_thr32x32_pad1      0.9998 ms      33.561 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp32,2048,tile32x32_thr32x32_pad1,0.999808,33.560875,GB/s,0.000000e+00
+  tiled_pad                    fp32    n=2048   tile32x32_thr32x16_pad1      0.5453 ms      61.530 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp32,2048,tile32x32_thr32x16_pad1,0.545331,61.530375,GB/s,0.000000e+00
+  tiled_pad                    fp32    n=2048   tile32x32_thr32x4_pad1      0.5413 ms      61.991 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp32,2048,tile32x32_thr32x4_pad1,0.541280,61.990899,GB/s,0.000000e+00
+  tiled_pad                    fp32    n=2048   tile16x16_thr16x16_pad1      0.6594 ms      50.887 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp32,2048,tile16x16_thr16x16_pad1,0.659392,50.886926,GB/s,0.000000e+00
+  tiled_pad                    fp32    n=2048   tile16x16_thr16x4_pad1      0.5435 ms      61.734 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp32,2048,tile16x16_thr16x4_pad1,0.543533,61.733961,GB/s,0.000000e+00
+  tiled_pad                    fp32    n=2048   tile64x64_thr64x8_pad1      0.5549 ms      60.465 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp32,2048,tile64x64_thr64x8_pad1,0.554944,60.464539,GB/s,0.000000e+00
+  end_to_end                   fp32    n=2048   pinned_h2d+k+d2h            2.6040 ms      12.886 GB/s    err=0.000e+00
+RESULT,transpose,end_to_end,fp32,2048,pinned_h2d+k+d2h,2.604000,12.885726,GB/s,0.000000e+00
+  end_to_end                   fp32    n=2048   pageable_h2d+k+d2h          8.7339 ms       3.842 GB/s    err=0.000e+00
+RESULT,transpose,end_to_end,fp32,2048,pageable_h2d+k+d2h,8.733888,3.841867,GB/s,0.000000e+00
+  zero_copy                    fp32    n=2048   mapped_tile32x8_pad1        0.7401 ms      45.339 GB/s    err=0.000e+00
+RESULT,transpose,zero_copy,fp32,2048,mapped_tile32x8_pad1,0.740077,45.339123,GB/s,0.000000e+00
+
+--- n = 4096 (fp32, 64.0 MB per matrix) ---
+  cpu_naive                    fp32    n=4096   1thread                   176.6755 ms       0.760 GB/s    err=0.000e+00
+RESULT,transpose,cpu_naive,fp32,4096,1thread,176.675482,0.759685,GB/s,0.000000e+00
+  cpu_blocked                  fp32    n=4096   omp_block32                39.7179 ms       3.379 GB/s    err=0.000e+00
+RESULT,transpose,cpu_blocked,fp32,4096,omp_block32,39.717884,3.379277,GB/s,0.000000e+00
+  copy_reference               fp32    n=4096   thr32x8                     2.8082 ms      47.794 GB/s    err=0.000e+00
+RESULT,transpose,copy_reference,fp32,4096,thr32x8,2.808243,47.794195,GB/s,0.000000e+00
+  naive                        fp32    n=4096   thr8x8_blk512x512           3.7619 ms      35.678 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp32,4096,thr8x8_blk512x512,3.761888,35.678289,GB/s,0.000000e+00
+  naive                        fp32    n=4096   thr16x16_blk256x256         4.5761 ms      29.330 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp32,4096,thr16x16_blk256x256,4.576128,29.329977,GB/s,0.000000e+00
+  naive                        fp32    n=4096   thr32x8_blk128x512          9.9539 ms      13.484 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp32,4096,thr32x8_blk128x512,9.953882,13.483958,GB/s,0.000000e+00
+  naive                        fp32    n=4096   thr32x16_blk128x256         9.9777 ms      13.452 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp32,4096,thr32x16_blk128x256,9.977690,13.451784,GB/s,0.000000e+00
+  naive                        fp32    n=4096   thr32x32_blk128x128         9.9470 ms      13.493 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp32,4096,thr32x32_blk128x128,9.946970,13.493328,GB/s,0.000000e+00
+  naive                        fp32    n=4096   thr64x4_blk64x1024          9.9497 ms      13.490 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp32,4096,thr64x4_blk64x1024,9.949657,13.489683,GB/s,0.000000e+00
+  naive                        fp32    n=4096   thr128x2_blk32x2048        10.0816 ms      13.313 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp32,4096,thr128x2_blk32x2048,10.081555,13.313197,GB/s,0.000000e+00
+  tiled_nopad                  fp32    n=4096   tile32x32_thr32x8_pad0      2.7626 ms      48.585 GB/s    err=0.000e+00
+RESULT,transpose,tiled_nopad,fp32,4096,tile32x32_thr32x8_pad0,2.762554,48.584659,GB/s,0.000000e+00
+  tiled_pad                    fp32    n=4096   tile32x32_thr32x8_pad1      2.1567 ms      62.232 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp32,4096,tile32x32_thr32x8_pad1,2.156729,62.232065,GB/s,0.000000e+00
+  tiled_pad                    fp32    n=4096   tile32x32_thr32x32_pad1      5.3444 ms      25.114 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp32,4096,tile32x32_thr32x32_pad1,5.344429,25.113579,GB/s,0.000000e+00
+  tiled_pad                    fp32    n=4096   tile32x32_thr32x16_pad1      3.5302 ms      38.020 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp32,4096,tile32x32_thr32x16_pad1,3.530234,38.019500,GB/s,0.000000e+00
+  tiled_pad                    fp32    n=4096   tile32x32_thr32x4_pad1      2.1833 ms      61.476 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp32,4096,tile32x32_thr32x4_pad1,2.183270,61.475539,GB/s,0.000000e+00
+  tiled_pad                    fp32    n=4096   tile16x16_thr16x16_pad1      3.9736 ms      33.777 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp32,4096,tile16x16_thr16x16_pad1,3.973587,33.777473,GB/s,0.000000e+00
+  tiled_pad                    fp32    n=4096   tile16x16_thr16x4_pad1      2.2619 ms      59.339 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp32,4096,tile16x16_thr16x4_pad1,2.261894,59.338634,GB/s,0.000000e+00
+  tiled_pad                    fp32    n=4096   tile64x64_thr64x8_pad1      2.2918 ms      58.563 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp32,4096,tile64x64_thr64x8_pad1,2.291840,58.563304,GB/s,0.000000e+00
+  end_to_end                   fp32    n=4096   pinned_h2d+k+d2h           20.7417 ms       6.471 GB/s    err=0.000e+00
+RESULT,transpose,end_to_end,fp32,4096,pinned_h2d+k+d2h,20.741728,6.470904,GB/s,0.000000e+00
+  end_to_end                   fp32    n=4096   pageable_h2d+k+d2h         61.9344 ms       2.167 GB/s    err=0.000e+00
+RESULT,transpose,end_to_end,fp32,4096,pageable_h2d+k+d2h,61.934399,2.167095,GB/s,0.000000e+00
+  zero_copy                    fp32    n=4096   mapped_tile32x8_pad1        3.0601 ms      43.861 GB/s    err=0.000e+00
+RESULT,transpose,zero_copy,fp32,4096,mapped_tile32x8_pad1,3.060083,43.860811,GB/s,0.000000e+00
+
+--- n = 8192 (fp32, 256.0 MB per matrix) ---
+# SKIP transpose n=8192: needs 2560 MB, only 2291 MB free
+RESULT,transpose,SKIPPED_out_of_memory,-,8192,-,0,0,-,0
+
+--- n = 256 (fp64, 0.5 MB per matrix) ---
+  cpu_naive                    fp64    n=256    1thread                     0.3924 ms       2.672 GB/s    err=0.000e+00
+RESULT,transpose,cpu_naive,fp64,256,1thread,0.392423,2.672055,GB/s,0.000000e+00
+  cpu_blocked                  fp64    n=256    omp_block32                 0.3471 ms       3.021 GB/s    err=0.000e+00
+RESULT,transpose,cpu_blocked,fp64,256,omp_block32,0.347079,3.021145,GB/s,0.000000e+00
+  copy_reference               fp64    n=256    thr32x8                     0.0343 ms      30.561 GB/s    err=0.000e+00
+RESULT,transpose,copy_reference,fp64,256,thr32x8,0.034310,30.561462,GB/s,0.000000e+00
+  naive                        fp64    n=256    thr8x8_blk32x32             0.0360 ms      29.132 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp64,256,thr8x8_blk32x32,0.035994,29.132291,GB/s,0.000000e+00
+  naive                        fp64    n=256    thr16x16_blk16x16           0.0545 ms      19.246 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp64,256,thr16x16_blk16x16,0.054483,19.245860,GB/s,0.000000e+00
+  naive                        fp64    n=256    thr32x8_blk8x32             0.1237 ms       8.476 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp64,256,thr32x8_blk8x32,0.123706,8.476382,GB/s,0.000000e+00
+  naive                        fp64    n=256    thr32x16_blk8x16            0.1236 ms       8.483 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp64,256,thr32x16_blk8x16,0.123616,8.482526,GB/s,0.000000e+00
+  naive                        fp64    n=256    thr32x32_blk8x8             0.1242 ms       8.443 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp64,256,thr32x32_blk8x8,0.124192,8.443185,GB/s,0.000000e+00
+  naive                        fp64    n=256    thr64x4_blk4x64             0.1225 ms       8.557 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp64,256,thr64x4_blk4x64,0.122547,8.556508,GB/s,0.000000e+00
+  naive                        fp64    n=256    thr128x2_blk2x128           0.1262 ms       8.309 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp64,256,thr128x2_blk2x128,0.126195,8.309159,GB/s,0.000000e+00
+  tiled_nopad                  fp64    n=256    tile32x32_thr32x8_pad0      0.0472 ms      22.204 GB/s    err=0.000e+00
+RESULT,transpose,tiled_nopad,fp64,256,tile32x32_thr32x8_pad0,0.047226,22.203550,GB/s,0.000000e+00
+  tiled_pad                    fp64    n=256    tile32x32_thr32x8_pad1      0.0290 ms      36.096 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp64,256,tile32x32_thr32x8_pad1,0.029050,36.096057,GB/s,0.000000e+00
+  tiled_pad                    fp64    n=256    tile32x32_thr32x32_pad1      0.0408 ms      25.717 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp64,256,tile32x32_thr32x32_pad1,0.040774,25.716530,GB/s,0.000000e+00
+  tiled_pad                    fp64    n=256    tile32x32_thr32x16_pad1      0.0318 ms      32.979 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp64,256,tile32x32_thr32x16_pad1,0.031795,32.979066,GB/s,0.000000e+00
+  tiled_pad                    fp64    n=256    tile32x32_thr32x4_pad1      0.0317 ms      33.052 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp64,256,tile32x32_thr32x4_pad1,0.031725,33.052250,GB/s,0.000000e+00
+  tiled_pad                    fp64    n=256    tile16x16_thr16x16_pad1      0.0316 ms      33.220 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp64,256,tile16x16_thr16x16_pad1,0.031565,33.219791,GB/s,0.000000e+00
+  tiled_pad                    fp64    n=256    tile16x16_thr16x4_pad1      0.0290 ms      36.160 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp64,256,tile16x16_thr16x4_pad1,0.028998,36.159789,GB/s,0.000000e+00
+  tiled_pad                    fp64    n=256    tile64x64_thr64x8_pad1      0.0337 ms      31.095 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp64,256,tile64x64_thr64x8_pad1,0.033722,31.095085,GB/s,0.000000e+00
+  end_to_end                   fp64    n=256    pinned_h2d+k+d2h            0.6349 ms       1.651 GB/s    err=0.000e+00
+RESULT,transpose,end_to_end,fp64,256,pinned_h2d+k+d2h,0.634944,1.651446,GB/s,0.000000e+00
+  end_to_end                   fp64    n=256    pageable_h2d+k+d2h          1.0919 ms       0.960 GB/s    err=0.000e+00
+RESULT,transpose,end_to_end,fp64,256,pageable_h2d+k+d2h,1.091936,0.960291,GB/s,0.000000e+00
+  zero_copy                    fp64    n=256    mapped_tile32x8_pad1        0.0481 ms      21.805 GB/s    err=0.000e+00
+RESULT,transpose,zero_copy,fp64,256,mapped_tile32x8_pad1,0.048090,21.804631,GB/s,0.000000e+00
+
+--- n = 512 (fp64, 2.0 MB per matrix) ---
+  cpu_naive                    fp64    n=512    1thread                     1.5221 ms       2.756 GB/s    err=0.000e+00
+RESULT,transpose,cpu_naive,fp64,512,1thread,1.522140,2.755531,GB/s,0.000000e+00
+  cpu_blocked                  fp64    n=512    omp_block32                 0.9036 ms       4.642 GB/s    err=0.000e+00
+RESULT,transpose,cpu_blocked,fp64,512,omp_block32,0.903632,4.641606,GB/s,0.000000e+00
+  copy_reference               fp64    n=512    thr32x8                     0.1434 ms      29.255 GB/s    err=0.000e+00
+RESULT,transpose,copy_reference,fp64,512,thr32x8,0.143373,29.254530,GB/s,0.000000e+00
+  naive                        fp64    n=512    thr8x8_blk64x64             0.1506 ms      27.853 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp64,512,thr8x8_blk64x64,0.150586,27.853286,GB/s,0.000000e+00
+  naive                        fp64    n=512    thr16x16_blk32x32           0.2305 ms      18.200 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp64,512,thr16x16_blk32x32,0.230458,18.199895,GB/s,0.000000e+00
+  naive                        fp64    n=512    thr32x8_blk16x64            0.5056 ms       8.296 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp64,512,thr32x8_blk16x64,0.505568,8.296222,GB/s,0.000000e+00
+  naive                        fp64    n=512    thr32x16_blk16x32           0.5055 ms       8.298 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp64,512,thr32x16_blk16x32,0.505485,8.297586,GB/s,0.000000e+00
+  naive                        fp64    n=512    thr32x32_blk16x16           0.5051 ms       8.303 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp64,512,thr32x32_blk16x16,0.505146,8.303158,GB/s,0.000000e+00
+  naive                        fp64    n=512    thr64x4_blk8x128            0.5099 ms       8.225 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp64,512,thr64x4_blk8x128,0.509933,8.225209,GB/s,0.000000e+00
+  naive                        fp64    n=512    thr128x2_blk4x256           0.5049 ms       8.308 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp64,512,thr128x2_blk4x256,0.504877,8.307579,GB/s,0.000000e+00
+  tiled_nopad                  fp64    n=512    tile32x32_thr32x8_pad0      0.1580 ms      26.542 GB/s    err=0.000e+00
+RESULT,transpose,tiled_nopad,fp64,512,tile32x32_thr32x8_pad0,0.158022,26.542464,GB/s,0.000000e+00
+  tiled_pad                    fp64    n=512    tile32x32_thr32x8_pad1      0.1488 ms      28.183 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp64,512,tile32x32_thr32x8_pad1,0.148826,28.182678,GB/s,0.000000e+00
+  tiled_pad                    fp64    n=512    tile32x32_thr32x32_pad1      0.1857 ms      22.583 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp64,512,tile32x32_thr32x32_pad1,0.185728,22.583046,GB/s,0.000000e+00
+  tiled_pad                    fp64    n=512    tile32x32_thr32x16_pad1      0.1448 ms      28.967 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp64,512,tile32x32_thr32x16_pad1,0.144794,28.967468,GB/s,0.000000e+00
+  tiled_pad                    fp64    n=512    tile32x32_thr32x4_pad1      0.1400 ms      29.968 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp64,512,tile32x32_thr32x4_pad1,0.139962,29.967534,GB/s,0.000000e+00
+  tiled_pad                    fp64    n=512    tile16x16_thr16x16_pad1      0.1384 ms      30.301 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp64,512,tile16x16_thr16x16_pad1,0.138419,30.301462,GB/s,0.000000e+00
+  tiled_pad                    fp64    n=512    tile16x16_thr16x4_pad1      0.1409 ms      29.762 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp64,512,tile16x16_thr16x4_pad1,0.140928,29.762034,GB/s,0.000000e+00
+  tiled_pad                    fp64    n=512    tile64x64_thr64x8_pad1      0.0907 ms      46.253 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp64,512,tile64x64_thr64x8_pad1,0.090682,46.253089,GB/s,0.000000e+00
+  end_to_end                   fp64    n=512    pinned_h2d+k+d2h            1.1451 ms       3.663 GB/s    err=0.000e+00
+RESULT,transpose,end_to_end,fp64,512,pinned_h2d+k+d2h,1.145120,3.662764,GB/s,0.000000e+00
+  end_to_end                   fp64    n=512    pageable_h2d+k+d2h          3.0009 ms       1.398 GB/s    err=0.000e+00
+RESULT,transpose,end_to_end,fp64,512,pageable_h2d+k+d2h,3.000896,1.397684,GB/s,0.000000e+00
+  zero_copy                    fp64    n=512    mapped_tile32x8_pad1        0.0918 ms      45.708 GB/s    err=0.000e+00
+RESULT,transpose,zero_copy,fp64,512,mapped_tile32x8_pad1,0.091763,45.707910,GB/s,0.000000e+00
+
+--- n = 1024 (fp64, 8.0 MB per matrix) ---
+  cpu_naive                    fp64    n=1024   1thread                     7.7676 ms       2.160 GB/s    err=0.000e+00
+RESULT,transpose,cpu_naive,fp64,1024,1thread,7.767631,2.159888,GB/s,0.000000e+00
+  cpu_blocked                  fp64    n=1024   omp_block32                 3.3051 ms       5.076 GB/s    err=0.000e+00
+RESULT,transpose,cpu_blocked,fp64,1024,omp_block32,3.305149,5.076085,GB/s,0.000000e+00
+  copy_reference               fp64    n=1024   thr32x8                     0.2781 ms      60.327 GB/s    err=0.000e+00
+RESULT,transpose,copy_reference,fp64,1024,thr32x8,0.278106,60.326785,GB/s,0.000000e+00
+  naive                        fp64    n=1024   thr8x8_blk128x128           0.3065 ms      54.738 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp64,1024,thr8x8_blk128x128,0.306502,54.737633,GB/s,0.000000e+00
+  naive                        fp64    n=1024   thr16x16_blk64x64           0.4109 ms      40.826 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp64,1024,thr16x16_blk64x64,0.410944,40.826041,GB/s,0.000000e+00
+  naive                        fp64    n=1024   thr32x8_blk32x128           0.8576 ms      19.562 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp64,1024,thr32x8_blk32x128,0.857638,19.562110,GB/s,0.000000e+00
+  naive                        fp64    n=1024   thr32x16_blk32x64           0.8581 ms      19.552 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp64,1024,thr32x16_blk32x64,0.858067,19.552333,GB/s,0.000000e+00
+  naive                        fp64    n=1024   thr32x32_blk32x32           0.6741 ms      24.889 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp64,1024,thr32x32_blk32x32,0.674093,24.888584,GB/s,0.000000e+00
+  naive                        fp64    n=1024   thr64x4_blk16x256           0.6690 ms      25.078 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp64,1024,thr64x4_blk16x256,0.669011,25.077630,GB/s,0.000000e+00
+  naive                        fp64    n=1024   thr128x2_blk8x512           0.6696 ms      25.057 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp64,1024,thr128x2_blk8x512,0.669568,25.056777,GB/s,0.000000e+00
+  tiled_nopad                  fp64    n=1024   tile32x32_thr32x8_pad0      0.2698 ms      62.180 GB/s    err=0.000e+00
+RESULT,transpose,tiled_nopad,fp64,1024,tile32x32_thr32x8_pad0,0.269818,62.179845,GB/s,0.000000e+00
+  tiled_pad                    fp64    n=1024   tile32x32_thr32x8_pad1      0.2773 ms      60.501 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp64,1024,tile32x32_thr32x8_pad1,0.277306,60.500819,GB/s,0.000000e+00
+  tiled_pad                    fp64    n=1024   tile32x32_thr32x32_pad1      0.3187 ms      52.638 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp64,1024,tile32x32_thr32x32_pad1,0.318726,52.638302,GB/s,0.000000e+00
+  tiled_pad                    fp64    n=1024   tile32x32_thr32x16_pad1      0.2712 ms      61.863 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp64,1024,tile32x32_thr32x16_pad1,0.271200,61.862891,GB/s,0.000000e+00
+  tiled_pad                    fp64    n=1024   tile32x32_thr32x4_pad1      0.2764 ms      60.690 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp64,1024,tile32x32_thr32x4_pad1,0.276442,60.689910,GB/s,0.000000e+00
+  tiled_pad                    fp64    n=1024   tile16x16_thr16x16_pad1      0.2748 ms      61.052 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp64,1024,tile16x16_thr16x16_pad1,0.274803,61.051744,GB/s,0.000000e+00
+  tiled_pad                    fp64    n=1024   tile16x16_thr16x4_pad1      0.2696 ms      62.233 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp64,1024,tile16x16_thr16x4_pad1,0.269587,62.232980,GB/s,0.000000e+00
+  tiled_pad                    fp64    n=1024   tile64x64_thr64x8_pad1      0.2726 ms      61.549 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp64,1024,tile64x64_thr64x8_pad1,0.272582,61.549151,GB/s,0.000000e+00
+  end_to_end                   fp64    n=1024   pinned_h2d+k+d2h            1.5890 ms      10.558 GB/s    err=0.000e+00
+RESULT,transpose,end_to_end,fp64,1024,pinned_h2d+k+d2h,1.589024,10.558190,GB/s,0.000000e+00
+  end_to_end                   fp64    n=1024   pageable_h2d+k+d2h          5.2486 ms       3.196 GB/s    err=0.000e+00
+RESULT,transpose,end_to_end,fp64,1024,pageable_h2d+k+d2h,5.248640,3.196488,GB/s,0.000000e+00
+  zero_copy                    fp64    n=1024   mapped_tile32x8_pad1        0.2701 ms      62.108 GB/s    err=0.000e+00
+RESULT,transpose,zero_copy,fp64,1024,mapped_tile32x8_pad1,0.270131,62.107657,GB/s,0.000000e+00
+
+--- n = 2048 (fp64, 32.0 MB per matrix) ---
+  cpu_naive                    fp64    n=2048   1thread                    34.5107 ms       1.945 GB/s    err=0.000e+00
+RESULT,transpose,cpu_naive,fp64,2048,1thread,34.510651,1.944584,GB/s,0.000000e+00
+  cpu_blocked                  fp64    n=2048   omp_block32                12.5191 ms       5.361 GB/s    err=0.000e+00
+RESULT,transpose,cpu_blocked,fp64,2048,omp_block32,12.519078,5.360528,GB/s,0.000000e+00
+  copy_reference               fp64    n=2048   thr32x8                     1.0837 ms      61.926 GB/s    err=0.000e+00
+RESULT,transpose,copy_reference,fp64,2048,thr32x8,1.083693,61.926096,GB/s,0.000000e+00
+  naive                        fp64    n=2048   thr8x8_blk256x256           1.3053 ms      51.412 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp64,2048,thr8x8_blk256x256,1.305312,51.412128,GB/s,0.000000e+00
+  naive                        fp64    n=2048   thr16x16_blk128x128         2.2322 ms      30.064 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp64,2048,thr16x16_blk128x128,2.232224,30.063678,GB/s,0.000000e+00
+  naive                        fp64    n=2048   thr32x8_blk64x256           3.2956 ms      20.363 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp64,2048,thr32x8_blk64x256,3.295616,20.363070,GB/s,0.000000e+00
+  naive                        fp64    n=2048   thr32x16_blk64x128          3.6088 ms      18.596 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp64,2048,thr32x16_blk64x128,3.608826,18.595762,GB/s,0.000000e+00
+  naive                        fp64    n=2048   thr32x32_blk64x64           2.6499 ms      25.325 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp64,2048,thr32x32_blk64x64,2.649920,25.324864,GB/s,0.000000e+00
+  naive                        fp64    n=2048   thr64x4_blk32x512           2.6399 ms      25.421 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp64,2048,thr64x4_blk32x512,2.639942,25.420579,GB/s,0.000000e+00
+  naive                        fp64    n=2048   thr128x2_blk16x1024         2.6500 ms      25.324 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp64,2048,thr128x2_blk16x1024,2.650022,25.323887,GB/s,0.000000e+00
+  tiled_nopad                  fp64    n=2048   tile32x32_thr32x8_pad0      1.0841 ms      61.902 GB/s    err=0.000e+00
+RESULT,transpose,tiled_nopad,fp64,2048,tile32x32_thr32x8_pad0,1.084109,61.902331,GB/s,0.000000e+00
+  tiled_pad                    fp64    n=2048   tile32x32_thr32x8_pad1      1.0626 ms      63.153 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp64,2048,tile32x32_thr32x8_pad1,1.062643,63.152767,GB/s,0.000000e+00
+  tiled_pad                    fp64    n=2048   tile32x32_thr32x32_pad1      2.2718 ms      29.540 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp64,2048,tile32x32_thr32x32_pad1,2.271789,29.540098,GB/s,0.000000e+00
+  tiled_pad                    fp64    n=2048   tile32x32_thr32x16_pad1      1.0632 ms      63.120 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp64,2048,tile32x32_thr32x16_pad1,1.063194,63.120081,GB/s,0.000000e+00
+  tiled_pad                    fp64    n=2048   tile32x32_thr32x4_pad1      0.7307 ms      91.837 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp64,2048,tile32x32_thr32x4_pad1,0.730739,91.836952,GB/s,0.000000e+00
+  tiled_pad                    fp64    n=2048   tile16x16_thr16x16_pad1      0.7587 ms      88.456 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp64,2048,tile16x16_thr16x16_pad1,0.758669,88.456077,GB/s,0.000000e+00
+  tiled_pad                    fp64    n=2048   tile16x16_thr16x4_pad1      0.7334 ms      91.502 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp64,2048,tile16x16_thr16x4_pad1,0.733414,91.501971,GB/s,0.000000e+00
+  tiled_pad                    fp64    n=2048   tile64x64_thr64x8_pad1      0.7312 ms      91.785 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp64,2048,tile64x64_thr64x8_pad1,0.731155,91.784702,GB/s,0.000000e+00
+  end_to_end                   fp64    n=2048   pinned_h2d+k+d2h            3.7484 ms      17.903 GB/s    err=0.000e+00
+RESULT,transpose,end_to_end,fp64,2048,pinned_h2d+k+d2h,3.748384,17.903412,GB/s,0.000000e+00
+  end_to_end                   fp64    n=2048   pageable_h2d+k+d2h         20.8157 ms       3.224 GB/s    err=0.000e+00
+RESULT,transpose,end_to_end,fp64,2048,pageable_h2d+k+d2h,20.815712,3.223952,GB/s,0.000000e+00
+  zero_copy                    fp64    n=2048   mapped_tile32x8_pad1        0.8178 ms      82.064 GB/s    err=0.000e+00
+RESULT,transpose,zero_copy,fp64,2048,mapped_tile32x8_pad1,0.817760,82.064255,GB/s,0.000000e+00
+
+--- n = 4096 (fp64, 128.0 MB per matrix) ---
+  cpu_naive                    fp64    n=4096   1thread                   264.4697 ms       1.015 GB/s    err=0.000e+00
+RESULT,transpose,cpu_naive,fp64,4096,1thread,264.469671,1.014995,GB/s,0.000000e+00
+  cpu_blocked                  fp64    n=4096   omp_block32                48.0980 ms       5.581 GB/s    err=0.000e+00
+RESULT,transpose,cpu_blocked,fp64,4096,omp_block32,48.098006,5.581010,GB/s,0.000000e+00
+  copy_reference               fp64    n=4096   thr32x8                     4.7689 ms      56.289 GB/s    err=0.000e+00
+RESULT,transpose,copy_reference,fp64,4096,thr32x8,4.768909,56.288657,GB/s,0.000000e+00
+  naive                        fp64    n=4096   thr8x8_blk512x512           6.0278 ms      44.533 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp64,4096,thr8x8_blk512x512,6.027827,44.532705,GB/s,0.000000e+00
+  naive                        fp64    n=4096   thr16x16_blk256x256         7.8289 ms      34.288 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp64,4096,thr16x16_blk256x256,7.828864,34.287919,GB/s,0.000000e+00
+  naive                        fp64    n=4096   thr32x8_blk128x512         22.3932 ms      11.987 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp64,4096,thr32x8_blk128x512,22.393223,11.987353,GB/s,0.000000e+00
+  naive                        fp64    n=4096   thr32x16_blk128x256        20.4217 ms      13.145 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp64,4096,thr32x16_blk128x256,20.421741,13.144592,GB/s,0.000000e+00
+  naive                        fp64    n=4096   thr32x32_blk128x128        21.4418 ms      12.519 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp64,4096,thr32x32_blk128x128,21.441753,12.519287,GB/s,0.000000e+00
+  naive                        fp64    n=4096   thr64x4_blk64x1024         22.7865 ms      11.780 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp64,4096,thr64x4_blk64x1024,22.786533,11.780443,GB/s,0.000000e+00
+  naive                        fp64    n=4096   thr128x2_blk32x2048        26.1140 ms      10.279 GB/s    err=0.000e+00
+RESULT,transpose,naive,fp64,4096,thr128x2_blk32x2048,26.114040,10.279354,GB/s,0.000000e+00
+  tiled_nopad                  fp64    n=4096   tile32x32_thr32x8_pad0      5.0682 ms      52.964 GB/s    err=0.000e+00
+RESULT,transpose,tiled_nopad,fp64,4096,tile32x32_thr32x8_pad0,5.068250,52.964134,GB/s,0.000000e+00
+  tiled_pad                    fp64    n=4096   tile32x32_thr32x8_pad1      4.2242 ms      63.546 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp64,4096,tile32x32_thr32x8_pad1,4.224243,63.546402,GB/s,0.000000e+00
+  tiled_pad                    fp64    n=4096   tile32x32_thr32x32_pad1      5.2674 ms      50.962 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp64,4096,tile32x32_thr32x32_pad1,5.267392,50.961737,GB/s,0.000000e+00
+  tiled_pad                    fp64    n=4096   tile32x32_thr32x16_pad1      4.2223 ms      63.576 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp64,4096,tile32x32_thr32x16_pad1,4.222259,63.576264,GB/s,0.000000e+00
+  tiled_pad                    fp64    n=4096   tile32x32_thr32x4_pad1      5.2465 ms      51.165 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp64,4096,tile32x32_thr32x4_pad1,5.246477,51.164901,GB/s,0.000000e+00
+  tiled_pad                    fp64    n=4096   tile16x16_thr16x16_pad1      4.3140 ms      62.224 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp64,4096,tile16x16_thr16x16_pad1,4.314035,62.223756,GB/s,0.000000e+00
+  tiled_pad                    fp64    n=4096   tile16x16_thr16x4_pad1      4.3247 ms      62.071 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp64,4096,tile16x16_thr16x4_pad1,4.324672,62.070712,GB/s,0.000000e+00
+  tiled_pad                    fp64    n=4096   tile64x64_thr64x8_pad1      4.3321 ms      61.964 GB/s    err=0.000e+00
+RESULT,transpose,tiled_pad,fp64,4096,tile64x64_thr64x8_pad1,4.332089,61.964431,GB/s,0.000000e+00
+  end_to_end                   fp64    n=4096   pinned_h2d+k+d2h           19.9597 ms      13.449 GB/s    err=0.000e+00
+RESULT,transpose,end_to_end,fp64,4096,pinned_h2d+k+d2h,19.959711,13.448865,GB/s,0.000000e+00
+  end_to_end                   fp64    n=4096   pageable_h2d+k+d2h        209.1410 ms       1.284 GB/s    err=0.000e+00
+RESULT,transpose,end_to_end,fp64,4096,pageable_h2d+k+d2h,209.140991,1.283514,GB/s,0.000000e+00
+  zero_copy                    fp64    n=4096   mapped_tile32x8_pad1        6.3954 ms      41.973 GB/s    err=0.000e+00
+RESULT,transpose,zero_copy,fp64,4096,mapped_tile32x8_pad1,6.395373,41.973386,GB/s,0.000000e+00

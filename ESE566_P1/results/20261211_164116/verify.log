@@ -1,0 +1,206 @@
+
+==============================================================
+  CORRECTNESS CHECK: GPU kernels vs plain C reference
+==============================================================
+# Device: Orin (sm_87), 8 SMs, 1020 MHz, integrated=1
+#   regs/block=65536 regs/SM=65536  smem/block=49152 B smem/SM=167936 B  warp=32
+#   max threads/block=1024 max threads/SM=1536  L2=2048 KB  mem bus=128 bit
+#   memory: 2308.3 MB free / 7481.8 MB total (shared CPU/GPU DRAM on Jetson)
+#   canMapHostMemory=1 concurrentKernels=1 asyncEngines=2
+
+---------------- n = 4 (matrices printed) ----------------
+  PASS  transpose  naive                              n=4     max|GPU-C| = 0.000e+00   (tol 0e+00)
+  PASS  transpose  tiled_pad (32x32, 32x8 thr)        n=4     max|GPU-C| = 0.000e+00   (tol 0e+00)
+    A =
+      [  -0.71952   0.64101  -0.38110  -0.11453 ]
+      [  -0.48176  -0.09353   0.80636  -0.46509 ]
+      [  -0.58822  -0.60876  -0.56397   0.44772 ]
+      [  -0.60796   0.13151   0.91759  -0.86043 ]
+    GPU  A^T =
+      [  -0.71952  -0.48176  -0.58822  -0.60796 ]
+      [   0.64101  -0.09353  -0.60876   0.13151 ]
+      [  -0.38110   0.80636  -0.56397   0.91759 ]
+      [  -0.11453  -0.46509   0.44772  -0.86043 ]
+    C    A^T =
+      [  -0.71952  -0.48176  -0.58822  -0.60796 ]
+      [   0.64101  -0.09353  -0.60876   0.13151 ]
+      [  -0.38110   0.80636  -0.56397   0.91759 ]
+      [  -0.11453  -0.46509   0.44772  -0.86043 ]
+  PASS  trace      reduce_sequential                  n=4     max|GPU-C| = 5.960e-08   (tol 4e-05)
+  PASS  trace      reduce_divergent                   n=4     max|GPU-C| = 5.960e-08   (tol 4e-05)
+  PASS  trace      reduce_shuffle_u4                  n=4     max|GPU-C| = 5.960e-08   (tol 4e-05)
+  PASS  trace      reduce_shuffle_u4 fp64 accumulate  n=4     max|GPU-C| = 0.000e+00   (tol 4e-10)
+    A =
+      [   0.09590   0.72708  -0.41780   0.70912 ]
+      [  -0.60246   0.85612   0.22524   0.24878 ]
+      [   0.91550  -0.38384  -0.22284  -0.08220 ]
+      [  -0.16847   0.79260   0.02203   0.96219 ]
+    GPU tr(A) = 1.6913756    C tr(A) = 1.6913757
+  PASS  addition   add_2d                             n=4     max|GPU-C| = 0.000e+00   (tol 0e+00)
+  PASS  addition   add_1d_gridstride                  n=4     max|GPU-C| = 0.000e+00   (tol 0e+00)
+  PASS  addition   add_vec4 (float4)                  n=4     max|GPU-C| = 0.000e+00   (tol 0e+00)
+    A =
+      [   0.91132   0.81315  -0.45451  -0.46724 ]
+      [  -0.72316  -0.19423  -0.35588   0.96264 ]
+      [   0.41923  -0.15891   0.11829  -0.61211 ]
+      [   0.27102  -0.54631  -0.87354   0.78482 ]
+    B =
+      [  -0.27326   0.89922  -0.49121   0.35640 ]
+      [  -0.84385   0.75542  -0.93700  -0.32349 ]
+      [  -0.07705   0.06601   0.45942   0.85798 ]
+      [   0.71050   0.11478   0.23090   0.60744 ]
+    GPU  A+B =
+      [   0.63806   1.71238  -0.94572  -0.11084 ]
+      [  -1.56701   0.56119  -1.29289   0.63915 ]
+      [   0.34218  -0.09290   0.57771   0.24587 ]
+      [   0.98152  -0.43153  -0.64264   1.39226 ]
+    C    A+B =
+      [   0.63806   1.71238  -0.94572  -0.11084 ]
+      [  -1.56701   0.56119  -1.29289   0.63915 ]
+      [   0.34218  -0.09290   0.57771   0.24587 ]
+      [   0.98152  -0.43153  -0.64264   1.39226 ]
+  PASS  matmul     naive                              n=4     max|GPU-C| = 8.464e-08   (tol 8e-05)
+  PASS  matmul     tiled16                            n=4     max|GPU-C| = 8.464e-08   (tol 8e-05)
+  PASS  matmul     tiled32                            n=4     max|GPU-C| = 8.464e-08   (tol 8e-05)
+  PASS  matmul     tiled16_nounroll                   n=4     max|GPU-C| = 8.464e-08   (tol 8e-05)
+  PASS  matmul     regblock 64x64 (4x4/thread)        n=4     max|GPU-C| = 8.464e-08   (tol 8e-05)
+  PASS  matmul     regblock 128x128 (8x8/thread)      n=4     max|GPU-C| = 8.464e-08   (tol 8e-05)
+    A =
+      [   0.54215   0.98530  -0.52792  -0.81995 ]
+      [  -0.96455  -0.29493   0.48188   0.39037 ]
+      [  -0.57332   0.29094   0.80055   0.32806 ]
+      [  -0.85001   0.77587  -0.66466   0.43007 ]
+    B =
+      [  -0.64243  -0.92863  -0.56462   0.00369 ]
+      [   0.91475   0.65472  -0.09924  -0.89576 ]
+      [   0.93040   0.51587  -0.85833  -0.20185 ]
+      [  -0.41053  -0.56305   0.43977   0.25269 ]
+    GPU  A*B (regblock) =
+      [   0.39844   0.33097  -0.31137  -0.98122 ]
+      [   0.63795   0.73140   0.33195   0.26200 ]
+      [   1.24461   0.95115  -0.24802  -0.34142 ]
+      [   0.46084   0.71230   1.16257  -0.45529 ]
+    C    A*B =
+      [   0.39844   0.33097  -0.31136  -0.98122 ]
+      [   0.63795   0.73140   0.33195   0.26200 ]
+      [   1.24461   0.95115  -0.24802  -0.34142 ]
+      [   0.46084   0.71230   1.16257  -0.45529 ]
+  PASS  inverse    gj_basic fp32                      n=4     max|GPU-C| = 4.705e-07   (tol 6e-04)
+  PASS  inverse    gj_opt R4 fp32                     n=4     max|GPU-C| = 4.705e-07   (tol 6e-04)
+  PASS  inverse    gj_opt R8 fp32                     n=4     max|GPU-C| = 4.705e-07   (tol 6e-04)
+  PASS  inverse    A*X_gpu - I  fp32                  n=4     max|GPU-C| = 1.846e-07   (tol 2e-03)
+    A =
+      [   0.67299  -0.84256  -0.60133   0.82733 ]
+      [   0.79406   0.10437  -0.68036  -0.18190 ]
+      [   0.43413   0.74079  -0.01720  -0.73176 ]
+      [   0.02896   0.09804  -0.45579   0.57531 ]
+    GPU  inv(A) =
+      [   1.83944  -1.57054   2.33598  -0.17056 ]
+      [   0.26501  -1.16963   1.63951   1.33444 ]
+      [   1.83552  -2.93498   2.54493  -0.33055 ]
+      [   1.31642  -2.04684   1.61923   1.25749 ]
+    C    inv(A) =
+      [   1.83944  -1.57054   2.33598  -0.17056 ]
+      [   0.26501  -1.16963   1.63951   1.33444 ]
+      [   1.83552  -2.93498   2.54493  -0.33055 ]
+      [   1.31642  -2.04684   1.61923   1.25749 ]
+  PASS  inverse    gj_basic fp64                      n=4     max|GPU-C| = 0.000e+00   (tol 3e-10)
+  PASS  inverse    gj_opt R4 fp64                     n=4     max|GPU-C| = 0.000e+00   (tol 3e-10)
+  PASS  inverse    gj_opt R8 fp64                     n=4     max|GPU-C| = 0.000e+00   (tol 3e-10)
+  PASS  inverse    A*X_gpu - I  fp64                  n=4     max|GPU-C| = 4.441e-16   (tol 1e-09)
+  PASS  eigen      jacobi_naive fp32                  n=4     max|GPU-C| = 7.996e-08   (tol 3e-05)
+  PASS  eigen      jacobi_coalesced fp32              n=4     max|GPU-C| = 7.996e-08   (tol 3e-05)
+    A (symmetric) =
+      [   0.49420  -0.37824  -0.31902  -0.17451 ]
+      [  -0.37824   0.33668   0.27701   0.36926 ]
+      [  -0.31902   0.27701   0.26598  -0.03107 ]
+      [  -0.17451   0.36926  -0.03107   0.48286 ]
+    GPU  eigenvalues =
+      [  -0.11934   0.04292   0.47263   1.18352 ]
+    C    eigenvalues =
+      [  -0.11934   0.04292   0.47263   1.18352 ]
+  PASS  eigen      jacobi_naive fp64                  n=4     max|GPU-C| = 2.220e-16   (tol 1e-10)
+  PASS  eigen      jacobi_coalesced fp64              n=4     max|GPU-C| = 2.220e-16   (tol 1e-10)
+
+---------------- n = 37 ----------------
+  PASS  transpose  naive                              n=37    max|GPU-C| = 0.000e+00   (tol 0e+00)
+  PASS  transpose  tiled_pad (32x32, 32x8 thr)        n=37    max|GPU-C| = 0.000e+00   (tol 0e+00)
+  PASS  trace      reduce_sequential                  n=37    max|GPU-C| = 2.012e-07   (tol 4e-04)
+  PASS  trace      reduce_divergent                   n=37    max|GPU-C| = 1.565e-07   (tol 4e-04)
+  PASS  trace      reduce_shuffle_u4                  n=37    max|GPU-C| = 3.725e-08   (tol 4e-04)
+  PASS  trace      reduce_shuffle_u4 fp64 accumulate  n=37    max|GPU-C| = 0.000e+00   (tol 4e-09)
+  PASS  addition   add_2d                             n=37    max|GPU-C| = 0.000e+00   (tol 0e+00)
+  PASS  addition   add_1d_gridstride                  n=37    max|GPU-C| = 0.000e+00   (tol 0e+00)
+  PASS  matmul     naive                              n=37    max|GPU-C| = 1.414e-06   (tol 2e-04)
+  PASS  matmul     tiled16                            n=37    max|GPU-C| = 1.414e-06   (tol 2e-04)
+  PASS  matmul     tiled32                            n=37    max|GPU-C| = 1.414e-06   (tol 2e-04)
+  PASS  matmul     tiled16_nounroll                   n=37    max|GPU-C| = 1.414e-06   (tol 2e-04)
+  PASS  matmul     regblock 64x64 (4x4/thread)        n=37    max|GPU-C| = 1.414e-06   (tol 2e-04)
+  PASS  matmul     regblock 128x128 (8x8/thread)      n=37    max|GPU-C| = 1.414e-06   (tol 2e-04)
+  PASS  inverse    gj_basic fp32                      n=37    max|GPU-C| = 3.769e-06   (tol 2e-03)
+  PASS  inverse    gj_opt R4 fp32                     n=37    max|GPU-C| = 3.769e-06   (tol 2e-03)
+  PASS  inverse    gj_opt R8 fp32                     n=37    max|GPU-C| = 3.769e-06   (tol 2e-03)
+  PASS  inverse    A*X_gpu - I  fp32                  n=37    max|GPU-C| = 2.962e-06   (tol 6e-03)
+  PASS  inverse    gj_basic fp64                      n=37    max|GPU-C| = 0.000e+00   (tol 3e-10)
+  PASS  inverse    gj_opt R4 fp64                     n=37    max|GPU-C| = 0.000e+00   (tol 3e-10)
+  PASS  inverse    gj_opt R8 fp64                     n=37    max|GPU-C| = 0.000e+00   (tol 3e-10)
+  PASS  inverse    A*X_gpu - I  fp64                  n=37    max|GPU-C| = 6.106e-15   (tol 1e-09)
+  PASS  eigen      jacobi_naive fp32                  n=38    max|GPU-C| = 1.760e-05   (tol 2e-04)
+  PASS  eigen      jacobi_coalesced fp32              n=38    max|GPU-C| = 1.832e-05   (tol 2e-04)
+  PASS  eigen      jacobi_naive fp64                  n=38    max|GPU-C| = 1.643e-14   (tol 1e-09)
+  PASS  eigen      jacobi_coalesced fp64              n=38    max|GPU-C| = 1.821e-14   (tol 1e-09)
+
+---------------- n = 256 ----------------
+  PASS  transpose  naive                              n=256   max|GPU-C| = 0.000e+00   (tol 0e+00)
+  PASS  transpose  tiled_pad (32x32, 32x8 thr)        n=256   max|GPU-C| = 0.000e+00   (tol 0e+00)
+  PASS  trace      reduce_sequential                  n=256   max|GPU-C| = 2.479e-07   (tol 3e-03)
+  PASS  trace      reduce_divergent                   n=256   max|GPU-C| = 7.248e-07   (tol 3e-03)
+  PASS  trace      reduce_shuffle_u4                  n=256   max|GPU-C| = 2.289e-07   (tol 3e-03)
+  PASS  trace      reduce_shuffle_u4 fp64 accumulate  n=256   max|GPU-C| = 0.000e+00   (tol 3e-08)
+  PASS  addition   add_2d                             n=256   max|GPU-C| = 0.000e+00   (tol 0e+00)
+  PASS  addition   add_1d_gridstride                  n=256   max|GPU-C| = 0.000e+00   (tol 0e+00)
+  PASS  addition   add_vec4 (float4)                  n=256   max|GPU-C| = 0.000e+00   (tol 0e+00)
+  PASS  matmul     naive                              n=256   max|GPU-C| = 1.357e-05   (tol 6e-04)
+  PASS  matmul     tiled16                            n=256   max|GPU-C| = 1.357e-05   (tol 6e-04)
+  PASS  matmul     tiled32                            n=256   max|GPU-C| = 1.357e-05   (tol 6e-04)
+  PASS  matmul     tiled16_nounroll                   n=256   max|GPU-C| = 1.357e-05   (tol 6e-04)
+  PASS  matmul     regblock 64x64 (4x4/thread)        n=256   max|GPU-C| = 1.357e-05   (tol 6e-04)
+  PASS  matmul     regblock 128x128 (8x8/thread)      n=256   max|GPU-C| = 1.357e-05   (tol 6e-04)
+  PASS  inverse    gj_basic fp32                      n=256   max|GPU-C| = 4.352e-05   (tol 2e-03)
+  PASS  inverse    gj_opt R4 fp32                     n=256   max|GPU-C| = 4.352e-05   (tol 2e-03)
+  PASS  inverse    gj_opt R8 fp32                     n=256   max|GPU-C| = 4.352e-05   (tol 2e-03)
+  PASS  inverse    A*X_gpu - I  fp32                  n=256   max|GPU-C| = 1.833e-05   (tol 2e-02)
+  PASS  inverse    gj_basic fp64                      n=256   max|GPU-C| = 0.000e+00   (tol 2e-10)
+  PASS  inverse    gj_opt R4 fp64                     n=256   max|GPU-C| = 0.000e+00   (tol 2e-10)
+  PASS  inverse    gj_opt R8 fp64                     n=256   max|GPU-C| = 0.000e+00   (tol 2e-10)
+  PASS  inverse    A*X_gpu - I  fp64                  n=256   max|GPU-C| = 3.859e-14   (tol 1e-09)
+  PASS  eigen      jacobi_naive fp32                  n=256   max|GPU-C| = 4.808e-04   (tol 1e-03)
+  PASS  eigen      jacobi_coalesced fp32              n=256   max|GPU-C| = 4.727e-04   (tol 1e-03)
+  PASS  eigen      jacobi_naive fp64                  n=256   max|GPU-C| = 2.309e-13   (tol 7e-09)
+  PASS  eigen      jacobi_coalesced fp64              n=256   max|GPU-C| = 1.146e-13   (tol 7e-09)
+
+---------------- n = 1000 ----------------
+  PASS  transpose  naive                              n=1000  max|GPU-C| = 0.000e+00   (tol 0e+00)
+  PASS  transpose  tiled_pad (32x32, 32x8 thr)        n=1000  max|GPU-C| = 0.000e+00   (tol 0e+00)
+  PASS  trace      reduce_sequential                  n=1000  max|GPU-C| = 1.388e-07   (tol 1e-02)
+  PASS  trace      reduce_divergent                   n=1000  max|GPU-C| = 1.388e-07   (tol 1e-02)
+  PASS  trace      reduce_shuffle_u4                  n=1000  max|GPU-C| = 1.388e-07   (tol 1e-02)
+  PASS  trace      reduce_shuffle_u4 fp64 accumulate  n=1000  max|GPU-C| = 0.000e+00   (tol 1e-07)
+  PASS  addition   add_2d                             n=1000  max|GPU-C| = 0.000e+00   (tol 0e+00)
+  PASS  addition   add_1d_gridstride                  n=1000  max|GPU-C| = 0.000e+00   (tol 0e+00)
+  PASS  addition   add_vec4 (float4)                  n=1000  max|GPU-C| = 0.000e+00   (tol 0e+00)
+  PASS  matmul     naive                              n=1000  max|GPU-C| = 8.196e-05   (tol 1e-03)
+  PASS  matmul     tiled16                            n=1000  max|GPU-C| = 8.196e-05   (tol 1e-03)
+  PASS  matmul     tiled32                            n=1000  max|GPU-C| = 8.196e-05   (tol 1e-03)
+  PASS  matmul     tiled16_nounroll                   n=1000  max|GPU-C| = 8.196e-05   (tol 1e-03)
+  PASS  matmul     regblock 64x64 (4x4/thread)        n=1000  max|GPU-C| = 8.196e-05   (tol 1e-03)
+  PASS  matmul     regblock 128x128 (8x8/thread)      n=1000  max|GPU-C| = 8.196e-05   (tol 1e-03)
+  PASS  inverse    gj_basic fp32                      n=1000  max|GPU-C| = 3.944e-05   (tol 3e-03)
+  PASS  inverse    gj_opt R4 fp32                     n=1000  max|GPU-C| = 3.944e-05   (tol 3e-03)
+  PASS  inverse    gj_opt R8 fp32                     n=1000  max|GPU-C| = 3.944e-05   (tol 3e-03)
+  PASS  inverse    A*X_gpu - I  fp32                  n=1000  max|GPU-C| = 4.598e-05   (tol 3e-02)
+  PASS  inverse    gj_basic fp64                      n=1000  max|GPU-C| = 0.000e+00   (tol 1e-10)
+  PASS  inverse    gj_opt R4 fp64                     n=1000  max|GPU-C| = 0.000e+00   (tol 1e-10)
+  PASS  inverse    gj_opt R8 fp64                     n=1000  max|GPU-C| = 0.000e+00   (tol 1e-10)
+  PASS  inverse    A*X_gpu - I  fp64                  n=1000  max|GPU-C| = 7.983e-14   (tol 1e-09)
+  103 PASS, 0 FAIL

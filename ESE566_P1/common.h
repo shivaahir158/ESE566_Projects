@@ -140,8 +140,10 @@ inline void print_device_info() {              // prints the GPU's specs at the 
     CUDA_CHECK(cudaGetDeviceProperties(&p, dev));   // ask CUDA about the GPU
     size_t freeB = 0, totalB = 0;
     CUDA_CHECK(cudaMemGetInfo(&freeB, &totalB));    // how much memory is free
+    int clockKHz = 0;                               // clockRate was removed from cudaDeviceProp in CUDA 13
+    cudaDeviceGetAttribute(&clockKHz, cudaDevAttrClockRate, dev);
     printf("# Device: %s (sm_%d%d), %d SMs, %d MHz, integrated=%d\n", p.name, p.major, p.minor,
-           p.multiProcessorCount, p.clockRate / 1000, p.integrated);
+           p.multiProcessorCount, clockKHz / 1000, p.integrated);
     printf("#   regs/block=%d regs/SM=%d  smem/block=%zu B smem/SM=%zu B  warp=%d\n",
            p.regsPerBlock, p.regsPerMultiprocessor, p.sharedMemPerBlock,
            p.sharedMemPerMultiprocessor, p.warpSize);

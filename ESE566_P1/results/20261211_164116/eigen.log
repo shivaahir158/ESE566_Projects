@@ -1,0 +1,175 @@
+
+==============================================================
+  EIGENVALUES OF A SYMMETRIC MATRIX (parallel Jacobi + power iteration)
+==============================================================
+# Device: Orin (sm_87), 8 SMs, 1020 MHz, integrated=1
+#   regs/block=65536 regs/SM=65536  smem/block=49152 B smem/SM=167936 B  warp=32
+#   max threads/block=1024 max threads/SM=1536  L2=2048 KB  mem bus=128 bit
+#   memory: 2050.5 MB free / 7481.8 MB total (shared CPU/GPU DRAM on Jetson)
+#   canMapHostMemory=1 concurrentKernels=1 asyncEngines=2
+#   [kernel] jacobi_angles<float,ieee>          regs/thread= 22 smem/block=     0 B spill(local)=   0 B threads/block= 128 blocks/SM=12 occupancy=100.0%
+KINFO,jacobi_angles<float;ieee>,22,0,0,128,12,1.0000
+#   [kernel] jacobi_angles<float,sfu>           regs/thread= 20 smem/block=     0 B spill(local)=   0 B threads/block= 128 blocks/SM=12 occupancy=100.0%
+KINFO,jacobi_angles<float;sfu>,20,0,0,128,12,1.0000
+#   [kernel] jacobi_rows<float>                 regs/thread= 18 smem/block=     0 B spill(local)=   0 B threads/block= 128 blocks/SM=12 occupancy=100.0%
+KINFO,jacobi_rows<float>,18,0,0,128,12,1.0000
+#   [kernel] jacobi_cols<float>                 regs/thread= 19 smem/block=     0 B spill(local)=   0 B threads/block= 256 blocks/SM= 6 occupancy=100.0%
+KINFO,jacobi_cols<float>,19,0,0,256,6,1.0000
+#   [kernel] jacobi_rows<double>                regs/thread= 20 smem/block=     0 B spill(local)=   0 B threads/block= 128 blocks/SM=12 occupancy=100.0%
+KINFO,jacobi_rows<double>,20,0,0,128,12,1.0000
+#   [kernel] matvec_warp<float,1>               regs/thread= 40 smem/block=     0 B spill(local)=   0 B threads/block= 256 blocks/SM= 6 occupancy=100.0%
+KINFO,matvec_warp<float;1>,40,0,0,256,6,1.0000
+#   [kernel] matvec_warp<float,4>               regs/thread= 40 smem/block=     0 B spill(local)=   0 B threads/block= 256 blocks/SM= 6 occupancy=100.0%
+KINFO,matvec_warp<float;4>,40,0,0,256,6,1.0000
+#   [kernel] sfu_bench<ieee>                    regs/thread= 18 smem/block=     0 B spill(local)=   0 B threads/block= 256 blocks/SM= 6 occupancy=100.0%
+KINFO,sfu_bench<ieee>,18,0,0,256,6,1.0000
+#   [kernel] sfu_bench<sfu>                     regs/thread= 27 smem/block=     0 B spill(local)=   0 B threads/block= 256 blocks/SM= 6 occupancy=100.0%
+KINFO,sfu_bench<sfu>,27,0,0,256,6,1.0000
+
+--- SFU micro-benchmark (rcp + sqrt) ---
+  sfu_bench                    fp32    n=1048576 ieee_div_sqrtf              7.8180 ms      68.672 Gop/s   err=2.310e-06
+RESULT,eigen,sfu_bench,fp32,1048576,ieee_div_sqrtf,7.817952,68.671553,Gop/s,2.310326e-06
+  sfu_bench                    fp32    n=1048576 sfu_fdividef_rsqrtf         5.2451 ms     102.357 Gop/s   err=2.310e-06
+RESULT,eigen,sfu_bench,fp32,1048576,sfu_fdividef_rsqrtf,5.245107,102.356519,Gop/s,2.310326e-06
+
+--- n = 64 ---
+  cpu_jacobi                   fp64    n=64     sweeps8                     4.8274 ms       3.475 GFLOPS  err=0.000e+00
+RESULT,eigen,cpu_jacobi,fp64,64,sweeps8,4.827408,3.475409,GFLOPS,0.000000e+00
+  jacobi_naive                 fp32    n=64     sweeps7_off2.4e-07_errVsCPU      7.6916 ms       1.431 GFLOPS  err=3.641e-05
+RESULT,eigen,jacobi_naive,fp32,64,sweeps7_off2.4e-07_errVsCPU,7.691584,1.431441,GFLOPS,3.640876e-05
+  jacobi_coalesced             fp32    n=64     sweeps7_off2.4e-07_errVsCPU     10.1051 ms       1.090 GFLOPS  err=3.784e-05
+RESULT,eigen,jacobi_coalesced,fp32,64,sweeps7_off2.4e-07_errVsCPU,10.105088,1.089555,GFLOPS,3.783927e-05
+  jacobi_coalesced_sfu         fp32    n=64     sweeps7_off2.5e-07_errVsCPU      9.9837 ms       1.103 GFLOPS  err=8.748e-05
+RESULT,eigen,jacobi_coalesced_sfu,fp32,64,sweeps7_off2.5e-07_errVsCPU,9.983712,1.102801,GFLOPS,8.748118e-05
+  jacobi_naive                 fp64    n=64     sweeps8_off4.7e-16_errVsCPU     10.3886 ms       1.211 GFLOPS  err=2.709e-14
+RESULT,eigen,jacobi_naive,fp64,64,sweeps8_off4.7e-16_errVsCPU,10.388608,1.211222,GFLOPS,2.708944e-14
+  jacobi_coalesced             fp64    n=64     sweeps8_off4.5e-16_errVsCPU     13.0848 ms       0.962 GFLOPS  err=3.153e-14
+RESULT,eigen,jacobi_coalesced,fp64,64,sweeps8_off4.5e-16_errVsCPU,13.084768,0.961646,GFLOPS,3.153033e-14
+  cpu_power                    fp64    n=64     iters20_lambda32.7751      10.1222 ms       0.032 GB/s    err=0.000e+00
+RESULT,eigen,cpu_power,fp64,64,iters20_lambda32.7751,10.122217,0.032372,GB/s,0.000000e+00
+  power_u1                     fp32    n=64     iters20_lambda32.7751_errVsCPU      0.8300 ms       0.395 GB/s    err=3.399e-08
+RESULT,eigen,power_u1,fp32,64,iters20_lambda32.7751_errVsCPU,0.830016,0.394788,GB/s,3.398772e-08
+  power_u4                     fp32    n=64     iters20_lambda32.7751_errVsCPU      0.8292 ms       0.395 GB/s    err=3.399e-08
+RESULT,eigen,power_u4,fp32,64,iters20_lambda32.7751_errVsCPU,0.829216,0.395168,GB/s,3.398772e-08
+  power_u4                     fp64    n=64     iters20_lambda32.7751_errVsCPU      0.8889 ms       0.737 GB/s    err=2.168e-16
+RESULT,eigen,power_u4,fp64,64,iters20_lambda32.7751_errVsCPU,0.888928,0.737248,GB/s,2.167934e-16
+
+--- n = 128 ---
+  cpu_jacobi                   fp64    n=128    sweeps9                    65.7121 ms       2.298 GFLOPS  err=0.000e+00
+RESULT,eigen,cpu_jacobi,fp64,128,sweeps9,65.712103,2.297825,GFLOPS,0.000000e+00
+  jacobi_naive                 fp32    n=128    sweeps7_off5.0e-07_errVsCPU     16.0873 ms       5.475 GFLOPS  err=1.458e-04
+RESULT,eigen,jacobi_naive,fp32,128,sweeps7_off5.0e-07_errVsCPU,16.087328,5.475141,GFLOPS,1.457856e-04
+  jacobi_coalesced             fp32    n=128    sweeps7_off8.6e-07_errVsCPU     21.0593 ms       4.182 GFLOPS  err=1.427e-04
+RESULT,eigen,jacobi_coalesced,fp32,128,sweeps7_off8.6e-07_errVsCPU,21.059328,4.182488,GFLOPS,1.426853e-04
+  jacobi_coalesced_sfu         fp32    n=128    sweeps7_off6.4e-07_errVsCPU     20.8942 ms       4.216 GFLOPS  err=3.095e-04
+RESULT,eigen,jacobi_coalesced_sfu,fp32,128,sweeps7_off6.4e-07_errVsCPU,20.894209,4.215541,GFLOPS,3.095101e-04
+  jacobi_naive                 fp64    n=128    sweeps9_off6.4e-16_errVsCPU     27.7234 ms       4.085 GFLOPS  err=9.592e-14
+RESULT,eigen,jacobi_naive,fp64,128,sweeps9_off6.4e-16_errVsCPU,27.723360,4.084866,GFLOPS,9.592327e-14
+  jacobi_coalesced             fp64    n=128    sweeps9_off6.3e-16_errVsCPU     35.0263 ms       3.233 GFLOPS  err=1.004e-13
+RESULT,eigen,jacobi_coalesced,fp64,128,sweeps9_off6.3e-16_errVsCPU,35.026337,3.233173,GFLOPS,1.003642e-13
+  cpu_power                    fp64    n=128    iters20_lambda64.3519       9.8955 ms       0.132 GB/s    err=0.000e+00
+RESULT,eigen,cpu_power,fp64,128,iters20_lambda64.3519,9.895493,0.132456,GB/s,0.000000e+00
+  power_u1                     fp32    n=128    iters20_lambda64.3519_errVsCPU      0.8387 ms       1.563 GB/s    err=5.283e-08
+RESULT,eigen,power_u1,fp32,128,iters20_lambda64.3519_errVsCPU,0.838656,1.562882,GB/s,5.283328e-08
+  power_u4                     fp32    n=128    iters20_lambda64.3519_errVsCPU      0.8591 ms       1.526 GB/s    err=6.684e-08
+RESULT,eigen,power_u4,fp32,128,iters20_lambda64.3519_errVsCPU,0.859136,1.525626,GB/s,6.684122e-08
+  power_u4                     fp64    n=128    iters20_lambda64.3519_errVsCPU      0.8661 ms       3.027 GB/s    err=0.000e+00
+RESULT,eigen,power_u4,fp64,128,iters20_lambda64.3519_errVsCPU,0.866144,3.026564,GB/s,0.000000e+00
+
+--- n = 256 ---
+  cpu_jacobi                   fp64    n=256    sweeps9                   552.2931 ms       2.187 GFLOPS  err=0.000e+00
+RESULT,eigen,cpu_jacobi,fp64,256,sweeps9,552.293109,2.187171,GFLOPS,0.000000e+00
+  jacobi_naive                 fp32    n=256    sweeps8_off4.9e-07_errVsCPU     49.2861 ms      16.339 GFLOPS  err=4.369e-04
+RESULT,eigen,jacobi_naive,fp32,256,sweeps8_off4.9e-07_errVsCPU,49.286144,16.339407,GFLOPS,4.368852e-04
+  jacobi_coalesced             fp32    n=256    sweeps8_off5.0e-07_errVsCPU     64.4169 ms      12.501 GFLOPS  err=4.721e-04
+RESULT,eigen,jacobi_coalesced,fp32,256,sweeps8_off5.0e-07_errVsCPU,64.416862,12.501484,GFLOPS,4.720701e-04
+  jacobi_coalesced_sfu         fp32    n=256    sweeps8_off5.0e-07_errVsCPU     64.2825 ms      12.528 GFLOPS  err=9.440e-04
+RESULT,eigen,jacobi_coalesced_sfu,fp32,256,sweeps8_off5.0e-07_errVsCPU,64.282494,12.527616,GFLOPS,9.440352e-04
+  jacobi_naive                 fp64    n=256    sweeps9_off2.4e-14_errVsCPU    103.0407 ms       8.792 GFLOPS  err=1.901e-13
+RESULT,eigen,jacobi_naive,fp64,256,sweeps9_off2.4e-14_errVsCPU,103.040672,8.792350,GFLOPS,1.900702e-13
+  jacobi_coalesced             fp64    n=256    sweeps9_off2.4e-14_errVsCPU    130.1232 ms       6.962 GFLOPS  err=1.776e-13
+RESULT,eigen,jacobi_coalesced,fp64,256,sweeps9_off2.4e-14_errVsCPU,130.123169,6.962401,GFLOPS,1.776357e-13
+  cpu_power                    fp64    n=256    iters20_lambda128.416       2.1286 ms       2.463 GB/s    err=0.000e+00
+RESULT,eigen,cpu_power,fp64,256,iters20_lambda128.416,2.128612,2.463051,GB/s,0.000000e+00
+  power_u1                     fp32    n=256    iters20_lambda128.416_errVsCPU      0.9119 ms       5.749 GB/s    err=7.075e-10
+RESULT,eigen,power_u1,fp32,256,iters20_lambda128.416_errVsCPU,0.911904,5.749377,GB/s,7.074546e-10
+  power_u4                     fp32    n=256    iters20_lambda128.416_errVsCPU      0.9094 ms       5.765 GB/s    err=4.981e-08
+RESULT,eigen,power_u4,fp32,256,iters20_lambda128.416_errVsCPU,0.909376,5.765360,GB/s,4.981453e-08
+  power_u4                     fp64    n=256    iters20_lambda128.416_errVsCPU      1.0433 ms      10.051 GB/s    err=1.107e-15
+RESULT,eigen,power_u4,fp64,256,iters20_lambda128.416_errVsCPU,1.043264,10.050917,GB/s,1.106628e-15
+
+--- n = 512 ---
+  jacobi_naive                 fp32    n=512    sweeps9_off6.7e-07_errInvariants    227.0790 ms      31.917 GFLOPS  err=2.026e-04
+RESULT,eigen,jacobi_naive,fp32,512,sweeps9_off6.7e-07_errInvariants,227.079010,31.917337,GFLOPS,2.026245e-04
+  jacobi_coalesced             fp32    n=512    sweeps9_off6.7e-07_errInvariants    359.9165 ms      20.137 GFLOPS  err=2.016e-04
+RESULT,eigen,jacobi_coalesced,fp32,512,sweeps9_off6.7e-07_errInvariants,359.916504,20.137330,GFLOPS,2.016060e-04
+  jacobi_coalesced_sfu         fp32    n=512    sweeps9_off6.7e-07_errInvariants    363.5676 ms      19.935 GFLOPS  err=4.317e-04
+RESULT,eigen,jacobi_coalesced_sfu,fp32,512,sweeps9_off6.7e-07_errInvariants,363.567627,19.935101,GFLOPS,4.316807e-04
+  jacobi_naive                 fp64    n=512    sweeps10_off1.3e-15_errInvariants    645.3578 ms      12.478 GFLOPS  err=3.531e-14
+RESULT,eigen,jacobi_naive,fp64,512,sweeps10_off1.3e-15_errInvariants,645.357788,12.478448,GFLOPS,3.531209e-14
+  jacobi_coalesced             fp64    n=512    sweeps10_off1.3e-15_errInvariants    879.0383 ms       9.161 GFLOPS  err=3.598e-14
+RESULT,eigen,jacobi_coalesced,fp64,512,sweeps10_off1.3e-15_errInvariants,879.038269,9.161221,GFLOPS,3.597836e-14
+  cpu_power                    fp64    n=512    iters20_lambda256.657       3.5442 ms       5.917 GB/s    err=0.000e+00
+RESULT,eigen,cpu_power,fp64,512,iters20_lambda256.657,3.544155,5.917213,GB/s,0.000000e+00
+  power_u1                     fp32    n=512    iters20_lambda256.657_errVsCPU      0.9636 ms      21.764 GB/s    err=2.287e-08
+RESULT,eigen,power_u1,fp32,512,iters20_lambda256.657_errVsCPU,0.963584,21.764081,GB/s,2.287012e-08
+  power_u4                     fp32    n=512    iters20_lambda256.657_errVsCPU      0.9773 ms      21.458 GB/s    err=1.806e-08
+RESULT,eigen,power_u4,fp32,512,iters20_lambda256.657_errVsCPU,0.977312,21.458367,GB/s,1.805787e-08
+  power_u4                     fp64    n=512    iters20_lambda256.657_errVsCPU      1.4746 ms      28.443 GB/s    err=1.107e-15
+RESULT,eigen,power_u4,fp64,512,iters20_lambda256.657_errVsCPU,1.474624,28.443209,GB/s,1.107380e-15
+
+--- n = 1024 ---
+  jacobi_naive                 fp32    n=1024   sweeps10_off9.9e-07_errInvariants   3060.7905 ms      21.048 GFLOPS  err=4.523e-04
+RESULT,eigen,jacobi_naive,fp32,1024,sweeps10_off9.9e-07_errInvariants,3060.790527,21.048324,GFLOPS,4.522946e-04
+  jacobi_coalesced             fp32    n=1024   sweeps9_off9.9e-07_errInvariants   3286.6189 ms      17.642 GFLOPS  err=4.521e-04
+RESULT,eigen,jacobi_coalesced,fp32,1024,sweeps9_off9.9e-07_errInvariants,3286.618896,17.641856,GFLOPS,4.520527e-04
+  jacobi_coalesced_sfu         fp32    n=1024   sweeps10_off9.9e-07_errInvariants   3612.1636 ms      17.835 GFLOPS  err=9.623e-04
+RESULT,eigen,jacobi_coalesced_sfu,fp32,1024,sweeps10_off9.9e-07_errInvariants,3612.163574,17.835435,GFLOPS,9.623446e-04
+  jacobi_naive                 fp64    n=1024   sweeps11_off1.9e-15_errInvariants   5868.9907 ms      12.075 GFLOPS  err=2.506e-13
+RESULT,eigen,jacobi_naive,fp64,1024,sweeps11_off1.9e-15_errInvariants,5868.990723,12.074812,GFLOPS,2.505960e-13
+  jacobi_coalesced             fp64    n=1024   sweeps10_off5.7e-13_errInvariants   6464.2090 ms       9.966 GFLOPS  err=2.559e-13
+RESULT,eigen,jacobi_coalesced,fp64,1024,sweeps10_off5.7e-13_errInvariants,6464.208984,9.966341,GFLOPS,2.559129e-13
+  cpu_power                    fp64    n=1024   iters20_lambda512.398      26.4263 ms       3.174 GB/s    err=0.000e+00
+RESULT,eigen,cpu_power,fp64,1024,iters20_lambda512.398,26.426328,3.174337,GB/s,0.000000e+00
+  power_u1                     fp32    n=1024   iters20_lambda512.398_errVsCPU      1.8355 ms      45.703 GB/s    err=1.510e-08
+RESULT,eigen,power_u1,fp32,1024,iters20_lambda512.398_errVsCPU,1.835456,45.703127,GB/s,1.510417e-08
+  power_u4                     fp32    n=1024   iters20_lambda512.398_errVsCPU      1.8235 ms      46.002 GB/s    err=2.499e-08
+RESULT,eigen,power_u4,fp32,1024,iters20_lambda512.398_errVsCPU,1.823520,46.002283,GB/s,2.499123e-08
+  power_u4                     fp64    n=1024   iters20_lambda512.398_errVsCPU      3.0424 ms      55.145 GB/s    err=1.109e-15
+RESULT,eigen,power_u4,fp64,1024,iters20_lambda512.398_errVsCPU,3.042400,55.144677,GB/s,1.109361e-15
+
+--- n = 2048 ---
+  jacobi_naive                 fp32    n=2048   sweeps11_off1.4e-06_errInvariants  33557.1211 ms      16.895 GFLOPS  err=8.834e-04
+RESULT,eigen,jacobi_naive,fp32,2048,sweeps11_off1.4e-06_errInvariants,33557.121094,16.894646,GFLOPS,8.834169e-04
+  jacobi_coalesced             fp32    n=2048   sweeps11_off1.4e-06_errInvariants  31003.0430 ms      18.286 GFLOPS  err=8.904e-04
+RESULT,eigen,jacobi_coalesced,fp32,2048,sweeps11_off1.4e-06_errInvariants,31003.042969,18.286453,GFLOPS,8.903854e-04
+  jacobi_coalesced_sfu         fp32    n=2048   sweeps11_off1.4e-06_errInvariants  31202.1172 ms      18.170 GFLOPS  err=1.845e-03
+RESULT,eigen,jacobi_coalesced_sfu,fp32,2048,sweeps11_off1.4e-06_errInvariants,31202.117188,18.169783,GFLOPS,1.845271e-03
+  jacobi_coalesced             fp64    n=2048   sweeps11_off3.0e-13_errInvariants  54230.9609 ms      10.454 GFLOPS  err=5.767e-13
+RESULT,eigen,jacobi_coalesced,fp64,2048,sweeps11_off3.0e-13_errInvariants,54230.960938,10.454096,GFLOPS,5.767070e-13
+  cpu_power                    fp64    n=2048   iters20_lambda1025.13      67.7420 ms       4.953 GB/s    err=0.000e+00
+RESULT,eigen,cpu_power,fp64,2048,iters20_lambda1025.13,67.742046,4.953265,GB/s,0.000000e+00
+  power_u1                     fp32    n=2048   iters20_lambda1025.13_errVsCPU      4.5567 ms      73.638 GB/s    err=1.260e-08
+RESULT,eigen,power_u1,fp32,2048,iters20_lambda1025.13_errVsCPU,4.556704,73.637506,GB/s,1.259508e-08
+  power_u4                     fp32    n=2048   iters20_lambda1025.13_errVsCPU      4.5421 ms      73.875 GB/s    err=8.816e-09
+RESULT,eigen,power_u4,fp32,2048,iters20_lambda1025.13_errVsCPU,4.542080,73.874596,GB/s,8.815809e-09
+  power_u4                     fp64    n=2048   iters20_lambda1025.13_errVsCPU      8.7426 ms      76.761 GB/s    err=1.553e-15
+RESULT,eigen,power_u4,fp64,2048,iters20_lambda1025.13_errVsCPU,8.742560,76.761110,GB/s,1.552601e-15
+
+--- n = 4096 ---
+  cpu_power                    fp64    n=4096   iters20_lambda2047.55     116.0592 ms      11.565 GB/s    err=0.000e+00
+RESULT,eigen,cpu_power,fp64,4096,iters20_lambda2047.55,116.059227,11.564589,GB/s,0.000000e+00
+  power_u1                     fp32    n=4096   iters20_lambda2047.55_errVsCPU     15.4548 ms      86.846 GB/s    err=8.934e-08
+RESULT,eigen,power_u1,fp32,4096,iters20_lambda2047.55_errVsCPU,15.454752,86.845605,GB/s,8.933746e-08
+  power_u4                     fp32    n=4096   iters20_lambda2047.55_errVsCPU     15.4541 ms      86.849 GB/s    err=1.103e-07
+RESULT,eigen,power_u4,fp32,4096,iters20_lambda2047.55_errVsCPU,15.454080,86.849383,GB/s,1.103248e-07
+  power_u4                     fp64    n=4096   iters20_lambda2047.55_errVsCPU     30.6508 ms      87.579 GB/s    err=2.887e-15
+RESULT,eigen,power_u4,fp64,4096,iters20_lambda2047.55_errVsCPU,30.650751,87.578753,GB/s,2.887220e-15
+
+--- n = 8192 ---
+  power_u1                     fp32    n=8192   iters20_lambda4096.61_errResidual     58.9855 ms      91.017 GB/s    err=4.067e-08
+RESULT,eigen,power_u1,fp32,8192,iters20_lambda4096.61_errResidual,58.985474,91.017479,GB/s,4.066620e-08
+  power_u4                     fp32    n=8192   iters20_lambda4096.61_errResidual     58.9799 ms      91.026 GB/s    err=6.529e-08
+RESULT,eigen,power_u4,fp32,8192,iters20_lambda4096.61_errResidual,58.979935,91.026027,GB/s,6.528650e-08
+  power_u4                     fp64    n=8192   iters20_lambda4096.61_errResidual    120.0299 ms      89.456 GB/s    err=1.826e-16
+RESULT,eigen,power_u4,fp64,8192,iters20_lambda4096.61_errResidual,120.029884,89.456208,GB/s,1.825617e-16
