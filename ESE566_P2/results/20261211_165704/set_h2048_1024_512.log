@@ -1,0 +1,34 @@
+
+==============================================================
+  FNN TRAINING (backpropagation + SGD with momentum)
+==============================================================
+# Device: Orin (sm_87), 8 SMs, 1020 MHz, integrated=1
+#   regs/block=65536 regs/SM=65536  smem/block=49152 B smem/SM=167936 B  warp=32
+#   max threads/block=1024 max threads/SM=1536  L2=2048 KB  mem bus=128 bit
+#   memory: 2234.8 MB free / 7481.8 MB total (shared CPU/GPU DRAM on Jetson)
+#   canMapHostMemory=1 concurrentKernels=1 asyncEngines=2
+# dataset cifar10: 50000 train + 10000 test images, 3 x 32 x 32
+# network 3072-2048-1024-512-10, activation relu, fast math 0, gemm auto, fused 1, lr 0.0100, momentum 0.90, wd 5.0e-04, flip 1
+EPOCH header: tag,prec,epoch,ms,img_per_s,train_loss,train_acc,val_loss,val_acc,lr
+# [h2048-1024-512] 3072-2048-1024-512-10 fp32, 45000 train images, 351 steps/epoch, batch 128, pipeline gpu, graph 1
+EPOCH,h2048-1024-512,fp32,0,7077.775,6347.8,1.65568,0.41638,1.50173,0.47760,0.010000
+EPOCH,h2048-1024-512,fp32,1,7046.591,6375.8,1.41206,0.50187,1.43807,0.49360,0.009755
+EPOCH,h2048-1024-512,fp32,2,7041.116,6380.8,1.29331,0.54496,1.41312,0.50300,0.009045
+EPOCH,h2048-1024-512,fp32,3,7081.129,6344.8,1.18884,0.58389,1.36302,0.53940,0.007939
+EPOCH,h2048-1024-512,fp32,4,7191.248,6247.6,1.08545,0.62195,1.31840,0.54580,0.006545
+EPOCH,h2048-1024-512,fp32,5,7159.279,6275.5,0.98141,0.65981,1.28309,0.56060,0.005000
+EPOCH,h2048-1024-512,fp32,6,7177.901,6259.2,0.86970,0.70244,1.25957,0.56840,0.003455
+EPOCH,h2048-1024-512,fp32,7,7025.501,6395.0,0.77157,0.74283,1.25544,0.57280,0.002061
+EPOCH,h2048-1024-512,fp32,8,6821.898,6585.9,0.69316,0.77468,1.24977,0.58300,0.000955
+EPOCH,h2048-1024-512,fp32,9,6823.810,6584.0,0.64767,0.79334,1.24241,0.58680,0.000245
+FINAL,h2048-1024-512,fp32,3072-2048-1024-512-10,10,128,72696.0,70446.2,0.64767,0.58680,0.58400
+CLASSACC,h2048-1024-512,fp32,0,airplane,0.6640
+CLASSACC,h2048-1024-512,fp32,1,automobile,0.6700
+CLASSACC,h2048-1024-512,fp32,2,bird,0.4600
+CLASSACC,h2048-1024-512,fp32,3,cat,0.4190
+CLASSACC,h2048-1024-512,fp32,4,deer,0.4780
+CLASSACC,h2048-1024-512,fp32,5,dog,0.4510
+CLASSACC,h2048-1024-512,fp32,6,frog,0.6630
+CLASSACC,h2048-1024-512,fp32,7,horse,0.6720
+CLASSACC,h2048-1024-512,fp32,8,ship,0.7220
+CLASSACC,h2048-1024-512,fp32,9,truck,0.6410

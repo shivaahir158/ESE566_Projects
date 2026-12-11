@@ -1,0 +1,45 @@
+
+==============================================================
+  FNN TRAINING (backpropagation + SGD with momentum)
+==============================================================
+# Device: Orin (sm_87), 8 SMs, 1020 MHz, integrated=1
+#   regs/block=65536 regs/SM=65536  smem/block=49152 B smem/SM=167936 B  warp=32
+#   max threads/block=1024 max threads/SM=1536  L2=2048 KB  mem bus=128 bit
+#   memory: 1787.2 MB free / 7481.8 MB total (shared CPU/GPU DRAM on Jetson)
+#   canMapHostMemory=1 concurrentKernels=1 asyncEngines=2
+# dataset fashion: 60000 train + 10000 test images, 1 x 28 x 28
+# network 784-512-256-10, activation relu, fast math 0, gemm auto, fused 1, lr 0.0100, momentum 0.90, wd 5.0e-04, flip 1
+EPOCH header: tag,prec,epoch,ms,img_per_s,train_loss,train_acc,val_loss,val_acc,lr
+# [fashion] 784-512-256-10 fp32, 55000 train images, 429 steps/epoch, batch 128, pipeline gpu, graph 1
+EPOCH,fashion,fp32,0,576.494,95251.6,0.51575,0.81612,0.39253,0.85400,0.010000
+EPOCH,fashion,fp32,1,566.222,96979.6,0.37288,0.86360,0.35709,0.87300,0.009938
+EPOCH,fashion,fp32,2,565.979,97021.2,0.33462,0.87693,0.34322,0.87320,0.009755
+EPOCH,fashion,fp32,3,566.325,96962.0,0.31261,0.88567,0.32700,0.88100,0.009455
+EPOCH,fashion,fp32,4,566.043,97010.3,0.29297,0.89261,0.31623,0.88080,0.009045
+EPOCH,fashion,fp32,5,566.269,96971.6,0.27889,0.89796,0.31982,0.88340,0.008536
+EPOCH,fashion,fp32,6,566.123,96996.6,0.26664,0.90181,0.30530,0.88640,0.007939
+EPOCH,fashion,fp32,7,566.766,96886.6,0.25303,0.90703,0.29002,0.89160,0.007270
+EPOCH,fashion,fp32,8,566.188,96985.4,0.24294,0.91091,0.28533,0.89520,0.006545
+EPOCH,fashion,fp32,9,565.944,97027.3,0.23126,0.91587,0.28335,0.89300,0.005782
+EPOCH,fashion,fp32,10,565.942,97027.6,0.22311,0.91869,0.28663,0.89040,0.005000
+EPOCH,fashion,fp32,11,565.780,97055.5,0.21449,0.92268,0.27924,0.89600,0.004218
+EPOCH,fashion,fp32,12,565.969,97022.9,0.20456,0.92710,0.27724,0.89660,0.003455
+EPOCH,fashion,fp32,13,565.848,97043.7,0.19856,0.92987,0.27266,0.89780,0.002730
+EPOCH,fashion,fp32,14,565.979,97021.3,0.19230,0.93313,0.27072,0.89860,0.002061
+EPOCH,fashion,fp32,15,566.103,97000.1,0.18843,0.93313,0.27067,0.90060,0.001464
+EPOCH,fashion,fp32,16,566.035,97011.6,0.18389,0.93515,0.26670,0.90080,0.000955
+EPOCH,fashion,fp32,17,566.012,97015.5,0.18031,0.93717,0.26542,0.90300,0.000545
+EPOCH,fashion,fp32,18,565.836,97045.8,0.17823,0.93777,0.26543,0.89980,0.000245
+EPOCH,fashion,fp32,19,565.916,97032.1,0.17693,0.93887,0.26507,0.90120,0.000062
+FINAL,fashion,fp32,784-512-256-10,20,128,11654.1,11331.8,0.17693,0.90120,0.89340
+CLASSACC,fashion,fp32,0,tshirt,0.8430
+CLASSACC,fashion,fp32,1,trouser,0.9730
+CLASSACC,fashion,fp32,2,pullover,0.8220
+CLASSACC,fashion,fp32,3,dress,0.9140
+CLASSACC,fashion,fp32,4,coat,0.8210
+CLASSACC,fashion,fp32,5,sandal,0.9640
+CLASSACC,fashion,fp32,6,shirt,0.7050
+CLASSACC,fashion,fp32,7,sneaker,0.9610
+CLASSACC,fashion,fp32,8,bag,0.9730
+CLASSACC,fashion,fp32,9,boot,0.9580
+# saved model to models/fashion.bin

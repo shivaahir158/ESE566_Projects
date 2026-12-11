@@ -1,0 +1,8 @@
+INCR,classes,base_only,fp32,36040,35446.9,0.48230,0.60288,0.00000
+INCR,classes,finetune_new_only,fp32,8960,3061.1,0.17340,0.00175,0.86000
+INCR,classes,finetune_new_plus_replay,fp32,17920,5944.4,0.52580,0.46475,0.77000
+INCR,classes,retrain_from_scratch,fp32,45000,46988.5,0.57930,0.55512,0.67600
+INCR,data,base_only,fp32,22500,24919.2,0.54800,0.54800,0.00000
+INCR,data,finetune_new_only,fp32,22500,7542.6,0.56020,0.56020,0.00000
+INCR,data,finetune_new_plus_replay,fp32,45000,15527.2,0.56820,0.56820,0.00000
+INCR,data,retrain_from_scratch,fp32,45000,45238.3,0.58130,0.58130,0.00000

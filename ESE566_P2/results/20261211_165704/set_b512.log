@@ -1,0 +1,34 @@
+
+==============================================================
+  FNN TRAINING (backpropagation + SGD with momentum)
+==============================================================
+# Device: Orin (sm_87), 8 SMs, 1020 MHz, integrated=1
+#   regs/block=65536 regs/SM=65536  smem/block=49152 B smem/SM=167936 B  warp=32
+#   max threads/block=1024 max threads/SM=1536  L2=2048 KB  mem bus=128 bit
+#   memory: 2155.7 MB free / 7481.8 MB total (shared CPU/GPU DRAM on Jetson)
+#   canMapHostMemory=1 concurrentKernels=1 asyncEngines=2
+# dataset cifar10: 50000 train + 10000 test images, 3 x 32 x 32
+# network 3072-1024-512-10, activation relu, fast math 0, gemm auto, fused 1, lr 0.0100, momentum 0.90, wd 5.0e-04, flip 1
+EPOCH header: tag,prec,epoch,ms,img_per_s,train_loss,train_acc,val_loss,val_acc,lr
+# [b512] 3072-1024-512-10 fp32, 45000 train images, 87 steps/epoch, batch 512, pipeline gpu, graph 1
+EPOCH,b512,fp32,0,1771.770,25141.0,1.77893,0.38438,1.57658,0.44640,0.010000
+EPOCH,b512,fp32,1,1760.034,25308.6,1.47677,0.48489,1.49030,0.48200,0.009755
+EPOCH,b512,fp32,2,1760.287,25305.0,1.36938,0.52676,1.42861,0.49980,0.009045
+EPOCH,b512,fp32,3,1760.258,25305.4,1.29348,0.55455,1.41218,0.51160,0.007939
+EPOCH,b512,fp32,4,1761.314,25290.2,1.23470,0.57644,1.37278,0.52000,0.006545
+EPOCH,b512,fp32,5,1759.948,25309.8,1.17333,0.60255,1.36150,0.52200,0.005000
+EPOCH,b512,fp32,6,1760.023,25308.8,1.13188,0.61723,1.34531,0.53620,0.003455
+EPOCH,b512,fp32,7,1761.730,25284.2,1.09474,0.63169,1.33474,0.53980,0.002061
+EPOCH,b512,fp32,8,1759.867,25311.0,1.06868,0.64339,1.32603,0.53900,0.000955
+EPOCH,b512,fp32,9,1760.084,25307.9,1.05508,0.65079,1.32407,0.53900,0.000245
+FINAL,b512,fp32,3072-1024-512-10,10,512,18543.5,17615.3,1.05508,0.53900,0.54370
+CLASSACC,b512,fp32,0,airplane,0.6290
+CLASSACC,b512,fp32,1,automobile,0.6300
+CLASSACC,b512,fp32,2,bird,0.4020
+CLASSACC,b512,fp32,3,cat,0.3670
+CLASSACC,b512,fp32,4,deer,0.4390
+CLASSACC,b512,fp32,5,dog,0.4280
+CLASSACC,b512,fp32,6,frog,0.6410
+CLASSACC,b512,fp32,7,horse,0.6180
+CLASSACC,b512,fp32,8,ship,0.6870
+CLASSACC,b512,fp32,9,truck,0.5960

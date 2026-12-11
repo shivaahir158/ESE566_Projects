@@ -1,0 +1,34 @@
+
+==============================================================
+  FNN TRAINING (backpropagation + SGD with momentum)
+==============================================================
+# Device: Orin (sm_87), 8 SMs, 1020 MHz, integrated=1
+#   regs/block=65536 regs/SM=65536  smem/block=49152 B smem/SM=167936 B  warp=32
+#   max threads/block=1024 max threads/SM=1536  L2=2048 KB  mem bus=128 bit
+#   memory: 2202.7 MB free / 7481.8 MB total (shared CPU/GPU DRAM on Jetson)
+#   canMapHostMemory=1 concurrentKernels=1 asyncEngines=2
+# dataset cifar10: 50000 train + 10000 test images, 3 x 32 x 32
+# network 3072-1024-512-10, activation relu, fast math 0, gemm auto, fused 1, lr 0.0100, momentum 0.90, wd 5.0e-04, flip 1
+EPOCH header: tag,prec,epoch,ms,img_per_s,train_loss,train_acc,val_loss,val_acc,lr
+# [fp64] 3072-1024-512-10 fp64, 45000 train images, 351 steps/epoch, batch 128, pipeline gpu, graph 1
+EPOCH,fp64,fp64,0,26426.491,1700.1,1.66725,0.41874,1.51293,0.47380,0.010000
+EPOCH,fp64,fp64,1,26416.515,1700.8,1.41736,0.50096,1.43614,0.50020,0.009755
+EPOCH,fp64,fp64,2,26441.865,1699.1,1.30237,0.54331,1.39863,0.50800,0.009045
+EPOCH,fp64,fp64,3,26418.642,1700.6,1.21288,0.57799,1.35862,0.53700,0.007939
+EPOCH,fp64,fp64,4,26652.636,1685.7,1.12082,0.61089,1.31944,0.54580,0.006545
+EPOCH,fp64,fp64,5,27027.667,1662.3,1.03629,0.64098,1.30122,0.55040,0.005000
+EPOCH,fp64,fp64,6,26433.335,1699.7,0.95031,0.67677,1.27065,0.56560,0.003455
+EPOCH,fp64,fp64,7,26600.845,1689.0,0.87724,0.70517,1.26271,0.56480,0.002061
+EPOCH,fp64,fp64,8,26415.373,1700.8,0.81967,0.73017,1.25100,0.57380,0.000955
+EPOCH,fp64,fp64,9,26411.853,1701.1,0.78703,0.74292,1.24486,0.57700,0.000245
+FINAL,fp64,fp64,3072-1024-512-10,10,128,278812.0,265245.2,0.78703,0.57700,0.57230
+CLASSACC,fp64,fp64,0,airplane,0.6620
+CLASSACC,fp64,fp64,1,automobile,0.6480
+CLASSACC,fp64,fp64,2,bird,0.4430
+CLASSACC,fp64,fp64,3,cat,0.3840
+CLASSACC,fp64,fp64,4,deer,0.4680
+CLASSACC,fp64,fp64,5,dog,0.4430
+CLASSACC,fp64,fp64,6,frog,0.6620
+CLASSACC,fp64,fp64,7,horse,0.6690
+CLASSACC,fp64,fp64,8,ship,0.7110
+CLASSACC,fp64,fp64,9,truck,0.6330

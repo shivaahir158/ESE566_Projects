@@ -1,0 +1,40 @@
+
+==============================================================
+  FNN TRAINING (backpropagation + SGD with momentum)
+==============================================================
+# Device: Orin (sm_87), 8 SMs, 1020 MHz, integrated=1
+#   regs/block=65536 regs/SM=65536  smem/block=49152 B smem/SM=167936 B  warp=32
+#   max threads/block=1024 max threads/SM=1536  L2=2048 KB  mem bus=128 bit
+#   memory: 1805.2 MB free / 7481.8 MB total (shared CPU/GPU DRAM on Jetson)
+#   canMapHostMemory=1 concurrentKernels=1 asyncEngines=2
+# dataset mnist: 60000 train + 10000 test images, 1 x 28 x 28
+# network 784-512-256-10, activation relu, fast math 0, gemm auto, fused 1, lr 0.0100, momentum 0.90, wd 5.0e-04, flip 0
+EPOCH header: tag,prec,epoch,ms,img_per_s,train_loss,train_acc,val_loss,val_acc,lr
+# [mnist] 784-512-256-10 fp32, 55000 train images, 429 steps/epoch, batch 128, pipeline gpu, graph 1
+EPOCH,mnist,fp32,0,583.650,94083.8,0.27610,0.91654,0.14490,0.95620,0.010000
+EPOCH,mnist,fp32,1,570.350,96277.8,0.10939,0.96764,0.10210,0.96780,0.009891
+EPOCH,mnist,fp32,2,570.179,96306.7,0.07298,0.97933,0.08437,0.97200,0.009568
+EPOCH,mnist,fp32,3,570.206,96302.0,0.05366,0.98487,0.08315,0.97300,0.009045
+EPOCH,mnist,fp32,4,570.152,96311.1,0.04003,0.98946,0.07671,0.97600,0.008346
+EPOCH,mnist,fp32,5,570.137,96313.7,0.03130,0.99248,0.06995,0.97660,0.007500
+EPOCH,mnist,fp32,6,570.165,96309.0,0.02495,0.99508,0.06844,0.97880,0.006545
+EPOCH,mnist,fp32,7,570.038,96330.5,0.02090,0.99658,0.06419,0.97840,0.005523
+EPOCH,mnist,fp32,8,570.052,96328.1,0.01803,0.99738,0.06395,0.97920,0.004477
+EPOCH,mnist,fp32,9,570.031,96331.6,0.01597,0.99851,0.06355,0.97840,0.003455
+EPOCH,mnist,fp32,10,570.256,96293.6,0.01466,0.99869,0.06399,0.97840,0.002500
+EPOCH,mnist,fp32,11,570.243,96295.8,0.01374,0.99891,0.06296,0.97820,0.001654
+EPOCH,mnist,fp32,12,570.904,96184.3,0.01318,0.99905,0.06229,0.97900,0.000955
+EPOCH,mnist,fp32,13,570.417,96266.5,0.01273,0.99911,0.06236,0.97860,0.000432
+EPOCH,mnist,fp32,14,570.635,96229.7,0.01260,0.99916,0.06231,0.97900,0.000109
+FINAL,mnist,fp32,784-512-256-10,15,128,8806.0,8567.4,0.01260,0.97900,0.98060
+CLASSACC,mnist,fp32,0,0,0.9908
+CLASSACC,mnist,fp32,1,1,0.9912
+CLASSACC,mnist,fp32,2,2,0.9748
+CLASSACC,mnist,fp32,3,3,0.9822
+CLASSACC,mnist,fp32,4,4,0.9786
+CLASSACC,mnist,fp32,5,5,0.9798
+CLASSACC,mnist,fp32,6,6,0.9843
+CLASSACC,mnist,fp32,7,7,0.9757
+CLASSACC,mnist,fp32,8,8,0.9784
+CLASSACC,mnist,fp32,9,9,0.9693
+# saved model to models/mnist.bin

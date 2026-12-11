@@ -1,0 +1,104 @@
+
+==============================================================
+  FNN INFERENCE (real-time classification)
+==============================================================
+# Device: Orin (sm_87), 8 SMs, 1020 MHz, integrated=1
+#   regs/block=65536 regs/SM=65536  smem/block=49152 B smem/SM=167936 B  warp=32
+#   max threads/block=1024 max threads/SM=1536  L2=2048 KB  mem bus=128 bit
+#   memory: 1811.3 MB free / 7481.8 MB total (shared CPU/GPU DRAM on Jetson)
+#   canMapHostMemory=1 concurrentKernels=1 asyncEngines=2
+# model models/cifar10.bin (3072-1024-512-10, relu), 10000 test images
+
+--- accuracy and throughput vs precision (whole test set) ---
+  precision                    fp64    n=10000  weights_28.1MB_acc0.5878   2696.6167 ms    3708.351 img/s   err=4.122e-01
+RESULT,infer,precision,fp64,10000,weights_28.1MB_acc0.5878,2696.616699,3708.350543,img/s,4.122000e-01
+  precision                    fp32    n=10000  weights_14.0MB_acc0.5878    181.7397 ms   55023.742 img/s   err=4.122e-01
+RESULT,infer,precision,fp32,10000,weights_14.0MB_acc0.5878,181.739731,55023.741666,img/s,4.122000e-01
+  precision                    fp16_acc32 n=10000  weights_7.0MB_acc0.5879    432.5586 ms   23118.255 img/s   err=4.121e-01
+RESULT,infer,precision,fp16_acc32,10000,weights_7.0MB_acc0.5879,432.558594,23118.255294,img/s,4.121000e-01
+  precision                    fp16    n=10000  weights_7.0MB_acc0.5884    414.2721 ms   24138.726 img/s   err=4.116e-01
+RESULT,infer,precision,fp16,10000,weights_7.0MB_acc0.5884,414.272064,24138.726368,img/s,4.116000e-01
+
+--- single-image latency (2000 images) ---
+  latency_gemm_launches        fp32    n=1      p50_933.9us_p99_978.3us_max_2731.8us_agree2000      0.9366 ms    1022.160 fps@p99 err=0.000e+00
+RESULT,infer,latency_gemm_launches,fp32,1,p50_933.9us_p99_978.3us_max_2731.8us_agree2000,0.936628,1022.160438,fps@p99,0.000000e+00
+  latency_gemv_launches        fp32    n=1      p50_738.9us_p99_780.2us_max_826.1us_agree2000      0.7402 ms    1281.714 fps@p99 err=0.000e+00
+RESULT,infer,latency_gemv_launches,fp32,1,p50_738.9us_p99_780.2us_max_826.1us_agree2000,0.740153,1281.714421,fps@p99,0.000000e+00
+  latency_gemv_graph           fp32    n=1      p50_596.7us_p99_714.6us_max_731.1us_agree2000      0.6070 ms    1399.376 fps@p99 err=0.000e+00
+RESULT,infer,latency_gemv_graph,fp32,1,p50_596.7us_p99_714.6us_max_731.1us_agree2000,0.607041,1399.376438,fps@p99,0.000000e+00
+  latency_gemv_graph_zerocopy  fp32    n=1      p50_581.2us_p99_610.8us_max_735.0us_agree2000      0.5830 ms    1637.213 fps@p99 err=0.000e+00
+RESULT,infer,latency_gemv_graph_zerocopy,fp32,1,p50_581.2us_p99_610.8us_max_735.0us_agree2000,0.582958,1637.213201,fps@p99,0.000000e+00
+  gemv_unroll                  fp32    n=1      U1                          0.4846 ms    2063.362 img/s   err=0.000e+00
+RESULT,infer,gemv_unroll,fp32,1,U1,0.484646,2063.361997,img/s,0.000000e+00
+  gemv_unroll                  fp32    n=1      U2                          0.5161 ms    1937.694 img/s   err=0.000e+00
+RESULT,infer,gemv_unroll,fp32,1,U2,0.516077,1937.694292,img/s,0.000000e+00
+  gemv_unroll                  fp32    n=1      U4                          0.5607 ms    1783.411 img/s   err=0.000e+00
+RESULT,infer,gemv_unroll,fp32,1,U4,0.560723,1783.410615,img/s,0.000000e+00
+  gemv_unroll                  fp32    n=1      U8                          0.8331 ms    1200.346 img/s   err=0.000e+00
+RESULT,infer,gemv_unroll,fp32,1,U8,0.833093,1200.345597,img/s,0.000000e+00
+  latency_gemm_launches        fp16_acc32 n=1      p50_927.8us_p99_973.6us_max_1181.9us_agree2000      0.9291 ms    1027.065 fps@p99 err=0.000e+00
+RESULT,infer,latency_gemm_launches,fp16_acc32,1,p50_927.8us_p99_973.6us_max_1181.9us_agree2000,0.929132,1027.065223,fps@p99,0.000000e+00
+  latency_gemv_launches        fp16_acc32 n=1      p50_668.7us_p99_724.4us_max_2217.4us_agree2000      0.6746 ms    1380.401 fps@p99 err=0.000e+00
+RESULT,infer,latency_gemv_launches,fp16_acc32,1,p50_668.7us_p99_724.4us_max_2217.4us_agree2000,0.674583,1380.401338,fps@p99,0.000000e+00
+  latency_gemv_graph           fp16_acc32 n=1      p50_645.1us_p99_678.3us_max_734.6us_agree2000      0.6462 ms    1474.170 fps@p99 err=0.000e+00
+RESULT,infer,latency_gemv_graph,fp16_acc32,1,p50_645.1us_p99_678.3us_max_734.6us_agree2000,0.646229,1474.169600,fps@p99,0.000000e+00
+  latency_gemv_graph_zerocopy  fp16_acc32 n=1      p50_630.2us_p99_667.7us_max_745.2us_agree2000      0.6334 ms    1497.771 fps@p99 err=0.000e+00
+RESULT,infer,latency_gemv_graph_zerocopy,fp16_acc32,1,p50_630.2us_p99_667.7us_max_745.2us_agree2000,0.633439,1497.770569,fps@p99,0.000000e+00
+  latency_cpu                  fp32    n=1      p50_1544.1us_p99_3291.7us_max_3520.6us_agree500      1.6193 ms     303.791 fps@p99 err=0.000e+00
+RESULT,infer,latency_cpu,fp32,1,p50_1544.1us_p99_3291.7us_max_3520.6us_agree500,1.619301,303.791254,fps@p99,0.000000e+00
+
+--- batch size ---
+  batch_size                   fp32    n=1      B1                          1.3245 ms     754.975 img/s   err=0.000e+00
+RESULT,infer,batch_size,fp32,1,B1,1.324547,754.974999,img/s,0.000000e+00
+  batch_size                   fp32    n=2      B2                          0.9479 ms    2109.854 img/s   err=0.000e+00
+RESULT,infer,batch_size,fp32,2,B2,0.947933,2109.854113,img/s,0.000000e+00
+  batch_size                   fp32    n=4      B4                          0.9400 ms    4255.508 img/s   err=0.000e+00
+RESULT,infer,batch_size,fp32,4,B4,0.939958,4255.507507,img/s,0.000000e+00
+  batch_size                   fp32    n=8      B8                          0.9459 ms    8457.403 img/s   err=0.000e+00
+RESULT,infer,batch_size,fp32,8,B8,0.945917,8457.403160,img/s,0.000000e+00
+  batch_size                   fp32    n=16     B16                         0.9556 ms   16744.249 img/s   err=0.000e+00
+RESULT,infer,batch_size,fp32,16,B16,0.955552,16744.248667,img/s,0.000000e+00
+  batch_size                   fp32    n=32     B32                         1.6460 ms   19440.823 img/s   err=0.000e+00
+RESULT,infer,batch_size,fp32,32,B32,1.646021,19440.822537,img/s,0.000000e+00
+  batch_size                   fp32    n=64     B64                         2.5403 ms   25193.947 img/s   err=0.000e+00
+RESULT,infer,batch_size,fp32,64,B64,2.540293,25193.946743,img/s,0.000000e+00
+  batch_size                   fp32    n=128    B128                        4.6313 ms   27637.937 img/s   err=0.000e+00
+RESULT,infer,batch_size,fp32,128,B128,4.631315,27637.937304,img/s,0.000000e+00
+  batch_size                   fp32    n=256    B256                        7.3980 ms   34603.781 img/s   err=0.000e+00
+RESULT,infer,batch_size,fp32,256,B256,7.398036,34603.780840,img/s,0.000000e+00
+  batch_size                   fp32    n=512    B512                        9.2476 ms   55365.428 img/s   err=0.000e+00
+RESULT,infer,batch_size,fp32,512,B512,9.247648,55365.427702,img/s,0.000000e+00
+  batch_size                   fp32    n=1024   B1024                      18.4443 ms   55518.479 img/s   err=0.000e+00
+RESULT,infer,batch_size,fp32,1024,B1024,18.444309,55518.479276,img/s,0.000000e+00
+  batch_size                   fp16_acc32 n=1      B1                          0.6648 ms    1504.179 img/s   err=0.000e+00
+RESULT,infer,batch_size,fp16_acc32,1,B1,0.664814,1504.179318,img/s,0.000000e+00
+  batch_size                   fp16_acc32 n=2      B2                          0.9305 ms    2149.336 img/s   err=0.000e+00
+RESULT,infer,batch_size,fp16_acc32,2,B2,0.930520,2149.335997,img/s,0.000000e+00
+  batch_size                   fp16_acc32 n=4      B4                          0.9335 ms    4285.166 img/s   err=0.000e+00
+RESULT,infer,batch_size,fp16_acc32,4,B4,0.933453,4285.165853,img/s,0.000000e+00
+  batch_size                   fp16_acc32 n=8      B8                          0.9414 ms    8498.242 img/s   err=0.000e+00
+RESULT,infer,batch_size,fp16_acc32,8,B8,0.941371,8498.242230,img/s,0.000000e+00
+  batch_size                   fp16_acc32 n=16     B16                         0.9500 ms   16842.474 img/s   err=0.000e+00
+RESULT,infer,batch_size,fp16_acc32,16,B16,0.949979,16842.474272,img/s,0.000000e+00
+  batch_size                   fp16_acc32 n=32     B32                         1.6229 ms   19718.169 img/s   err=0.000e+00
+RESULT,infer,batch_size,fp16_acc32,32,B32,1.622869,19718.168509,img/s,0.000000e+00
+  batch_size                   fp16_acc32 n=64     B64                         3.0058 ms   21291.886 img/s   err=0.000e+00
+RESULT,infer,batch_size,fp16_acc32,64,B64,3.005840,21291.886372,img/s,0.000000e+00
+  batch_size                   fp16_acc32 n=128    B128                        5.7934 ms   22094.284 img/s   err=0.000e+00
+RESULT,infer,batch_size,fp16_acc32,128,B128,5.793354,22094.284205,img/s,0.000000e+00
+  batch_size                   fp16_acc32 n=256    B256                       11.1287 ms   23003.486 img/s   err=0.000e+00
+RESULT,infer,batch_size,fp16_acc32,256,B256,11.128748,23003.486230,img/s,0.000000e+00
+  batch_size                   fp16_acc32 n=512    B512                       24.6609 ms   20761.614 img/s   err=0.000e+00
+RESULT,infer,batch_size,fp16_acc32,512,B512,24.660896,20761.613599,img/s,0.000000e+00
+  batch_size                   fp16_acc32 n=1024   B1024                      44.1788 ms   23178.531 img/s   err=0.000e+00
+RESULT,infer,batch_size,fp16_acc32,1024,B1024,44.178814,23178.530812,img/s,0.000000e+00
+
+--- streams and CPU ---
+  streams_pipeline             fp32    n=10000  1_streams_chunk250        294.6761 ms   33935.569 img/s   err=4.122e-01
+RESULT,infer,streams_pipeline,fp32,10000,1_streams_chunk250,294.676065,33935.569216,img/s,4.122000e-01
+  streams_pipeline             fp32    n=10000  2_streams_chunk250        258.4179 ms   38697.014 img/s   err=4.122e-01
+RESULT,infer,streams_pipeline,fp32,10000,2_streams_chunk250,258.417870,38697.014258,img/s,4.122000e-01
+  streams_pipeline             fp32    n=10000  4_streams_chunk250        250.6472 ms   39896.718 img/s   err=4.122e-01
+RESULT,infer,streams_pipeline,fp32,10000,4_streams_chunk250,250.647183,39896.718089,img/s,4.122000e-01
+  cpu_batch                    fp32    n=10000  openmp_batch500_acc0.5878   4884.1614 ms    2047.434 img/s   err=4.122e-01
+RESULT,infer,cpu_batch,fp32,10000,openmp_batch500_acc0.5878,4884.161443,2047.434369,img/s,4.122000e-01

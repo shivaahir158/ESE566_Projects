@@ -1,0 +1,5 @@
+name, compute_cap, driver_version
+Orin (nvgpu), 8.7, 595.113
+Build cuda_13.2.r13.2/compiler.37953736_0
+NV Power Mode: 25W
+QUICK=0

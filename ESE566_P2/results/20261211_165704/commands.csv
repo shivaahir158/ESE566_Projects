@@ -1,0 +1,22 @@
+verify,0,1,./bin/fnn_verify
+bench,0,149,./bin/fnn_bench
+train_cifar10,0,92,./bin/fnn_train --data cifar10 --hidden 1024,512 --epochs 30 --flip --tag cifar10 --save models/cifar10.bin
+train_fashion,0,12,./bin/fnn_train --data fashion --hidden 512,256 --epochs 20 --flip --tag fashion --save models/fashion.bin
+train_mnist,0,10,./bin/fnn_train --data mnist --hidden 512,256 --epochs 15 --tag mnist --save models/mnist.bin
+infer_cifar10,0,47,./bin/fnn_infer --model models/cifar10.bin
+infer_fashion,0,9,./bin/fnn_infer --model models/fashion.bin
+incr_classes,0,99,./bin/fnn_train --data cifar10 --hidden 1024,512 --epochs 15 --flip --incremental classes
+incr_data,0,101,./bin/fnn_train --data cifar10 --hidden 1024,512 --epochs 15 --flip --incremental data
+set_default,0,32,./bin/fnn_train --data cifar10 --epochs 10 --flip --hidden 1024,512 --tag default
+set_fp64,0,285,./bin/fnn_train --data cifar10 --epochs 10 --flip --hidden 1024,512 --prec fp64 --tag fp64
+set_h256,0,11,./bin/fnn_train --data cifar10 --epochs 10 --flip --hidden 256 --tag h256
+set_h1024,0,27,./bin/fnn_train --data cifar10 --epochs 10 --flip --hidden 1024 --tag h1024
+set_h2048_1024,0,69,./bin/fnn_train --data cifar10 --epochs 10 --flip --hidden 2048,1024 --tag h2048-1024
+set_h2048_1024_512,0,76,./bin/fnn_train --data cifar10 --epochs 10 --flip --hidden 2048,1024,512 --tag h2048-1024-512
+set_h4096_2048,0,173,./bin/fnn_train --data cifar10 --epochs 10 --flip --hidden 4096,2048 --tag h4096-2048
+set_b32,0,47,./bin/fnn_train --data cifar10 --epochs 10 --flip --hidden 1024,512 --batch 32 --tag b32
+set_b512,0,20,./bin/fnn_train --data cifar10 --epochs 10 --flip --hidden 1024,512 --batch 512 --tag b512
+set_b2048,0,19,./bin/fnn_train --data cifar10 --epochs 10 --flip --hidden 1024,512 --batch 2048 --tag b2048
+set_sigmoid,0,32,./bin/fnn_train --data cifar10 --epochs 10 --flip --hidden 1024,512 --act sigmoid --tag sigmoid
+set_tanh,0,32,./bin/fnn_train --data cifar10 --epochs 10 --flip --hidden 1024,512 --act tanh --tag tanh
+set_tanh_sfu,0,32,./bin/fnn_train --data cifar10 --epochs 10 --flip --hidden 1024,512 --act tanh --fast --tag tanh-sfu

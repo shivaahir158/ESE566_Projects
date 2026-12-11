@@ -1,0 +1,60 @@
+
+==============================================================
+  FNN TRAINING (backpropagation + SGD with momentum)
+==============================================================
+# Device: Orin (sm_87), 8 SMs, 1020 MHz, integrated=1
+#   regs/block=65536 regs/SM=65536  smem/block=49152 B smem/SM=167936 B  warp=32
+#   max threads/block=1024 max threads/SM=1536  L2=2048 KB  mem bus=128 bit
+#   memory: 1677.2 MB free / 7481.8 MB total (shared CPU/GPU DRAM on Jetson)
+#   canMapHostMemory=1 concurrentKernels=1 asyncEngines=2
+# dataset cifar10: 50000 train + 10000 test images, 3 x 32 x 32
+# network 3072-1024-512-10, activation relu, fast math 0, gemm auto, fused 1, lr 0.0100, momentum 0.90, wd 5.0e-04, flip 1
+EPOCH header: tag,prec,epoch,ms,img_per_s,train_loss,train_acc,val_loss,val_acc,lr
+EPOCH,incr_classes_base,fp32,0,2455.918,14645.4,1.57687,0.43500,0.00000,0.00000,0.010000
+EPOCH,incr_classes_base,fp32,1,2372.879,15158.0,1.32729,0.52060,0.00000,0.00000,0.009891
+EPOCH,incr_classes_base,fp32,2,2366.050,15201.7,1.22259,0.56383,0.00000,0.00000,0.009568
+EPOCH,incr_classes_base,fp32,3,2362.572,15224.1,1.14448,0.59130,0.00000,0.00000,0.009045
+EPOCH,incr_classes_base,fp32,4,2353.188,15284.8,1.06630,0.62038,0.00000,0.00000,0.008346
+EPOCH,incr_classes_base,fp32,5,2352.977,15286.2,1.00058,0.64819,0.00000,0.00000,0.007500
+EPOCH,incr_classes_base,fp32,6,2353.715,15281.4,0.92979,0.67427,0.00000,0.00000,0.006545
+EPOCH,incr_classes_base,fp32,7,2352.578,15288.8,0.85726,0.70229,0.00000,0.00000,0.005523
+EPOCH,incr_classes_base,fp32,8,2352.404,15289.9,0.78718,0.72906,0.00000,0.00000,0.004477
+EPOCH,incr_classes_base,fp32,9,2352.716,15287.9,0.72164,0.75336,0.00000,0.00000,0.003455
+EPOCH,incr_classes_base,fp32,10,2352.557,15288.9,0.65501,0.78384,0.00000,0.00000,0.002500
+EPOCH,incr_classes_base,fp32,11,2352.501,15289.3,0.60081,0.80541,0.00000,0.00000,0.001654
+EPOCH,incr_classes_base,fp32,12,2352.971,15286.2,0.55964,0.82551,0.00000,0.00000,0.000955
+EPOCH,incr_classes_base,fp32,13,2352.776,15287.5,0.53387,0.83952,0.00000,0.00000,0.000432
+EPOCH,incr_classes_base,fp32,14,2353.972,15279.7,0.51748,0.84539,0.00000,0.00000,0.000109
+FINAL,incr_classes_base,fp32,3072-1024-512-10,15,128,35446.9,35439.8,0.51748,0.00000,0.48230
+INCR,classes,base_only,fp32,36040,35446.9,0.48230,0.60288,0.00000
+EPOCH,incr_classes_finetune_new,fp32,0,598.934,14959.9,1.18665,0.72132,0.00000,0.00000,0.003000
+EPOCH,incr_classes_finetune_new,fp32,1,585.631,15299.7,0.35966,0.84464,0.00000,0.00000,0.002714
+EPOCH,incr_classes_finetune_new,fp32,2,585.800,15295.3,0.29152,0.87790,0.00000,0.00000,0.001964
+EPOCH,incr_classes_finetune_new,fp32,3,585.672,15298.7,0.26916,0.89085,0.00000,0.00000,0.001036
+EPOCH,incr_classes_finetune_new,fp32,4,703.803,12730.8,0.25856,0.89219,0.00000,0.00000,0.000286
+FINAL,incr_classes_finetune_new,fp32,3072-1024-512-10,5,128,3061.1,3059.8,0.25856,0.00000,0.17340
+INCR,classes,finetune_new_only,fp32,8960,3061.1,0.17340,0.00175,0.86000
+EPOCH,incr_classes_finetune_replay,fp32,0,1194.738,14999.1,1.31113,0.61071,0.00000,0.00000,0.003000
+EPOCH,incr_classes_finetune_replay,fp32,1,1172.917,15278.2,0.87557,0.69821,0.00000,0.00000,0.002714
+EPOCH,incr_classes_finetune_replay,fp32,2,1191.851,15035.4,0.77774,0.73845,0.00000,0.00000,0.001964
+EPOCH,incr_classes_finetune_replay,fp32,3,1198.342,14954.0,0.71492,0.76222,0.00000,0.00000,0.001036
+EPOCH,incr_classes_finetune_replay,fp32,4,1184.946,15123.1,0.67199,0.78292,0.00000,0.00000,0.000286
+FINAL,incr_classes_finetune_replay,fp32,3072-1024-512-10,5,128,5944.4,5942.8,0.67199,0.00000,0.52580
+INCR,classes,finetune_new_plus_replay,fp32,17920,5944.4,0.52580,0.46475,0.77000
+EPOCH,incr_classes_scratch,fp32,0,2983.049,15061.1,1.67230,0.41598,0.00000,0.00000,0.010000
+EPOCH,incr_classes_scratch,fp32,1,3005.564,14948.3,1.42208,0.50031,0.00000,0.00000,0.009891
+EPOCH,incr_classes_scratch,fp32,2,2956.312,15197.3,1.31287,0.54011,0.00000,0.00000,0.009568
+EPOCH,incr_classes_scratch,fp32,3,2967.934,15137.8,1.23305,0.57056,0.00000,0.00000,0.009045
+EPOCH,incr_classes_scratch,fp32,4,3430.812,13095.4,1.15666,0.59765,0.00000,0.00000,0.008346
+EPOCH,incr_classes_scratch,fp32,5,3657.362,12284.3,1.08193,0.62391,0.00000,0.00000,0.007500
+EPOCH,incr_classes_scratch,fp32,6,3557.419,12629.4,1.00970,0.65115,0.00000,0.00000,0.006545
+EPOCH,incr_classes_scratch,fp32,7,3095.886,14512.2,0.93686,0.67722,0.00000,0.00000,0.005523
+EPOCH,incr_classes_scratch,fp32,8,3018.708,14883.2,0.86316,0.70515,0.00000,0.00000,0.004477
+EPOCH,incr_classes_scratch,fp32,9,3144.680,14287.0,0.79747,0.73186,0.00000,0.00000,0.003455
+EPOCH,incr_classes_scratch,fp32,10,3152.019,14253.7,0.73260,0.75574,0.00000,0.00000,0.002500
+EPOCH,incr_classes_scratch,fp32,11,3120.615,14397.2,0.67867,0.78247,0.00000,0.00000,0.001654
+EPOCH,incr_classes_scratch,fp32,12,3013.291,14909.9,0.63356,0.79870,0.00000,0.00000,0.000955
+EPOCH,incr_classes_scratch,fp32,13,2936.717,15298.7,0.60340,0.81348,0.00000,0.00000,0.000432
+EPOCH,incr_classes_scratch,fp32,14,2938.779,15288.0,0.58779,0.82056,0.00000,0.00000,0.000109
+FINAL,incr_classes_scratch,fp32,3072-1024-512-10,15,128,46988.5,46979.1,0.58779,0.00000,0.57930
+INCR,classes,retrain_from_scratch,fp32,45000,46988.5,0.57930,0.55512,0.67600

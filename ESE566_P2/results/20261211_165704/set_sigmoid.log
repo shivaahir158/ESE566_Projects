@@ -1,0 +1,34 @@
+
+==============================================================
+  FNN TRAINING (backpropagation + SGD with momentum)
+==============================================================
+# Device: Orin (sm_87), 8 SMs, 1020 MHz, integrated=1
+#   regs/block=65536 regs/SM=65536  smem/block=49152 B smem/SM=167936 B  warp=32
+#   max threads/block=1024 max threads/SM=1536  L2=2048 KB  mem bus=128 bit
+#   memory: 2161.9 MB free / 7481.8 MB total (shared CPU/GPU DRAM on Jetson)
+#   canMapHostMemory=1 concurrentKernels=1 asyncEngines=2
+# dataset cifar10: 50000 train + 10000 test images, 3 x 32 x 32
+# network 3072-1024-512-10, activation sigmoid, fast math 0, gemm auto, fused 1, lr 0.0100, momentum 0.90, wd 5.0e-04, flip 1
+EPOCH header: tag,prec,epoch,ms,img_per_s,train_loss,train_acc,val_loss,val_acc,lr
+# [sigmoid] 3072-1024-512-10 fp32, 45000 train images, 351 steps/epoch, batch 128, pipeline gpu, graph 1
+EPOCH,sigmoid,fp32,0,2941.148,15275.7,1.98761,0.28408,1.85976,0.33760,0.010000
+EPOCH,sigmoid,fp32,1,2945.575,15252.7,1.80674,0.36122,1.77931,0.37660,0.009755
+EPOCH,sigmoid,fp32,2,2965.590,15149.8,1.74924,0.38511,1.76023,0.38380,0.009045
+EPOCH,sigmoid,fp32,3,2944.720,15257.1,1.71394,0.39913,1.71675,0.40340,0.007939
+EPOCH,sigmoid,fp32,4,2947.887,15240.7,1.68519,0.41235,1.69372,0.41080,0.006545
+EPOCH,sigmoid,fp32,5,2945.269,15254.3,1.66529,0.41860,1.68651,0.42140,0.005000
+EPOCH,sigmoid,fp32,6,2945.727,15251.9,1.64796,0.42410,1.67223,0.42160,0.003455
+EPOCH,sigmoid,fp32,7,2972.280,15115.7,1.63537,0.42962,1.66267,0.42760,0.002061
+EPOCH,sigmoid,fp32,8,2963.625,15159.8,1.62821,0.43352,1.65719,0.43240,0.000955
+EPOCH,sigmoid,fp32,9,3239.458,13869.0,1.62361,0.43381,1.65563,0.43180,0.000245
+FINAL,sigmoid,fp32,3072-1024-512-10,10,128,30385.1,29811.3,1.62361,0.43180,0.43430
+CLASSACC,sigmoid,fp32,0,airplane,0.5210
+CLASSACC,sigmoid,fp32,1,automobile,0.5240
+CLASSACC,sigmoid,fp32,2,bird,0.2470
+CLASSACC,sigmoid,fp32,3,cat,0.2830
+CLASSACC,sigmoid,fp32,4,deer,0.3080
+CLASSACC,sigmoid,fp32,5,dog,0.3400
+CLASSACC,sigmoid,fp32,6,frog,0.5470
+CLASSACC,sigmoid,fp32,7,horse,0.4810
+CLASSACC,sigmoid,fp32,8,ship,0.5950
+CLASSACC,sigmoid,fp32,9,truck,0.4970

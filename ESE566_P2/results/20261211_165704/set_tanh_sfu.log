@@ -1,0 +1,34 @@
+
+==============================================================
+  FNN TRAINING (backpropagation + SGD with momentum)
+==============================================================
+# Device: Orin (sm_87), 8 SMs, 1020 MHz, integrated=1
+#   regs/block=65536 regs/SM=65536  smem/block=49152 B smem/SM=167936 B  warp=32
+#   max threads/block=1024 max threads/SM=1536  L2=2048 KB  mem bus=128 bit
+#   memory: 2110.2 MB free / 7481.8 MB total (shared CPU/GPU DRAM on Jetson)
+#   canMapHostMemory=1 concurrentKernels=1 asyncEngines=2
+# dataset cifar10: 50000 train + 10000 test images, 3 x 32 x 32
+# network 3072-1024-512-10, activation tanh, fast math 1, gemm auto, fused 1, lr 0.0100, momentum 0.90, wd 5.0e-04, flip 1
+EPOCH header: tag,prec,epoch,ms,img_per_s,train_loss,train_acc,val_loss,val_acc,lr
+# [tanh-sfu] 3072-1024-512-10 fp32, 45000 train images, 351 steps/epoch, batch 128, pipeline gpu, graph 1
+EPOCH,tanh-sfu,fp32,0,2948.180,15239.2,1.77058,0.38660,1.67009,0.43440,0.010000
+EPOCH,tanh-sfu,fp32,1,2931.717,15324.8,1.61014,0.44413,1.60116,0.45160,0.009755
+EPOCH,tanh-sfu,fp32,2,2930.148,15333.0,1.51950,0.47534,1.59321,0.46000,0.009045
+EPOCH,tanh-sfu,fp32,3,2936.832,15298.1,1.44224,0.50483,1.53326,0.48940,0.007939
+EPOCH,tanh-sfu,fp32,4,2930.589,15330.7,1.36787,0.53236,1.49239,0.49960,0.006545
+EPOCH,tanh-sfu,fp32,5,2931.226,15327.4,1.29601,0.55607,1.48750,0.49180,0.005000
+EPOCH,tanh-sfu,fp32,6,2931.500,15325.9,1.22874,0.58202,1.44201,0.51440,0.003455
+EPOCH,tanh-sfu,fp32,7,2930.713,15330.1,1.16606,0.60958,1.41819,0.52500,0.002061
+EPOCH,tanh-sfu,fp32,8,2930.174,15332.9,1.12103,0.62562,1.40631,0.52440,0.000955
+EPOCH,tanh-sfu,fp32,9,2931.097,15328.0,1.09124,0.63998,1.40004,0.52760,0.000245
+FINAL,tanh-sfu,fp32,3072-1024-512-10,10,128,30249.2,29332.2,1.09124,0.52760,0.52650
+CLASSACC,tanh-sfu,fp32,0,airplane,0.6120
+CLASSACC,tanh-sfu,fp32,1,automobile,0.6180
+CLASSACC,tanh-sfu,fp32,2,bird,0.3840
+CLASSACC,tanh-sfu,fp32,3,cat,0.3470
+CLASSACC,tanh-sfu,fp32,4,deer,0.4390
+CLASSACC,tanh-sfu,fp32,5,dog,0.4030
+CLASSACC,tanh-sfu,fp32,6,frog,0.6090
+CLASSACC,tanh-sfu,fp32,7,horse,0.5820
+CLASSACC,tanh-sfu,fp32,8,ship,0.6830
+CLASSACC,tanh-sfu,fp32,9,truck,0.5880
