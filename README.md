@@ -6,6 +6,15 @@
 
 This repository contains four complete projects exploring GPU-accelerated matrix operations and neural network training/inference on embedded hardware. All kernels are hand-written CUDA targeting the Jetson Orin's Ampere architecture.
 
+### Latest run reports (Dec 2026, CUDA 13.2)
+
+| Project | Report | What it covers |
+|---------|--------|----------------|
+| ESE566_P1 — Matrix Operations | [**ESE566_P1/RUN_REPORT.md**](ESE566_P1/RUN_REPORT.md) | Full benchmark run (n up to 8192, 1,364 measurements): verify 103/103, all six operations, cuBLAS reference, 6-core CPU baselines, charts |
+| ESE566_P2 — Feedforward Neural Network | [**ESE566_P2/RUN_REPORT.md**](ESE566_P2/RUN_REPORT.md) | Complete re-run of every experiment: verify 137/137, training on 3 datasets, real-time inference, incremental retraining, benchmarks, settings study, comparison with the original PDF |
+
+Both were produced with each project's `run_all.sh`; raw logs and CSVs are in each project's `results/` folder.
+
 ---
 
 ## Repository Structure
@@ -49,6 +58,8 @@ ESE566_Projects/
 | `eigen.cu` | Jacobi eigenvalues, power iteration, SFU math |
 | `verify.cu` | 103 correctness tests against plain C reference implementations |
 | `ESE566_Report.pdf` | Full report with results, graphs, and analysis |
+| `RUN_REPORT.md` | [Report of the Dec 2026 full benchmark run](ESE566_P1/RUN_REPORT.md) (CUDA 13.2, with cuBLAS and OpenMP baselines) |
+| `run_all.sh` | Builds everything, runs `verify` and all six benchmarks, collects results into one CSV |
 
 ### Best Results
 
@@ -109,6 +120,8 @@ Training: mini-batch SGD with momentum, cosine learning rate schedule, cross-ent
 | `bench.cu` | Comprehensive benchmarks for every kernel variant, training step variants, pipeline study, max-size probing |
 | `verify.cu` | 137 correctness tests: all kernels vs CPU, numerical gradient check, learning test |
 | `ESE566_Project2.pdf` | 15-page report with results and analysis |
+| `RUN_REPORT.md` | [Report of the Dec 2026 full re-run](ESE566_P2/RUN_REPORT.md) of every experiment, compared with the PDF |
+| `run_all.sh` | Builds the four programs and runs every experiment (verify, bench, train, infer, incremental, settings study) |
 
 ### Best Results
 
@@ -308,9 +321,13 @@ Each project has its own build instructions. All require:
 - `nvcc` compiler
 
 ```bash
-# Example: build and run Faisal's P2
+# Faisal's P1: build, verify and run all six benchmarks (~11 min)
+cd ESE566_P1
+./run_all.sh                 # or: ./run_all.sh --quick
+
+# Faisal's P2: needs the datasets in ESE566_P2/data/ (see ESE566_P2/RUN_REPORT.md, section 13)
 cd ESE566_P2
-# (see ESE566_Project2.pdf for build commands — no Makefile, compile with nvcc directly)
+./run_all.sh                 # everything (~20 min); QUICK=1 ./run_all.sh for a fast check
 
 # Example: build and run JingJin's P2
 cd ESE566_Project2_JingJin/code/fnn_project
