@@ -1,0 +1,350 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{xspace}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage[hidelinks]{hyperref}
+\newcolumntype{M}{>{$}r<{$}}
+\makeatletter\newcommand{\tabin}[1]{\@@input #1.tex }\makeatother
+\newcommand{\us}{\,$\mu$s\xspace}
+
+\begin{document}
+
+\title{Hardware/Software Partitioning of a Feedforward Neural Network on the Jetson Orin Nano}
+
+\author{\IEEEauthorblockN{Huijun Han}
+\IEEEauthorblockA{ESE 566 Hardware-Software Codesign, Project 3, Fall 2026\\
+Department of Electrical and Computer Engineering, Stony Brook University}}
+
+\maketitle
+
+\begin{abstract}
+This report partitions the Project~2 Fashion-MNIST classifier between the CPU and the GPU of a Jetson Orin Nano with the simulated annealing method of Eles et al.~\cite{eles}. The process graph has two dense-layer nodes. Node and edge weights are measured on the board, and the search also selects the checkpoint and the launch settings of each GPU node. For batches of 8 and 24 the selected schedule is 2.5 to 9.2 times faster than the CPU and 1.9 to 8.5 times faster than the Project~2 warp kernel. For a single image the search keeps both layers on the CPU, and for the 256-unit model that choice is slower than the Project~2 warp kernel. Across 162 perturbation cases, the chosen checkpoint or CPU/GPU mapping changed once.
+\end{abstract}
+
+\section{Introduction}
+A single Fashion-MNIST image gives the GPU little work to do before the CPU needs the label back. Batching changes that balance. This report measures where each dense layer should run on the Jetson Orin Nano and how that choice changes when the classifier must meet a higher accuracy target.
+
+The four Project~2 checkpoints have hidden widths of 64, 128 and 256. The fourth, \emph{long}, has 256 units and 12 additional training epochs. The weights are kept fixed and inference is timed from host pixels to host labels.
+
+\section{Activity 1: Process Graph}
+Fig.~\ref{fig:pg} shows the process graph of one classification request. Normalization and ReLU travel with layer~1 in the partition search. The original GEMM baseline uses a separate normalization launch. Each checkpoint is loaded once outside timing. The edges carry $784B$ bytes of pixels, $4BH$ bytes of FP32 activations and $40B$ bytes of logits.
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[node distance=5mm, font=\footnotesize,
+  host/.style={draw, rounded corners=2pt, minimum height=7mm, text width=17mm, align=center},
+  proc/.style={draw, thick, minimum height=9mm, text width=20mm, align=center},
+  e/.style={-{Stealth[length=2mm]}}]
+\node[host] (src) {Host pixels};
+\node[proc, below=of src] (l1) {$n_1$: normalize, dense $784\!\to\!H$, ReLU};
+\node[proc, below=of l1] (l2) {$n_2$: dense $H\!\to\!10$, bias};
+\node[host, below=of l2] (sink) {Host argmax};
+\draw[e] (src) -- node[right]{$e_0$: $784B$ bytes} (l1);
+\draw[e] (l1) -- node[right]{$e_1$: $4BH$ bytes} (l2);
+\draw[e] (l2) -- node[right]{$e_2$: $40B$ bytes} (sink);
+\node[left=3mm of l1, align=right] {CPU or GPU};
+\node[left=3mm of l2, align=right] {CPU or GPU};
+\node[left=3mm of src, align=right] {CPU};
+\node[left=3mm of sink, align=right] {CPU};
+\end{tikzpicture}
+\caption{Process graph of one inference request. Nodes $n_1$ and $n_2$ are the partitionable processes. Edge labels give the data volume for a batch of $B$ images and hidden width $H$.}
+\label{fig:pg}
+\end{figure}
+
+A mapping is written with two letters, C for CPU and G for GPU. GC computes layer~1 on the GPU, copies the hidden vector back and computes layer~2 on the CPU. GG keeps that vector on the GPU.
+
+During Project~2 training the logits and labels also feed softmax cross-entropy. Its gradient branches to the output-weight gradient and to the hidden gradient. The latter passes through the ReLU mask and forms the input-weight gradient. SGD updates both layers before the next minibatch. These nodes are not part of the timed graph.
+
+\section{Activity 2: Weights for the Jetson}
+Eles et al.~\cite{eles} use computation load and hardware suitability for nodes, and communication volume and interaction counts for edges. The adaptation is as follows.
+
+\emph{W1N} is the measured CPU time of a layer. \emph{W2N} is the time saved by the GPU at a specific launch setting, CPU time minus GPU time. A GPU node therefore costs $\mathrm{W1N}-\mathrm{W2N}$. GPU node timings include launch and completion. Warm primitives are timed 13 times and medians are used.
+
+\emph{W1E} is the byte count crossing a placement boundary. \emph{W2E} is the count of host-device handoffs. For each direction and buffer type a one-byte copy and the full transfer are timed. The fixed cost is the smaller time, and the remaining time estimates payload cost. Each cut adds both terms once.
+
+Table~\ref{tab:params} lists how each required architecture parameter enters the weights.
+
+\begin{table}[!t]
+\caption{Architecture Parameters of Activity 2}
+\label{tab:params}
+\centering
+\begin{tabular}{@{}p{28mm}p{55mm}@{}}
+\toprule
+Parameter & Representation \\
+\midrule
+Threads per block & 128 or 256; changes W2N through the GPU layer time \\
+Blocks per grid & Each image uses one grid row (grid.y $=B$). The nominal grid.x cap is 8 or 16 blocks. \\
+Register partitioning & Compiler cap of 48, 64 or 80 registers per thread; actual registers and resident blocks per SM are recorded \\
+Shared memory & Dynamic reservation of 768, 1024 or 1280 bytes, plus optional staging of the activation row \\
+L1 and L2 cache & L1/shared preference flag; a cache-pressure footprint of 0.75 or 1.25 times the reported L2 capacity \\
+Transferred data & W1E, bytes on each cut edge \\
+Memory transactions & An aligned edge of $S$ bytes spans $\lceil S/32\rceil$ 32-byte sectors \\
+Synchronizations & One timed handoff per cut. Shared staging adds one block barrier, included in GPU node time. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The Orin shares physical DRAM between CPU and GPU~\cite{tegra}. Explicit copies have a cost even without a PCIe hop. The sector count is a traffic estimate, not a measured PCIe transaction count. The runtime cache preference is a request and does not measure the L1 hit rate.
+
+\section{Activity 3: Cost Function}
+For one batch the cost is the predicted host-to-label time:
+\begin{equation}
+\begin{split}
+C={}&\sum_{i\in\mathrm{CPU}}\mathrm{W1N}_i+\sum_{i\in\mathrm{GPU}}(\mathrm{W1N}_i-\mathrm{W2N}_i)\\
+&+\sum_{e\in\mathrm{cut}}\bigl(t^{\mathrm{pay}}_e+t^{\mathrm{sync}}_e\bigr).
+\end{split}
+\end{equation}
+The paper combines communication, suitability and balance terms with weights $Q_1$ to $Q_3$. Here every term is measured in microseconds on the board, so the terms add directly and no weights need tuning. Host argmax is common to all mappings at fixed $B$. Fresh timing includes it.
+
+A mapping is feasible only if both validation accuracy and macro precision of the chosen checkpoint meet the requested floor. Test labels play no role in the search.
+
+Table~\ref{tab:consider} states how each consideration of Activity~3 is handled.
+
+\begin{table}[!t]
+\caption{Considerations of Activity 3}
+\label{tab:consider}
+\centering
+\begin{tabular}{@{}p{26mm}p{57mm}@{}}
+\toprule
+Consideration & Treatment \\
+\midrule
+Warp divergence & Weights are packed output-major and one warp serves one output neuron. Unused output warps skip together. A partial last input tile may leave lanes idle. \\
+CPU/GPU parallelism & For GC and CG with $B>1$ the batch can be split into two halves that overlap: $C=A_1+\max(D_1,A_2)+D_2$, with $A$ and $D$ the stage times including transfers. \\
+Special function units & Not used. Inference takes argmax directly, so the softmax exponential of training is absent from the timed path. \\
+Latency hiding & Warps available to hide stalls depend on block size and resident blocks per SM. Both follow from the thread, register and shared-memory settings in the search. \\
+Shared memory use & Optional staging loads the activation row once per block and adds one block barrier. Warp shuffles replace block-wide reductions. \\
+Loop unrolling & Inner-loop unroll factor of 1 or 4 is a search variable. \\
+Time versus accuracy & Validation floors of 85\%, 87\% and 87.5\% restrict the checkpoints, which differ in width and cost. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The split schedule estimates overlap. Per-stage fences and ideal overlap can bias the prediction in opposite directions.
+
+\section{Activity 4: Simulated Annealing}
+A state is a checkpoint, a mapping, a split flag and a launch setting. The nominal search covers 32 settings: threads per block (128, 256), grid cap (8, 16), unroll (1, 4), staging and cache preference. Twelve further settings vary the register cap and the shared reservation. A move changes one coordinate, and 15\% of moves jump to a random state. Each run uses 1{,}100 Metropolis steps with geometric cooling to 0.002 of the starting temperature. Three seeds are run and the lowest predicted cost visited is kept.
+
+Because the candidate set is finite, every result is compared with exhaustive scoring of the same candidates. The annealed cost equalled the enumerated minimum in all 171 board cases (Table~\ref{tab:arch}, SA gap).
+
+\section{Activity 5: Execution on the Jetson}
+\subsection{Setup}
+The board reports 8 SMs, a 2{,}097{,}152-byte L2, 65{,}536 registers and 167{,}936 bytes of shared memory per SM, compute capability 8.7 and an integrated GPU. It ran in MAXN\_SUPER mode. Each cell of Table~\ref{tab:nominal} is the median of three round-level p95 times per batch. The four paths use the same checkpoint, images and timed host-to-label interval, and their order is shuffled in each round. The P2 warp reference uses its original single-image kernels per image, with batched boundary transfers when $B>1$.
+
+\begin{table*}[!t]
+\caption{Selected Schedule Against the CPU and Project 2 Baselines on the Jetson (p95 per batch, $\mu$s)}
+\label{tab:nominal}
+\centering
+\begin{tabular}{@{}rrllrrrrrMrr@{}}
+\toprule
+$B$ & Floor \% & Model & Map & CPU & P2 GEMM & P2 warp & Selected & Predicted & \text{Error \%} & CPU/sel. & Warp/sel. \\
+\midrule
+\tabin{t_nominal}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table}[!t]
+\caption{Selected Architecture Parameters and Quality}
+\label{tab:arch}
+\centering
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}rrrrrrrrrrr@{}}
+\toprule
+$B$ & Floor & TPB & Grid & Regs & Stage & Unr. & Split & Acc. & Prec. & Gap \\
+\midrule
+\tabin{t_arch}
+\bottomrule
+\end{tabular}
+
+\vspace{1mm}
+\parbox{\columnwidth}{\footnotesize Regs is the compiler cap. Acc. and Prec. are test accuracy and macro precision in percent. Gap is the predicted cost above the best enumerated candidate in $\mu$s. CPU-only choices have no active GPU launch settings.}
+\end{table}
+
+\subsection{Results}
+For $B=8$ and $B=24$ the selected schedule is 2.49 to 9.21 times faster than the CPU and 1.91 to 8.53 times faster than P2 warp. The mapping moves from CC at $B=1$ to GC at $B=8$ and to GG at $B=24$ for the 256-unit model.
+
+For $B=1$ the search keeps both layers on the CPU, which gives no speedup over the CPU arm. With the \emph{long} model this choice takes 46.3\us and 47.2\us, while P2 warp takes 40.3\us and 38.2\us. The P2 single-image warp kernel is not a candidate of the partition search, so the search cannot select it. Overall the selected schedule beat P2 warp in 7 of 9 nominal cases and the CPU in 7.
+
+The reason for CC at $B=1$ is the fixed cost of using the GPU. A one-byte copy takes about 15.6 to 15.8\us in each direction, and GPU layer~2 takes about 16.4\us at every batch size, while CPU layer~2 takes under 2\us at $B=1$.
+
+\subsection{Prediction quality}
+\label{sec:pred}
+The cost model overestimates GPU schedules. In the six nominal GPU cases the measured time is 11.7\% to 32.0\% below the prediction. Over all 114 board rows with a GPU mapping the median error is $-20.2\%$. Per-stage medians each include a completion wait that the fused schedule pays once.
+
+In 3 of 9 cases the test accuracy or macro precision fell below the validation floor. The 87.5\% validation requirement did not carry over to test: the \emph{long} model reached 87.13\% test accuracy and 87.08\% macro precision.
+
+\subsection{Timing variability}
+\label{sec:noise}
+At $B=8$ and the 87.5\% floor, the three P2 GEMM round-level p95s were 538.7, 1184.9 and 1157.6\us. Seven more rounds on the same Jetson gave a median of 169.3\us (range 163.6 to 173.8\us). All seven fell below the fastest original round. The selected GC schedule had a repeat median of 68.8\us. Table~\ref{tab:nominal} retains the original timings. Across the original 171 cases, the selected schedule lost to the fastest baseline in 45. Most of these are single-image cases: among the 114 cases with $B>1$ it lost to P2 warp in one, to the CPU in one and to P2 GEMM in two.
+
+\subsection{Project 2 baseline and CPU reference}
+Table~\ref{tab:p2} repeats the archived Project~2 measurements. Five rounds compared the Project~1 GEMM forward path with the Project~2 warp-per-neuron path, both with the two layers on the GPU, with 40 warm-ups and 1{,}000 host-to-label timings per round. Rerunning the annealing with one round held out in turn selected h64/warp at the 85\% floor and long/warp at 87\% and 87.5\% in every fold. The higher floor cost 6.05\us at p95 and gained 1.45 percentage points of test accuracy.
+
+\begin{table}[!t]
+\caption{Archived Project 2 Measurements, $B=1$ (p95, $\mu$s)}
+\label{tab:p2}
+\centering
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Model & Val. acc. & Test acc. & Test prec. & GEMM & Warp \\
+\midrule
+\tabin{t_p2}
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:host} gives a single-thread C++ reference on an x86-64 host (AMD EPYC 9V74), as the median of five rounds with 160 requests after 12 warm-ups. This host uses a different CPU from the Orin. The speedups in Table~\ref{tab:nominal} use the same-board CPU arm.
+
+\begin{table}[!t]
+\caption{x86-64 CPU Reference (p95 per batch, $\mu$s)}
+\label{tab:host}
+\centering
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Model & $B=1$ & $B=8$ & $B=24$ \\
+\midrule
+\tabin{t_host}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Activity 6: Different Matrix Sizes}
+\subsection{Layer sizes of the network}
+Layer~1 is a $B\times784$ by $784\times H$ product, so $B$ and $H$ set the matrix sizes. In Table~\ref{tab:nominal} the search chooses the checkpoint itself, so only h64 and \emph{long} appear. Table~\ref{tab:size} and Fig.~\ref{fig:size} therefore fix $H$ and report the predicted cost of all four mappings from the board profiles. For GC, CG and GG the value is the lowest cost over the launch settings with a 1{,}024-byte reservation and a 64-register cap.
+
+\begin{table}[!t]
+\caption{Predicted Cost per Batch by Size and Mapping ($\mu$s)}
+\label{tab:size}
+\centering
+\begin{tabular}{@{}rrrrrrl@{}}
+\toprule
+$H$ & $B$ & CC & GC & CG & GG & Best \\
+\midrule
+\tabin{t_size}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=0.66\textwidth]{size_crossover.png}
+\caption{Predicted cost of the four mappings against batch size for hidden widths 64, 128 and 256, on a logarithmic axis. Costs come from the median stage times of 13 warm repetitions on the Jetson. The best mapping moves from CC to GC to GG as the matrices grow.}
+\label{fig:size}
+\end{figure*}
+
+The best mapping depends on both dimensions. CC wins at $B=1$ for every width, and still at $B=4$ for $H=64$. GC takes over once layer~1 is large enough to repay one round trip. GG wins only when layer~2 is also large: at $B=24$ for $H=128$ and from $B=12$ for $H=256$. CG is never best, because it pays two transfers to accelerate the small layer.
+
+\subsection{End-to-end validation}
+Table~\ref{tab:valid} tests the predictions of Table~\ref{tab:size} directly. Each cell used four unsplit placements, seven rounds in shuffled order and 128 timed batches per placement per round. The measured winner had the lowest median round-level p95. The model identified the fastest placement in 9 of 15 cells. In the six mismatches, two predictions changed from CC to GC and four from GC to GG. Every mismatch moves one more layer to the GPU, which is consistent with the overestimate of GPU schedules in Section~\ref{sec:pred}. At $H=256$ and $B=1$ the measured GC placement takes 34.4\us, below the 46.3\us of the CC choice in Table~\ref{tab:nominal}.
+
+\begin{table}[!t]
+\caption{End-to-End Validation of the Table~\ref{tab:size} Predictions}
+\label{tab:valid}
+\centering
+\begin{tabular}{@{}rrllr@{}}
+\toprule
+$H$ & $B$ & Predicted & Measured & p95 ($\mu$s) \\
+\midrule
+\tabin{t_valid}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table*}[!t]
+\caption{Sensitivity of the Selected Schedule to a 25\% Change (ratio of perturbed to nominal p95, nine cases per entry)}
+\label{tab:sens}
+\centering
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{$-25\%$} & \multicolumn{3}{c}{$+25\%$} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Parameter & Median & Range & Plan changes & Median & Range & Plan changes \\
+\midrule
+\tabin{t_sens}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\subsection{Measured batch sweep}
+The batch rows of Activity~8 give measured times at seven batch sizes. Table~\ref{tab:bsweep} collects them with the nominal runs for the 85\% and 87\% floors. The selected time grows from 12.4 to 70.3\us for h64 and from 46.3 to 150.3\us for \emph{long} as $B$ goes from 1 to 30, while the CPU time grows almost in proportion to $B$. The speedup over the CPU therefore rises with size, from 1.03 to 5.23 for h64 and from 1.00 to 9.58 for \emph{long}. The mapping follows the prediction of Table~\ref{tab:size}: CC at $B=1$, GC for the 64-unit model, and GG for the 256-unit model from $B=18$. At $B=18$ and the 85\% floor the search chose h128. The warp entries at $B=18$ and $B=30$ are inflated by single slow rounds (Table~\ref{tab:warp}).
+
+\begin{table}[!t]
+\caption{Measured Times Across Batch Sizes (p95 per batch, $\mu$s)}
+\label{tab:bsweep}
+\centering
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}rrllrrrrrr@{}}
+\toprule
+Fl. & $B$ & Model & Map & CPU & GEMM & Warp & Sel. & CPU/s. & Warp/s. \\
+\midrule
+\tabin{t_bsweep}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Square matrix kernels}
+Table~\ref{tab:mat} reports a separate search over square GEMM kernels from the Project~2 records. For each $N$ the first three recorded launches per configuration gave the median search cost and the last two gave the held-out time. The candidate set has eight kernel families and, at $N=1{,}024$, extra grid limits.
+
+\begin{table}[!t]
+\caption{Selected Square GEMM Kernel by Matrix Size}
+\label{tab:mat}
+\centering
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rlrrrr@{}}
+\toprule
+$N$ & Kernel & Regs & Blocks & Held out (ms) & P2 (ms) \\
+\midrule
+\tabin{t_mat}
+\bottomrule
+\end{tabular}
+\end{table}
+
+The original register-blocked kernel won five of six searches. At $N=128$ the double-buffered variant won with 96 registers per thread and 16{,}896 bytes of shared memory per block. Two held-out launches are too few to treat that isolated gain as typical. These timings describe a single square GEMM, while the network uses the rectangular shapes above.
+
+\section{Activity 7: Accuracy Requirements}
+The accuracy requirement is a validation floor on both accuracy and macro precision. At 85\% the h64 checkpoint is feasible and is always selected. At 87\% and 87.5\% only \emph{long} is feasible.
+
+Raising the floor from 85\% to 87\% raises the selected time from 12.4 to 46.3\us at $B=1$, from 39.3 to 68.1\us at $B=8$ and from 67.5 to 120.9\us at $B=24$. The gain is 1.45 percentage points of test accuracy (85.68\% to 87.13\%). The floor also changes the partition: at $B=24$ the wider model moves layer~2 to the GPU (GC to GG). Going from 87\% to 87.5\% changes neither the checkpoint nor the mapping, so the times differ only by measurement noise.
+
+\begin{table}[!t]
+\caption{P2 Warp Latency Across Three Jetson Rounds ($\mu$s)}
+\label{tab:warp}
+\centering
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}rlrrrrr@{}}
+\toprule
+$B$ & Model & Floor & p50 range & p95 (1) & p95 (2) & p95 (3) \\
+\midrule
+\tabin{t_warp}
+\bottomrule
+\end{tabular}
+
+\vspace{1mm}
+\parbox{\columnwidth}{\footnotesize At $B=18$ (h128, 85\%) and $B=30$ (\emph{long}, 87\%), two rounds account for the elevated median p95 values of 1041.3 and 958.2\,$\mu$s. At $B=30$ the 87.5\% floor selected the same checkpoint and kernel settings, and its three p95 values ranged from 439.1 to 442.2\,$\mu$s.}
+\end{table}
+
+
+\section{Activity 8: Changing Parameters by 25\%}
+For each batch and floor the parameters of Activity~2 were changed by $-25\%$ and $+25\%$ around the nominal winner, one at a time and jointly. After each change the checkpoint, mapping and split schedule were selected again, and the CPU, P2 GEMM, P2 warp and selected paths were timed again. This repeats Activities 5, 6 and 7, since every change is run at three batch sizes and three floors.
+
+Threads, grid cap, register cap and shared reservation change physically on the device. The payload and handoff rows change the modeled transfer costs and then execute the resulting choice. The L2 rows use 0.75 or 1.25 times the reported L2 capacity as a cache-pressure footprint before each timed request. The capacity itself is fixed. The batch rows use 0.75 or 1.25 times the batch size, and a batch of one stays one after rounding.
+
+
+Table~\ref{tab:sens} shows that the plan is stable. Median ratios stay between 0.970 and 1.104, and the selected checkpoint and mapping changed in one of 162 perturbed cases: with $B$ reduced from 24 to 18 at the 85\% floor, the search chose h128 instead of h64. The largest median departure is the L2 sweep, 1.033 and 1.104, where a cache footprint is touched before each request. The batch rows change the real payload, so their ratios mostly reflect the amount of work.
+
+The ranges are wider than the medians suggest. Four entries have a maximum ratio above 2.5. Repeated configurations differ across timing rounds. Table~\ref{tab:warp} shows that the P2 warp baseline had a stable p50 within each condition, while p95 varied across rounds. These measurements do not identify the cause of the elevated p95.
+
+\section{Conclusion}
+Batch size changed which layer belonged on the GPU. For the \emph{long} model the search kept both layers on the CPU for one image, moved the first layer to the GPU at eight images, and placed both there at 24. The original Project~2 warp kernel still beat the selected schedule for a single image on this model. Annealing matched exhaustive search in all 171 cases, but with only two movable layers these measurements say little about search quality on larger graphs.
+
+\begin{thebibliography}{1}
+\bibitem{eles} P.~Eles, Z.~Peng, K.~Kuchcinski, and A.~Doboli, ``System level hardware/software partitioning based on simulated annealing and tabu search,'' \emph{Design Automation for Embedded Systems}, vol.~2, pp.~5--32, 1997, doi: 10.1023/A:1008857008151.
+\bibitem{tegra} NVIDIA, ``CUDA for Tegra,'' sec.~3.1, Memory Architecture, CUDA~12.8 documentation.
+\end{thebibliography}
+
+\end{document}

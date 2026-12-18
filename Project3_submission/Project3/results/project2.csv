@@ -1,0 +1,15 @@
+experiment,configuration,metric,rounds,median,minimum,maximum
+latency,continued/gemm,p95_ms,5,0.381803,0.318313,0.493933
+latency,continued/warp,p95_ms,5,0.05645,0.052513,0.058274
+latency,h128/gemm,p95_ms,5,0.29204,0.287368,0.349066
+latency,h128/warp,p95_ms,5,0.051649,0.046594,0.058466
+latency,h256/gemm,p95_ms,5,0.38065,0.319657,0.423243
+latency,h256/warp,p95_ms,5,0.05821,0.05629,0.06029
+latency,h64/gemm,p95_ms,5,0.266887,0.265863,0.323273
+latency,h64/warp,p95_ms,5,0.046049,0.045089,0.058337
+latency,native_continued/gemm,p95_ms,5,0.37329,0.317833,0.377162
+latency,native_continued/warp,p95_ms,5,0.052098,0.051778,0.057985
+mask,original/conditional,median_ms,5,0.590367973,0.514912009,0.592927992
+mask,original/dense,median_ms,5,0.708671987,0.57990402,0.713984013
+mask,reordered/conditional,median_ms,5,0.569920003,0.472864002,0.571712017
+mask,reordered/dense,median_ms,5,0.585280001,0.508319974,0.710911989

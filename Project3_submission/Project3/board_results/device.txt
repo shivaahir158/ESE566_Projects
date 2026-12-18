@@ -1,0 +1,1 @@
+Orin SM=8 L2=2097152 regs/SM=65536 shared/SM=167936 maxThreads/SM=1536 integrated=1 cc=8.7
