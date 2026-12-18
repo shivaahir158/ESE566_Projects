@@ -6,14 +6,15 @@
 
 This repository contains five complete projects exploring GPU-accelerated matrix operations and neural network training/inference on embedded hardware. All kernels are hand-written CUDA targeting the Jetson Orin's Ampere architecture.
 
-### Latest run reports (Dec 2026, CUDA 13.2)
+### Latest run reports (Dec 2026; P1 and P2 on CUDA 13.2)
 
 | Project | Report | What it covers |
 |---------|--------|----------------|
 | ESE566_P1 — Matrix Operations | [**ESE566_P1/RUN_REPORT.md**](ESE566_P1/RUN_REPORT.md) | Full benchmark run (n up to 8192, 1,364 measurements): verify 103/103, all six operations, cuBLAS reference, 6-core CPU baselines, charts |
 | ESE566_P2 — Feedforward Neural Network | [**ESE566_P2/RUN_REPORT.md**](ESE566_P2/RUN_REPORT.md) | Complete re-run of every experiment: verify 137/137, training on 3 datasets, real-time inference, incremental retraining, benchmarks, settings study, comparison with the original PDF |
+| Project3_submission — CPU/GPU Partitioning (Huijun Han) | [**Project3_submission/Project3/RUN_REPORT.md**](Project3_submission/Project3/RUN_REPORT.md) | Analysis of the submitted Jetson measurements (not a new board run): layer and copy costs, best mapping by batch size, baselines, cost-model error, GPU settings, sensitivity, offline replay 171/171 |
 
-Both were produced with each project's `run_all.sh`; raw logs and CSVs are in each project's `results/` folder.
+The P1 and P2 reports were produced with each project's `run_all.sh`; raw logs and CSVs are in each project's `results/` folder. The Project 3 report uses the author's data in `board_results/`.
 
 ---
 
@@ -185,7 +186,9 @@ p95 time per batch for the `long` model (256 hidden units) at the 87% floor. In 
 | `p2/` | Project 2 baseline kernels |
 | `models/`, `data/` | Four trained checkpoints; validation and test splits |
 | `board_results/`, `results/` | Jetson measurements; archived Project 2 and host measurements |
-| `Project3.pdf` | Full report |
+| `Project3.pdf` | Full report by the author |
+| `RUN_REPORT.md`, `report_figures/` | Detailed results report with charts |
+| `replay_board.py` | Replays the 171 searches from the saved profiles, without a Jetson |
 
 ---
 
