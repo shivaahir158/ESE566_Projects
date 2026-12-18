@@ -358,12 +358,12 @@ Each project has its own build instructions. All require:
 cd ESE566_P1
 ./run_all.sh                 # or: ./run_all.sh --quick
 
-# Huijun Han's P3: check every placement against CPU logits (use `board` for the full run)
-(cd Project3_submission/Project3 && python3 experiment.py smoke)
-
 # Faisal's P2: needs the datasets in ESE566_P2/data/ (see ESE566_P2/RUN_REPORT.md, section 13)
 cd ESE566_P2
 ./run_all.sh                 # everything (~20 min); QUICK=1 ./run_all.sh for a fast check
+
+# Huijun Han's P3: check every placement against CPU logits (use `board` for the full run)
+(cd Project3_submission/Project3 && python3 experiment.py smoke)
 
 # Example: build and run JingJin's P2
 cd ESE566_Project2_JingJin/code/fnn_project
@@ -389,4 +389,5 @@ All experiments run on the **NVIDIA Jetson Orin Nano Super**:
 ## Authors
 
 - **Faisal** — ESE566_P1, ESE566_P2
+- **Huijun Han** — Project3_submission
 - **Jing Jin** (jing.jin.4@stonybrook.edu) — ESE566_Project_JingJin, ESE566_Project2_JingJin
