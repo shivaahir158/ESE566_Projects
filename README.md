@@ -4,7 +4,7 @@
 **Platform:** NVIDIA Jetson Orin Nano Super (sm_87, 8 SMs, 7.6 GB unified DRAM, CUDA 12.6, MAXN_SUPER 25W)
 **Language:** CUDA C++ (no cuBLAS, no cuDNN, no frameworks — everything from scratch)
 
-This repository contains four complete projects exploring GPU-accelerated matrix operations and neural network training/inference on embedded hardware. All kernels are hand-written CUDA targeting the Jetson Orin's Ampere architecture.
+This repository contains five complete projects exploring GPU-accelerated matrix operations and neural network training/inference on embedded hardware. All kernels are hand-written CUDA targeting the Jetson Orin's Ampere architecture.
 
 ### Latest run reports (Dec 2026, CUDA 13.2)
 
@@ -23,6 +23,7 @@ Both were produced with each project's `run_all.sh`; raw logs and CSVs are in ea
 ESE566_Projects/
 ├── ESE566_P1/                      Faisal's Project 1 — Matrix Operations
 ├── ESE566_P2/                      Faisal's Project 2 — Feedforward Neural Network
+├── Project3_submission/            Huijun Han's Project 3 — CPU/GPU Partitioning of an FNN
 ├── ESE566_Project_JingJin/         Jing Jin's Project 1 — Matrix Operations (with extra experiments)
 └── ESE566_Project2_JingJin/        Jing Jin's Project 2 — FNN (with Tensor Cores & INT8)
 ```
@@ -153,6 +154,38 @@ Explored what happens when the task changes after initial training:
 - **Sub-millisecond single-image latency** — 0.49ms on a 15W edge GPU, with CUDA Graph replay reducing launch overhead. Directly relevant to real-time embedded ML.
 - **137 correctness tests including numerical gradient check** — central differences verify backprop to ~1e-5 error. This level of rigor is publication-ready.
 - **Incremental learning on constrained hardware** — replay vs fine-tune vs retrain with quantitative forgetting analysis.
+
+---
+
+## Project3_submission — CPU/GPU Partitioning of an FNN (Huijun Han)
+
+**Goal:** Decide which layers of the Project 2 Fashion-MNIST classifier should run on the CPU and which on the GPU of the Jetson Orin Nano, for the lowest latency under a validation accuracy floor. Compute and transfer costs are measured on the board, and simulated annealing (after Eles et al., 1997) selects the checkpoint, mapping and GPU launch settings.
+
+### Results
+
+p95 time per batch for the `long` model (256 hidden units) at the 87% floor. In a mapping, the first letter is layer 1 and the second is layer 2 (C = CPU, G = GPU).
+
+| Batch | Selected mapping | CPU only | Project 2 warp kernel | Selected |
+|------:|:----------------:|---------:|----------------------:|---------:|
+| 1 | CC | 46.3 µs | 40.3 µs | 46.3 µs |
+| 8 | GC | 464.4 µs | 147.4 µs | 68.1 µs |
+| 24 | GG | 1113.9 µs | 365.5 µs | 120.9 µs |
+
+- For batches of 8 and 24, the selected schedule is 2.5 to 9.2 times faster than the CPU across all accuracy floors. For a single image, the Project 2 warp kernel is still faster on this model.
+- Annealing matched exhaustive search in all 171 board cases. With only two movable layers, this says little about larger graphs.
+- The cost model overestimates GPU schedules (median error -20.2%) and identified the fastest mapping in 9 of 15 direct tests.
+
+### Key Files
+
+| File (in `Project3_submission/Project3/`) | Description |
+|------|-------------|
+| `runner.cu` | CPU and GPU layer kernels, profiling, correctness checks and timing |
+| `experiment.py` | Cost model, simulated annealing and experiment driver |
+| `compare_mappings.py` | End-to-end timing of all four mappings |
+| `p2/` | Project 2 baseline kernels |
+| `models/`, `data/` | Four trained checkpoints; validation and test splits |
+| `board_results/`, `results/` | Jetson measurements; archived Project 2 and host measurements |
+| `Project3.pdf` | Full report |
 
 ---
 
@@ -324,6 +357,9 @@ Each project has its own build instructions. All require:
 # Faisal's P1: build, verify and run all six benchmarks (~11 min)
 cd ESE566_P1
 ./run_all.sh                 # or: ./run_all.sh --quick
+
+# Huijun Han's P3: check every placement against CPU logits (use `board` for the full run)
+(cd Project3_submission/Project3 && python3 experiment.py smoke)
 
 # Faisal's P2: needs the datasets in ESE566_P2/data/ (see ESE566_P2/RUN_REPORT.md, section 13)
 cd ESE566_P2
